@@ -104,6 +104,10 @@ out/
 bin/
 !**/src/**/bin/
 
+# dotenv:
+.env
+.env.*
+
 # Remal GitHub actions:
 /.pnp.*
 /.yarn/*
