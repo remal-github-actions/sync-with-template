@@ -64351,7 +64351,8 @@ const y = {
   git_ssh_command: "allowUnsafeSshCommand",
   pager: "allowUnsafePager",
   prefix: "allowUnsafeConfigPaths",
-  ssh_askpass: "allowUnsafeAskPass"
+  ssh_askpass: "allowUnsafeAskPass",
+  visual: "allowUnsafeEditor"
 };
 function* dist_Q(e) {
   const n = parseInt(e.git_config_count ?? "0", 10);
@@ -68146,7 +68147,7 @@ async function run() {
         });
         function hashFilesToSync() {
             const hashBuilder = external_crypto_.createHash('sha512');
-            hashBuilder.update('!!!HASH:734b20383de38a464066f2d4c3496c8b2254098be41eaa58231af0564df741f1a73bcd2bbec89312100aae625a85378d939f74322809d38be9305384263db9a6!!!\n', 'utf8');
+            hashBuilder.update('!!!HASH:7227e906af07b1f833dc3a455301c1e721b8028e980d8740ff067b4adb3c621e127954d47d0c2673419d25da26c6fb0936d07b0702b38bcd75a2397eff7c3e3d!!!\n', 'utf8');
             for (const fileToSync of filesToSync) {
                 const fileToSyncFullPath = external_path_.join(workspacePath, fileToSync);
                 const fileToSyncStats = external_fs_.lstatSync(fileToSyncFullPath, { throwIfNoEntry: false });
