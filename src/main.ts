@@ -93,7 +93,9 @@ async function run(): Promise<void> {
         core.info(`Using ${templateRepo.full_name} as a template repository`)
 
 
-        const git = simpleGit(workspacePath)
+        const git = simpleGit(workspacePath, {
+            allowEnvironment: Object.keys(DEFAULT_GIT_ENV),
+        })
             .env(DEFAULT_GIT_ENV)
 
         await core.group('Initializing the repository', async () => {
