@@ -63889,12 +63889,12 @@ function dist_o(n) {
 
 ;// CONCATENATED MODULE: ./node_modules/@simple-git/argv-parser/dist/index.mjs
 
-function* dist_F(e, t) {
+function* dist_N(e, t) {
   const n = t === "global";
-  for (const o of e)
-    o.isGlobal === n && (yield o);
+  for (const a of e)
+    a.isGlobal === n && (yield a);
 }
-const W = /* @__PURE__ */ new Set([
+const dist_V = /* @__PURE__ */ new Set([
   "--add",
   "--edit",
   "--remove-section",
@@ -63903,7 +63903,7 @@ const W = /* @__PURE__ */ new Set([
   "--unset",
   "--unset-all",
   "-e"
-]), dist_K = /* @__PURE__ */ new Set([
+]), q = /* @__PURE__ */ new Set([
   "--get",
   "--get-all",
   "--get-color",
@@ -63912,34 +63912,34 @@ const W = /* @__PURE__ */ new Set([
   "--get-urlmatch",
   "--list",
   "-l"
-]), dist_j = /* @__PURE__ */ new Set([
+]), dist_z = /* @__PURE__ */ new Set([
   "edit",
   "remove-section",
   "rename-section",
   "set",
   "unset"
-]), dist_D = /* @__PURE__ */ new Set(["get", "get-color", "get-colorbool", "list"]);
-function dist_I(e, t) {
-  for (const { name: o } of dist_F(e, "task")) {
-    if (W.has(o))
-      return dist_v(!0, t, o === "--rename-section");
-    if (dist_K.has(o))
-      return dist_v(!1, t);
+]), dist_H = /* @__PURE__ */ new Set(["get", "get-color", "get-colorbool", "list"]);
+function dist_Y(e, t) {
+  for (const { name: a } of dist_N(e, "task")) {
+    if (dist_V.has(a))
+      return y(!0, t, a === "--rename-section");
+    if (q.has(a))
+      return y(!1, t);
   }
   const n = t.at(0)?.toLowerCase();
-  return n === void 0 ? null : dist_j.has(n) ? dist_v(!0, t.slice(1), n === "rename-section") : dist_D.has(n) ? dist_v(!1, t.slice(1)) : t.length === 1 ? dist_v(!1, t) : dist_v(!0, t);
+  return n === void 0 ? null : dist_z.has(n) ? y(!0, t.slice(1), n === "rename-section") : dist_H.has(n) ? y(!1, t.slice(1)) : t.length === 1 ? y(!1, t) : y(!0, t);
 }
-function dist_v(e = !1, t = [], n = !1) {
-  const o = t.at(0)?.toLowerCase();
-  return o === void 0 ? null : {
+function y(e = !1, t = [], n = !1) {
+  const a = t.at(0)?.toLowerCase();
+  return a === void 0 ? null : {
     isWrite: e,
     isRead: !e,
-    key: o,
+    key: a,
     value: t.at(1),
     rename: n
   };
 }
-function B(e, t) {
+function dist_J(e, t) {
   return t.isWrite && t.value !== void 0 ? {
     scope: e,
     key: t.key,
@@ -63947,15 +63947,15 @@ function B(e, t) {
     rename: t.rename
   } : { key: t.key, scope: e };
 }
-function dist_V(e) {
+function dist_X(e) {
   const t = e?.indexOf("=") || -1;
   return !e || t < 0 ? null : {
     key: e.slice(0, t).trim().toLowerCase(),
     value: e.slice(t + 1)
   };
 }
-function q(e) {
-  for (const { name: t } of dist_F(e, "task"))
+function dist_Q(e) {
+  for (const { name: t } of dist_N(e, "task"))
     switch (t) {
       case "--global":
         return "global";
@@ -63971,39 +63971,39 @@ function q(e) {
     }
   return "local";
 }
-function dist_z({ name: e }) {
+function dist_Z({ name: e }) {
   if (e === "-c" || e === "--config")
     return "inline";
   if (e === "--config-env")
     return "env";
 }
-function* dist_H(e) {
+function* dist_ee(e) {
   for (const t of e) {
-    const n = dist_z(t), o = n && dist_V(t.value);
-    o && (yield {
-      ...o,
+    const n = dist_Z(t), a = n && dist_X(t.value);
+    a && (yield {
+      ...a,
       scope: n
     });
   }
 }
-function dist_Y(e, t, n) {
-  const o = {
+function dist_te(e, t, n) {
+  const a = {
     read: [],
-    write: [...dist_H(t)]
+    write: [...dist_ee(t)]
   };
-  return e === "config" && dist_J(
-    o,
-    q(t),
-    dist_I(t, n)
-  ), o;
+  return e === "config" && ne(
+    a,
+    dist_Q(t),
+    dist_Y(t, n)
+  ), a;
 }
-function dist_J(e, t, n) {
+function ne(e, t, n) {
   if (n === null)
     return;
-  const o = B(t, n);
-  n.isWrite ? e.write.push(o) : e.read.push(o);
+  const a = dist_J(t, n);
+  n.isWrite ? e.write.push(a) : e.read.push(a);
 }
-const S = {
+const dist_k = {
   short: /* @__PURE__ */ new Map([
     ["C", !0],
     //  -C <path>   change working directory
@@ -64028,7 +64028,7 @@ const S = {
     "super-prefix",
     "work-tree"
   ])
-}, dist_X = {
+}, dist_ae = {
   archive: {
     short: /* @__PURE__ */ new Map([
       ["c", !1]
@@ -64178,103 +64178,127 @@ const S = {
     ]),
     long: /* @__PURE__ */ new Set(["create", "force-create", "orphan"])
   }
-}, dist_Q = { short: /* @__PURE__ */ new Map(), long: /* @__PURE__ */ new Set() };
-function dist_Z(e) {
-  const t = dist_X[e ?? ""] ?? dist_Q;
+}, dist_oe = { short: /* @__PURE__ */ new Map(), long: /* @__PURE__ */ new Set() };
+function dist_T(e) {
+  const t = dist_ae[e ?? ""] ?? dist_oe;
   return {
     short: new Map([["c", !1], ...t.short.entries()]),
     long: t.long
   };
 }
-function dist_L(e, t = S) {
+function dist_$(e, t = dist_k) {
   if (e.startsWith("--")) {
     const n = e.indexOf("=");
     if (n > 2)
       return [{ name: e.slice(0, n), value: e.slice(n + 1), needsNext: !1 }];
-    const o = e.slice(2);
-    return [{ name: e, needsNext: t.long.has(o) }];
+    const a = e.slice(2);
+    return [{ name: e, needsNext: t.long.has(a) }];
   }
   if (e.length === 2) {
-    const n = e.charAt(1), o = t.short.get(n);
-    return [{ name: e, needsNext: o === !0 }];
+    const n = e.charAt(1), a = t.short.get(n);
+    return [{ name: e, needsNext: a === !0 }];
   }
-  return dist_ee(e, t.short);
+  return dist_se(e, t.short);
 }
-function dist_ee(e, t) {
-  const n = e.slice(1).split(""), o = [];
-  for (let a = 0; a < n.length; a++) {
-    const s = n[a], r = t.get(s);
+function dist_se(e, t) {
+  const n = e.slice(1).split(""), a = [];
+  for (let o = 0; o < n.length; o++) {
+    const s = n[o], r = t.get(s);
     if (r === void 0)
       return [{ name: e, needsNext: !1 }];
     if (r) {
-      const u = n.slice(a + 1).join("");
-      if (u && ![...u].every((w) => t.has(w)))
-        return o.push({ name: `-${s}`, value: u, needsNext: !1 }), o;
+      const i = n.slice(o + 1).join("");
+      if (i && ![...i].every((v) => t.has(v)))
+        return a.push({ name: `-${s}`, value: i, needsNext: !1 }), a;
     }
-    o.push({ name: `-${s}`, needsNext: r });
+    a.push({ name: `-${s}`, needsNext: r });
   }
-  return o;
+  return a;
 }
-function dist_te(e, t = []) {
+function dist_G(e, t = []) {
   let n = 0;
   for (; n < e.length; ) {
-    const o = String(e[n]);
-    if (!o.startsWith("-") || o.length < 2) break;
-    const a = dist_L(o);
+    const a = String(e[n]);
+    if (!a.startsWith("-") || a.length < 2) break;
+    const o = dist_$(a);
     let s = n + 1;
-    for (const r of a) {
-      const u = {
+    for (const r of o) {
+      const i = {
         name: r.name,
         value: r.value,
         absorbedNext: !1,
         isGlobal: !0
       };
-      r.needsNext && u.value === void 0 && s < e.length && (u.value = String(e[s]), u.absorbedNext = !0, s++), t.push(u);
+      r.needsNext && i.value === void 0 && s < e.length && (i.value = String(e[s]), i.absorbedNext = !0, s++), t.push(i);
     }
     n = s;
   }
   return { flags: t, taskIndex: n };
 }
-function ne(e, t, n = []) {
-  const o = dist_Z(t), a = [], s = [];
+function dist_P(e, t) {
+  return e === "pull" || e === "remote" && t[0] === "update";
+}
+function Te(...e) {
+  const { taskIndex: t } = dist_G(e);
+  if (t >= e.length)
+    return !1;
+  const n = String(e[t]).toLowerCase(), a = e.slice(t + 1).find((o) => !dist_r(o) && !String(o).startsWith("-"));
+  return dist_P(
+    n,
+    a === void 0 ? [] : [String(a)]
+  );
+}
+function dist_re(e, t, n = []) {
+  const a = dist_T(t), o = [], s = [];
   let r = 0;
   for (; r < e.length; ) {
-    const u = e[r];
-    if (dist_r(u)) {
-      s.push(...dist_o(u)), r++;
+    const i = e[r];
+    if (dist_r(i)) {
+      s.push(...dist_o(i)), r++;
       continue;
     }
-    const p = String(u);
+    const p = String(i);
     if (p === "--") {
-      for (let c = r + 1; c < e.length; c++) {
-        const d = e[c];
+      for (let h = r + 1; h < e.length; h++) {
+        const d = e[h];
         dist_r(d) ? s.push(...dist_o(d)) : s.push(String(d));
       }
       break;
     }
     if (!p.startsWith("-") || p.length < 2) {
-      a.push(p), r++;
+      o.push(p), r++;
       continue;
     }
-    const w = dist_L(p, o);
-    let h = r + 1;
-    for (const c of w) {
+    const v = dist_$(p, a);
+    let m = r + 1;
+    for (const h of v) {
       const d = {
-        name: c.name,
-        value: c.value,
+        name: h.name,
+        value: h.value,
         absorbedNext: !1,
         isGlobal: !1
       };
-      c.needsNext && d.value === void 0 && h < e.length && !dist_r(e[h]) ? (d.value = String(e[h]), d.absorbedNext = !0, h++) : dist_oe(c, d, e[h]) && (d.value = String(e[h])), n.push(d);
+      h.needsNext && d.value === void 0 && m < e.length && !dist_r(e[m]) ? (d.value = String(e[m]), d.absorbedNext = !0, m++) : dist_le(h, d, e[m]) && (d.value = String(e[m])), n.push(d);
     }
-    r = h;
+    r = m;
   }
-  return { flags: n, positionals: a, pathspecs: s };
+  if (dist_P(t, o)) {
+    for (const i of s)
+      if (i.startsWith("-") && i.length > 1)
+        for (const p of dist_$(i, a))
+          n.push({
+            name: p.name,
+            value: p.value,
+            absorbedNext: !1,
+            isGlobal: !1
+          });
+  }
+  return { flags: n, positionals: o, pathspecs: s };
 }
-function dist_oe(e, t, n) {
+function dist_le(e, t, n) {
   return e.name === "-c" && !e.needsNext && t.value === void 0 && typeof n == "string" && !n.startsWith("-") && n.includes("=");
 }
-function* dist_ae({
+function* ie({
   write: e
 }) {
   for (const t of e) {
@@ -64286,22 +64310,22 @@ function* dist_ae({
       };
       continue;
     }
-    for (const n of dist_fe) {
-      const o = n(t.key);
-      if (o) {
-        yield o;
+    for (const n of dist_ge) {
+      const a = n(t.key);
+      if (a) {
+        yield a;
         break;
       }
     }
   }
 }
-function i(e, t, n = String(e), o = "default") {
-  const a = typeof e == "string" ? new RegExp(`\\s*${e.toLowerCase()}`) : e;
+function c(e, t, n = String(e), a = "default") {
+  const o = typeof e == "string" ? new RegExp(`\\s*${e.toLowerCase()}`) : e;
   return function(r) {
-    if (a.test(r))
+    if (o.test(r))
       return {
         category: t,
-        level: o,
+        level: a,
         message: `Configuring ${n} is not permitted without enabling ${t}`,
         configKey: r
       };
@@ -64309,25 +64333,25 @@ function i(e, t, n = String(e), o = "default") {
 }
 function f(e, t) {
   const n = new RegExp(`\\s*${e.toLowerCase().replace(/\./g, "(..+)?.")}`);
-  return i(n, t, e);
+  return c(n, t, e);
 }
-const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserver|smtpserveroption|smtpsslcertpath|smtpsslclientcert|smtpsslclientkey|aliasesfile|mailmap\.file)$/, dist_re = /^imap\.(tunnel|host|sslverify)$/, dist_le = /^instaweb\.(httpd|modulepath|gitwebdir)$/, ie = /^(browser|man)\..+\.(path|cmd)$/, dist_ce = /^gpg\.(ssh\.(allowedsignersfile|revocationfile)|mintrustlevel)$/, dist_fe = [
-  i(dist_se, "allowUnsafeSendEmailConfig", "sendemail.*"),
-  i(dist_re, "allowUnsafeSendEmailConfig", "imap.*"),
-  i(dist_le, "allowUnsafeWebServerConfig", "instaweb.*"),
-  i(ie, "allowUnsafeBrowser", "browser.* / man.*"),
-  i(dist_ce, "allowUnsafeSignatureTrust", "gpg.* signature trust"),
-  i("alias", "allowUnsafeAlias"),
-  i("core.askPass", "allowUnsafeAskPass"),
-  i("core.editor", "allowUnsafeEditor"),
-  i("core.fsmonitor", "allowUnsafeFsMonitor"),
-  i("core.gitProxy", "allowUnsafeGitProxy"),
-  i("core.hooksPath", "allowUnsafeHooksPath"),
-  i("core.pager", "allowUnsafePager"),
-  i("core.sshCommand", "allowUnsafeSshCommand"),
+const dist_ce = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserver|smtpserveroption|smtpsslcertpath|smtpsslclientcert|smtpsslclientkey|aliasesfile|mailmap\.file)$/, dist_fe = /^imap\.(tunnel|host|sslverify)$/, dist_ue = /^instaweb\.(httpd|modulepath|gitwebdir)$/, dist_de = /^(browser|man)\..+\.(path|cmd)$/, dist_me = /^gpg\.(ssh\.(allowedsignersfile|revocationfile)|mintrustlevel)$/, dist_ge = [
+  c(dist_ce, "allowUnsafeSendEmailConfig", "sendemail.*"),
+  c(dist_fe, "allowUnsafeSendEmailConfig", "imap.*"),
+  c(dist_ue, "allowUnsafeWebServerConfig", "instaweb.*"),
+  c(dist_de, "allowUnsafeBrowser", "browser.* / man.*"),
+  c(dist_me, "allowUnsafeSignatureTrust", "gpg.* signature trust"),
+  c("alias", "allowUnsafeAlias"),
+  c("core.askPass", "allowUnsafeAskPass"),
+  c("core.editor", "allowUnsafeEditor"),
+  c("core.fsmonitor", "allowUnsafeFsMonitor"),
+  c("core.gitProxy", "allowUnsafeGitProxy"),
+  c("core.hooksPath", "allowUnsafeHooksPath"),
+  c("core.pager", "allowUnsafePager"),
+  c("core.sshCommand", "allowUnsafeSshCommand"),
   f("credential.helper", "allowUnsafeCredentialHelper"),
   f("diff.command", "allowUnsafeDiffExternal"),
-  i("diff.external", "allowUnsafeDiffExternal"),
+  c("diff.external", "allowUnsafeDiffExternal"),
   f("difftool.cmd", "allowUnsafeDiffExternal"),
   f("difftool.path", "allowUnsafeDiffExternal"),
   f("diff.textconv", "allowUnsafeDiffTextConv"),
@@ -64336,11 +64360,11 @@ const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   f("filter.smudge", "allowUnsafeFilter"),
   f("gpg.program", "allowUnsafeGpgProgram"),
   f("gpg.defaultKeyCommand", "allowUnsafeGpgProgram"),
-  i("gc.recentObjectsHook", "allowUnsafeExec"),
-  i("include.path", "allowUnsafeInclude"),
+  c("gc.recentObjectsHook", "allowUnsafeExec"),
+  c("include.path", "allowUnsafeInclude"),
   f("includeIf", "allowUnsafeInclude"),
-  i("init.templateDir", "allowUnsafeTemplateDir"),
-  i("interactive.diffFilter", "allowUnsafePager"),
+  c("init.templateDir", "allowUnsafeTemplateDir"),
+  c("interactive.diffFilter", "allowUnsafePager"),
   f("pager.", "allowUnsafePager"),
   f("merge.driver", "allowUnsafeMergeDriver"),
   f("mergetool.path", "allowUnsafeMergeDriver"),
@@ -64348,8 +64372,8 @@ const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   f("protocol.allow", "allowUnsafeProtocolOverride"),
   f("remote.receivepack", "allowUnsafePack"),
   f("remote.uploadpack", "allowUnsafePack"),
-  i("uploadpack.packObjectsHook", "allowUnsafePack"),
-  i("sequence.editor", "allowUnsafeEditor"),
+  c("uploadpack.packObjectsHook", "allowUnsafePack"),
+  c("sequence.editor", "allowUnsafeEditor"),
   f("submodule.update", "allowUnsafeSubmodule"),
   f("tar.command", "allowUnsafeCommandBinaries"),
   f("trailer.cmd", "allowUnsafeCommandBinaries"),
@@ -64357,50 +64381,50 @@ const dist_se = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   f("url.insteadOf", "allowUnsafeUrlRewrite"),
   // catch-all configuration using the "foo.command", "bar.cmd" or "baz.someHook" naming conventions,
   // only blocked when the `recommended` checks are enabled
-  i(/command$/, "allowUnsafeCommandBinaries", "/command$/", "recommended"),
-  i(/\.cmd$/, "allowUnsafeCommandBinaries", "/\\.cmd$/", "recommended"),
-  i(/hook$/, "allowUnsafeCommandBinaries", "/hook$/", "recommended")
+  c(/command$/, "allowUnsafeCommandBinaries", "/command$/", "recommended"),
+  c(/\.cmd$/, "allowUnsafeCommandBinaries", "/\\.cmd$/", "recommended"),
+  c(/hook$/, "allowUnsafeCommandBinaries", "/hook$/", "recommended")
 ];
-function* dist_ue(e, t) {
+function* dist_pe(e, t) {
   for (const n of t)
-    for (const o of dist_de) {
-      const a = o(e, n);
-      a && (yield a);
+    for (const a of dist_he) {
+      const o = a(e, n);
+      o && (yield o);
     }
 }
-function m(e, t, n, {
-  name: o = String(t),
-  exceptTask: a,
+function u(e, t, n, {
+  name: a = String(t),
+  exceptTask: o,
   globalOnly: s = !1,
   withValue: r = !1,
-  level: u = "default"
+  level: i = "default"
 } = {}) {
-  const p = typeof t == "string" ? new RegExp(`\\s*${t.toLowerCase()}`) : t, w = `Use of ${e ? `${e} with option ` : ""}${o} is not permitted without enabling ${n}`;
-  return function(c, d) {
-    if (!(e && c !== e) && !(a && c === a) && !(s && !d.isGlobal) && !(r && d.value === void 0) && p.test(d.name))
+  const p = typeof t == "string" ? new RegExp(`\\s*${t.toLowerCase()}`) : t, v = `Use of ${e ? `${e} with option ` : ""}${a} is not permitted without enabling ${n}`;
+  return function(h, d) {
+    if (!(e && h !== e) && !(o && h === o) && !(s && !d.isGlobal) && !(r && d.value === void 0) && p.test(d.name))
       return {
         category: n,
-        level: u,
-        message: w
+        level: i,
+        message: v
       };
   };
 }
-const y = { globalOnly: !0, withValue: !0 }, dist_de = [
-  m(null, /--(upload|receive)-pack/, "allowUnsafePack", {
+const dist_E = { globalOnly: !0, withValue: !0 }, dist_he = [
+  u(null, /--(upload|receive)-pack/, "allowUnsafePack", {
     name: "--upload-pack or --receive-pack"
   }),
-  m("clone", /^-\w*u/, "allowUnsafePack"),
-  m("clone", "--u", "allowUnsafePack"),
+  u("clone", /^-\w*u/, "allowUnsafePack"),
+  u("clone", "--u", "allowUnsafePack"),
   // `--exec` names the program run on the remote end of `push`, `send-pack`, `fetch-pack`, `archive` and
   // (undocumented) `ls-remote`, `rebase` uses it for a command run after each commit
-  m(null, /^--exec$/, "allowUnsafePack", {
+  u(null, /^--exec$/, "allowUnsafePack", {
     name: "--exec",
     exceptTask: "rebase"
   }),
   // `git` accepts unambiguous abbreviations of long options, so `--ex` and `--exe` are `--exec`
-  m("rebase", /^(-x|--ex(ec?)?)$/, "allowUnsafeExec", { name: "-x or --exec" }),
+  u("rebase", /^(-x|--ex(ec?)?)$/, "allowUnsafeExec", { name: "-x or --exec" }),
   // `git filter-branch` runs the value of each of these through `eval`
-  m(
+  u(
     "filter-branch",
     /^--(setup|(env|tree|index|parent|msg|commit|tag-name)-filter)$/,
     "allowUnsafeExec",
@@ -64408,66 +64432,66 @@ const y = { globalOnly: !0, withValue: !0 }, dist_de = [
   ),
   // `git send-email` runs the value of each of these as a shell command. It reads its options with Perl's
   // Getopt::Long, which accepts unambiguous abbreviations (`--to-cm`, `--sendm`) and a single leading dash.
-  m("send-email", /^--?(to-cm|cc-cm|hea|sendm)[a-z-]*(=|$)/, "allowUnsafeExec", {
+  u("send-email", /^--?(to-cm|cc-cm|hea|sendm)[a-z-]*(=|$)/, "allowUnsafeExec", {
     name: "--to-cmd, --cc-cmd, --header-cmd or --sendmail-cmd"
   }),
   // `git difftool` runs the value of `-x` / `--extcmd` as the diff command. It passes options it doesn't
   // know on to `git diff`, so an abbreviation such as `--extc` is never read as `--extcmd`, and in a short
   // cluster `x` is only `-x` when it follows difftool's own switches (`-d`, `-g`, `-h`, `-y`): in `-tlinux`
   // it is part of the tool name, and a cluster such as `-px` is handed to `git diff` as a whole.
-  m("difftool", /^(-[dghy]*x|--extcmd$)/, "allowUnsafeExec", {
+  u("difftool", /^(-[dghy]*x|--extcmd$)/, "allowUnsafeExec", {
     name: "-x or --extcmd"
   }),
   // `git grep` configures a pager with `-O<cmd>` (potentially clustered as `-iO<cmd>`), or through the long-form
   // `--open-files-in-pager`. Without a value both use the configured pager, so are permitted.
-  m("grep", /^-\w*O./, "allowUnsafePager", { name: "-O" }),
-  m("grep", "--open-files-in-pager", "allowUnsafePager", { withValue: !0 }),
+  u("grep", /^-\w*O./, "allowUnsafePager", { name: "-O" }),
+  u("grep", "--open-files-in-pager", "allowUnsafePager", { withValue: !0 }),
   // options that write their output to a path named in the command, enforced with the recommended checks:
   // `--output=<file>` is a diff option (`diff`, `log`, `show`, `format-patch`, ...) and an `archive` option,
   // `format-patch -o <dir>` / `--output-directory` and `archive -o <file>` are their short / directory forms.
   // `--output-indicator-*` are unrelated diff options and remain permitted.
-  m(null, /^--output$/, "allowUnsafeOutputPath", {
+  u(null, /^--output$/, "allowUnsafeOutputPath", {
     name: "--output",
     level: "recommended"
   }),
-  m("format-patch", /^(-\w*o|--output-directory$)/, "allowUnsafeOutputPath", {
+  u("format-patch", /^(-\w*o|--output-directory$)/, "allowUnsafeOutputPath", {
     name: "-o or --output-directory",
     level: "recommended"
   }),
-  m("archive", /^-\w*o/, "allowUnsafeOutputPath", {
+  u("archive", /^-\w*o/, "allowUnsafeOutputPath", {
     name: "-o",
     level: "recommended"
   }),
-  m(null, "--template", "allowUnsafeTemplateDir"),
-  m(null, "--exec-path", "allowUnsafeExec", y),
+  u(null, "--template", "allowUnsafeTemplateDir"),
+  u(null, "--exec-path", "allowUnsafeExec", dist_E),
   // `git` reads the configuration of whichever repository these name, so the
   // directory alone is enough to deliver config the argv guards never see
-  m(null, "--git-dir", "allowUnsafeConfigPaths", y),
-  m(null, "--work-tree", "allowUnsafeConfigPaths", y),
-  m(null, /^-C$/, "allowUnsafeConfigPaths", { ...y, name: "-C" })
+  u(null, "--git-dir", "allowUnsafeConfigPaths", dist_E),
+  u(null, "--work-tree", "allowUnsafeConfigPaths", dist_E),
+  u(null, /^-C$/, "allowUnsafeConfigPaths", { ...dist_E, name: "-C" })
 ];
-function dist_R(e, t, n) {
-  return [...dist_ue(e, t), ...dist_ae(n)];
+function dist_M(e, t, n) {
+  return [...dist_pe(e, t), ...ie(n)];
 }
-function dist_Ae(...e) {
-  const { flags: t, taskIndex: n } = dist_te(e), o = n < e.length ? String(e[n]).toLowerCase() : null, a = o !== null ? e.slice(n + 1) : [], { positionals: s, pathspecs: r } = ne(a, o, t), u = dist_Y(o, t, s);
+function dist_Ge(...e) {
+  const { flags: t, taskIndex: n } = dist_G(e), a = n < e.length ? String(e[n]).toLowerCase() : null, o = a !== null ? e.slice(n + 1) : [], { positionals: s, pathspecs: r } = dist_re(o, a, t), i = dist_te(a, t, s);
   return {
-    task: o,
-    flags: t.map(dist_ge),
+    task: a,
+    flags: t.map(dist_ve),
     paths: r,
-    config: u,
-    vulnerabilities: dist_me(dist_R(o, t, u))
+    config: i,
+    vulnerabilities: dist_we(dist_M(a, t, i))
   };
 }
-function dist_me(e) {
+function dist_we(e) {
   return Object.defineProperty(e, "vulnerabilities", {
     value: e
   });
 }
-function dist_ge({ value: e, name: t }) {
+function dist_ve({ value: e, name: t }) {
   return e !== void 0 ? { name: t, value: e } : { name: t };
 }
-const dist_pe = Object.freeze([
+const dist_be = Object.freeze([
   // identity
   "user.name",
   "user.email",
@@ -64562,22 +64586,22 @@ const dist_pe = Object.freeze([
   "receive.fsckobjects",
   "transfer.fsckobjects"
 ]);
-function dist_he(e) {
+function dist_xe(e) {
   const t = /* @__PURE__ */ new Set(), n = [];
-  for (const o of e) {
-    const a = String(o).trim().toLowerCase();
-    a && (a.includes("*") ? n.push(
+  for (const a of e) {
+    const o = String(a).trim().toLowerCase();
+    o && (o.includes("*") ? n.push(
       new RegExp(
-        `^${a.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`
+        `^${o.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`
       )
-    ) : t.add(a));
+    ) : t.add(o));
   }
-  return (o) => {
-    const a = o.trim().toLowerCase();
-    return t.has(a) || n.some((s) => s.test(a));
+  return (a) => {
+    const o = a.trim().toLowerCase();
+    return t.has(o) || n.some((s) => s.test(o));
   };
 }
-const dist_Fe = dist_he(dist_pe), dist_M = {
+const dist_Me = dist_xe(dist_be), dist_D = {
   editor: "allowUnsafeEditor",
   git_askpass: "allowUnsafeAskPass",
   git_config_global: "allowUnsafeConfigPaths",
@@ -64598,36 +64622,36 @@ const dist_Fe = dist_he(dist_pe), dist_M = {
   prefix: "allowUnsafeConfigPaths",
   ssh_askpass: "allowUnsafeAskPass",
   visual: "allowUnsafeEditor"
-}, dist_G = {
+}, dist_I = {
   home: "allowUnsafeConfigPaths",
   xdg_config_home: "allowUnsafeConfigPaths"
 };
-function dist_N(e) {
-  return Object.hasOwn(dist_G, e);
+function dist_K(e) {
+  return Object.hasOwn(dist_I, e);
 }
-function* dist_we(e) {
+function* dist_Ue(e) {
   const t = parseInt(e.git_config_count ?? "0", 10);
   for (let n = 0; n < t; n++) {
-    const o = e[`git_config_key_${n}`], a = e[`git_config_value_${n}`];
-    o !== void 0 && (yield { key: o.toLowerCase().trim(), value: a, scope: "env" });
+    const a = e[`git_config_key_${n}`], o = e[`git_config_value_${n}`];
+    a !== void 0 && (yield { key: a.toLowerCase().trim(), value: o, scope: "env" });
   }
 }
-function* dist_ve(e, t) {
+function* dist_ye(e, t) {
   for (const n of Object.keys(e))
-    if (dist_N(n) && e[n] !== t[n]) {
-      const o = dist_G[n];
+    if (dist_K(n) && e[n] !== t[n]) {
+      const a = dist_I[n];
       yield {
-        category: o,
+        category: a,
         level: "recommended",
-        message: `Use of "${n.toUpperCase()}" with a value other than the inherited one is not permitted without enabling ${o}`,
+        message: `Use of "${n.toUpperCase()}" with a value other than the inherited one is not permitted without enabling ${a}`,
         envKey: n
       };
     }
 }
-function* dist_be(e) {
+function* dist_Ce(e) {
   for (const t of Object.keys(e))
-    if (dist_T(t)) {
-      const n = dist_M[t];
+    if (dist_j(t)) {
+      const n = dist_D[t];
       yield {
         category: n,
         level: "default",
@@ -64636,47 +64660,47 @@ function* dist_be(e) {
       };
     }
 }
-function dist_T(e) {
-  return Object.hasOwn(dist_M, e);
+function dist_j(e) {
+  return Object.hasOwn(dist_D, e);
 }
-function dist_Ue(e) {
+function dist_Se(e) {
   const t = String(e).toLowerCase().trim();
-  return t.startsWith("git_") || dist_T(t);
+  return t.startsWith("git_") || dist_j(t);
 }
-function dist_$(e) {
+function dist_F(e) {
   const t = {};
-  for (const [n, o] of Object.entries(e)) {
-    const a = n.toLowerCase().trim();
-    (dist_Ue(a) || dist_N(a)) && (t[a] = String(o));
+  for (const [n, a] of Object.entries(e)) {
+    const o = n.toLowerCase().trim();
+    (dist_Se(o) || dist_K(o)) && (t[o] = String(a));
   }
   return t;
 }
-function dist_Le(e, t = {}) {
-  const n = dist_$(e), o = {
+function dist_De(e, t = {}) {
+  const n = dist_F(e), a = {
     read: [],
-    write: [...dist_we(n)]
-  }, a = [
-    ...dist_be(n),
-    ...dist_ve(n, dist_$(t)),
-    ...dist_R(null, [], o)
+    write: [...dist_Ue(n)]
+  }, o = [
+    ...dist_Ce(n),
+    ...dist_ye(n, dist_F(t)),
+    ...dist_M(null, [], a)
   ];
   return {
-    config: o,
-    vulnerabilities: a
+    config: a,
+    vulnerabilities: o
   };
 }
-class dist_E {
+class dist_O {
   constructor(t, n) {
     this.value = t, this.validate = n;
   }
 }
-function dist_Re(e) {
-  return new dist_E(String(e), (t) => {
+function dist_Ie(e) {
+  return new dist_O(String(e), (t) => {
     if (!t || t === "@" || t.includes("..") || t.includes("@{") || t.includes("//") || /[\s~^:?*[\\]/.test(t) || t.endsWith("/") || t.endsWith(".") || t.split("/").some((n) => n.startsWith(".") || n.endsWith(".lock")))
       return "not a valid ref name";
   });
 }
-const dist_ye = [
+const dist_Ee = [
   "https",
   "http",
   "ssh",
@@ -64686,118 +64710,131 @@ const dist_ye = [
   "file",
   "scp",
   "local"
-], dist_xe = new Set(dist_ye), dist_Ce = /^([a-z][a-z0-9+.-]*):\/\//i, dist_Se = /^(?:([^@/]+)@)?([^/:]+):(?!\/\/)/;
-function dist_Me(e, { protocols: t } = {}) {
-  const n = t ? new Set(t) : dist_xe;
-  return new dist_E(String(e), (o) => {
-    const a = dist_Ce.exec(o)?.[1]?.toLowerCase();
-    if (a !== void 0) {
-      if (!n.has(a))
-        return `protocol "${a}" is not permitted`;
+], dist_$e = new Set(dist_Ee), dist_e = /^([a-z][a-z0-9+.-]*):\/\//i, dist_ke = /^(?:([^@/]+)@)?([^/:]+):(?!\/\/)/;
+function dist_Ke(e, { protocols: t } = {}) {
+  const n = t ? new Set(t) : dist_$e;
+  return new dist_O(String(e), (a) => {
+    const o = dist_e.exec(a)?.[1]?.toLowerCase();
+    if (o !== void 0) {
+      if (!n.has(o))
+        return `protocol "${o}" is not permitted`;
       let r;
       try {
-        r = new URL(o);
+        r = new URL(a);
       } catch {
         return "not a valid url";
       }
       return r.hostname.startsWith("-") || decodeURIComponent(r.username).startsWith("-") ? 'host and user names must not start with "-"' : void 0;
     }
-    const s = dist_Se.exec(o);
-    return s && !/^[a-z]:[\\/]/i.test(o) ? n.has("scp") ? s[1]?.startsWith("-") || s[2].startsWith("-") ? 'host and user names must not start with "-"' : void 0 : "scp-like urls are not permitted" : n.has("local") ? void 0 : "local paths are not permitted";
+    const s = dist_ke.exec(a);
+    return s && !/^[a-z]:[\\/]/i.test(a) ? n.has("scp") ? s[1]?.startsWith("-") || s[2].startsWith("-") ? 'host and user names must not start with "-"' : void 0 : "scp-like urls are not permitted" : n.has("local") ? void 0 : "local paths are not permitted";
   });
 }
-class dist_Ee extends Error {
+class dist_Pe extends Error {
 }
-const dist_ke = /[\u0000-\u001f\u007f]/, dist_e = /^[a-z][a-z0-9+.-]*::/i, dist_P = /* @__PURE__ */ new Set(["-c", "--config", "--config-env"]), dist_O = /* @__PURE__ */ new Set([
-  ...[...S.short].filter(([, e]) => e).map(([e]) => `-${e}`),
-  ...[...S.long].map((e) => `--${e}`)
+const dist_Oe = /[\u0000-\u001f\u007f]/, dist_Ae = /^[a-z][a-z0-9+.-]*::/i, dist_L = /* @__PURE__ */ new Set(["-c", "--config", "--config-env"]), W = /* @__PURE__ */ new Set([
+  ...[...dist_k.short].filter(([, e]) => e).map(([e]) => `-${e}`),
+  ...[...dist_k.long].map((e) => `--${e}`)
 ]);
-function g(e) {
-  throw new dist_Ee(e);
+function dist_Fe(e, t) {
+  if (!e.startsWith("-") || e === "--" || e.length < 2 || e.includes("="))
+    return !1;
+  if (e.startsWith("--"))
+    return !0;
+  const n = dist_T(t), a = dist_$(e, n), o = a[a.length - 1];
+  return a.length === 1 && o.name === e && e.length > 2 ? !0 : [...e.slice(1)].some((s) => !n.short.has(s)) || o.needsNext;
 }
-function dist_$e(e) {
+function g(e) {
+  throw new dist_Pe(e);
+}
+function dist_Le(e) {
   return Array.isArray(e) && Array.isArray(e.raw) && Object.isFrozen(e);
 }
-function dist_U(e) {
+function b(e) {
   return JSON.stringify(String(e));
 }
-function dist_A(e) {
+function dist_R(e) {
   let t;
-  if (e instanceof dist_E) {
+  if (e instanceof dist_O) {
     t = e.value;
     const n = e.validate(t);
-    n && g(`interpolated value ${dist_U(t)} is rejected: ${n}`);
+    n && g(`interpolated value ${b(t)} is rejected: ${n}`);
   } else typeof e == "string" ? t = e : typeof e == "number" && Number.isFinite(e) ? t = String(e) : g(
     `interpolated values must be strings, finite numbers or arrays of them, received ${typeof e}`
   );
-  return dist_ke.test(t) && g(`interpolated value ${dist_U(t)} contains control characters`), dist_e.test(t) && g(`interpolated value ${dist_U(t)} would select a git remote helper transport`), t;
+  return dist_Oe.test(t) && g(`interpolated value ${b(t)} contains control characters`), dist_Ae.test(t) && g(`interpolated value ${b(t)} would select a git remote helper transport`), t;
 }
-function dist_Pe(e, t) {
+function dist_We(e, t) {
   const n = [];
-  let o = [];
-  const a = () => {
-    o.length && (n.push(o), o = []);
+  let a = [];
+  const o = () => {
+    a.length && (n.push(a), a = []);
   };
   return e.forEach((s, r) => {
-    for (const u of s.split(/(\s+)/))
-      /^\s+$/.test(u) ? a() : u && o.push({ text: u });
-    r < t.length && o.push({ text: "", value: t[r] });
-  }), a(), n;
+    for (const i of s.split(/(\s+)/))
+      /^\s+$/.test(i) ? o() : i && a.push({ text: i });
+    r < t.length && a.push({ text: "", value: t[r] });
+  }), o(), n;
 }
-function dist_Ge(e, t) {
-  dist_$e(e) || g("must be used as a tagged template literal");
+function dist_je(e, t) {
+  dist_Le(e) || g("must be used as a tagged template literal");
   const n = [];
-  let o, a = !1, s;
-  for (const r of dist_Pe(e, t)) {
-    if (r.every((l) => !("value" in l))) {
-      const l = r.map((x) => x.text).join("");
-      n.push(l), s = l, a || (a = o !== void 0 && l === "--"), o === void 0 && !l.startsWith("-") && !dist_O.has(n.at(-2) ?? "") && (o = l);
+  let a, o = !1, s, r = !1, i = !1;
+  const p = [], v = () => dist_P(a, p);
+  for (const m of dist_We(e, t)) {
+    if (m.every((l) => !("value" in l))) {
+      const l = m.map((S) => S.text).join("");
+      n.push(l), s = l, a !== void 0 && !o && (l === "--" ? (r ? i = !0 : o = !0, r = !1) : r ? r = !1 : (r = dist_Fe(l, a), l.startsWith("-") || p.push(l))), a === void 0 && !l.startsWith("-") && !W.has(n.at(-2) ?? "") && (a = l);
       continue;
     }
-    const p = !("value" in r[0]);
-    s !== void 0 && dist_P.has(s) && !p && g(
+    const d = !("value" in m[0]);
+    s !== void 0 && dist_L.has(s) && !d && g(
       'configuration keys must be written literally, use "-c some.key=${value}" rather than "-c ${value}"'
     );
-    const h = p && (r[0].text.startsWith("-") || s !== void 0 && dist_O.has(s));
-    if (o === void 0 && !h && g(
+    const B = d && (m[0].text.startsWith("-") || s !== void 0 && W.has(s));
+    if (a === void 0 && !B && g(
       'the git sub-command must be written literally, interpolated values before it can only be used as option values, for example "-c user.name=${name}"'
-    ), r.length === 1) {
-      const { value: l } = r[0];
+    ), r = !1, m.length === 1) {
+      const { value: l } = m[0];
       if (dist_r(l))
-        n.push(l);
+        (v() || i) && dist_o(l).some((S) => S.startsWith("-")) && g(
+          v() ? `pathspec value ${b(l)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"` : `pathspec value ${b(l)} would be read as an option, an earlier "--" is the value of an option rather than the end of the options`
+        ), n.push(l);
       else
-        for (const x of Array.isArray(l) ? l : [l]) {
-          const C = dist_A(x);
-          C.startsWith("-") && !a && g(
-            `interpolated value ${dist_U(C)} would be read as an option, values that may start with "-" must follow "--" or be wrapped with pathspec()`
-          ), n.push(C);
+        for (const S of Array.isArray(l) ? l : [l]) {
+          const U = dist_R(S);
+          U.startsWith("-") && !o && g(
+            i ? `interpolated value ${b(U)} would be read as an option, the earlier "--" is the value of an option rather than the end of the options, write "--" after a non-option argument or use "--option=\${value}"` : `interpolated value ${b(U)} would be read as an option, values that may start with "-" must follow "--" or be wrapped with pathspec()`
+          ), U.startsWith("-") && v() && g(
+            `interpolated value ${b(U)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"`
+          ), n.push(U);
         }
       s = void 0;
       continue;
     }
-    let c = "", d = -1;
-    for (const l of r)
-      "value" in l ? ((Array.isArray(l.value) || dist_r(l.value)) && g("arrays and pathspecs must be interpolated as a standalone argument"), d < 0 && (d = c.length), c += dist_A(l.value)) : c += l.text;
-    if (d === 0 && c.startsWith("-") && !a && g(`interpolated value ${dist_U(c)} would be read as an option`), d > 0 && c.startsWith("-") && !a) {
-      const l = c.indexOf("=");
-      (l < 0 || l >= d) && g(
+    let w = "", x = -1;
+    for (const l of m)
+      "value" in l ? ((Array.isArray(l.value) || dist_r(l.value)) && g("arrays and pathspecs must be interpolated as a standalone argument"), x < 0 && (x = w.length), w += dist_R(l.value)) : w += l.text;
+    if (x === 0 && w.startsWith("-") && (!o || v()) && g(`interpolated value ${b(w)} would be read as an option`), x > 0 && w.startsWith("-") && !o) {
+      const l = w.indexOf("=");
+      (l < 0 || l >= x) && g(
         'interpolated values in options must follow "=", for example "--message=${value}"'
       );
     }
-    if (s !== void 0 && dist_P.has(s)) {
-      const l = c.indexOf("=");
-      (l < 0 || l >= d) && g(
+    if (s !== void 0 && dist_L.has(s)) {
+      const l = w.indexOf("=");
+      (l < 0 || l >= x) && g(
         'configuration keys must be written literally, use "-c some.key=${value}" rather than "-c ${value}"'
       );
     }
-    const k = /^(?:--config(?:-env)?=|-c(?=.))/.exec(c)?.[0];
-    if (k && !a) {
-      const l = c.indexOf("=", k.length);
-      (l < 0 || l >= d) && g('configuration keys must be written literally, use "--config=some.key=${value}"');
+    const A = /^(?:--config(?:-env)?=|-c(?=.))/.exec(w)?.[0];
+    if (A && !o) {
+      const l = w.indexOf("=", A.length);
+      (l < 0 || l >= x) && g('configuration keys must be written literally, use "--config=some.key=${value}"');
     }
-    n.push(c), s = void 0;
+    n.push(w), s = void 0;
   }
-  return o === void 0 && g("no git sub-command supplied"), n;
+  return a === void 0 && g("no git sub-command supplied"), n;
 }
 
 //# sourceMappingURL=index.mjs.map
@@ -64821,47 +64858,47 @@ var promise_deferred_dist = __nccwpck_require__(9997);
 
 
 
-class simple_git_dist_A extends Error {
+class dist_A extends Error {
   constructor(e, n) {
     super(n), this.task = e, Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-class dist_Be extends simple_git_dist_A {
+class simple_git_dist_Ie extends dist_A {
   constructor(e, n) {
     super(void 0, n), this.config = e;
   }
 }
-class x extends simple_git_dist_A {
+class x extends dist_A {
   constructor(e, n, r) {
     super(e, r), this.task = e, this.plugin = n, Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-class dist_ut extends simple_git_dist_A {
+class dist_ct extends dist_A {
   constructor(e, n) {
     super(void 0, n || String(e)), this.git = e;
   }
 }
-class dist_Ie extends simple_git_dist_A {
+class simple_git_dist_Ue extends dist_A {
   constructor(e) {
     super(void 0, e);
   }
 }
-const simple_git_dist_U = "\0", dist_W = () => {
+const dist_U = "\0", dist_W = () => {
 };
-function simple_git_dist_Ue(t) {
+function simple_git_dist_Fe(t) {
   return typeof t != "function" ? dist_W : t;
 }
-function simple_git_dist_Fe(t) {
+function simple_git_dist_Ge(t) {
   return typeof t == "function" && t !== dist_W;
 }
-function simple_git_dist_Ge(t, e) {
+function dist_ze(t, e) {
   const n = t.indexOf(e);
   return n <= 0 ? [t, ""] : [t.substr(0, n), t.substr(n + 1)];
 }
-function dist_ze(t, e = 0) {
+function dist_qe(t, e = 0) {
   return dist_Bt(t) && t.length > e ? t[e] : void 0;
 }
-function simple_git_dist_P(t, e = 0) {
+function simple_git_dist_M(t, e = 0) {
   if (dist_Bt(t) && t.length > e)
     return t[t.length - 1 - e];
 }
@@ -64875,19 +64912,19 @@ function simple_git_dist_H(t = "", e = !0, n = `
     return o && r.push(o), r;
   }, []);
 }
-function dist_ct(t, e) {
+function dist_ft(t, e) {
   return simple_git_dist_H(t, !0).map((n) => e(n));
 }
 function dist_It(t) {
   return (0,dist.exists)(t, dist.FOLDER);
 }
-function dist_C(t, e) {
+function simple_git_dist_O(t, e) {
   return Array.isArray(t) ? t.includes(e) || t.push(e) : t.add(e), e;
 }
-function dist_qe(t, e) {
+function simple_git_dist_Ke(t, e) {
   return Array.isArray(t) && !t.includes(e) && t.push(e), t;
 }
-function dist_ft(t, e) {
+function dist_lt(t, e) {
   if (Array.isArray(t)) {
     const n = t.indexOf(e);
     n >= 0 && t.splice(n, 1);
@@ -64895,7 +64932,7 @@ function dist_ft(t, e) {
     t.delete(e);
   return e;
 }
-const dist_lt = Object.prototype.toString.call.bind(Object.prototype.toString);
+const dist_ht = Object.prototype.toString.call.bind(Object.prototype.toString);
 function dist_(t) {
   return Array.isArray(t) ? t : [t];
 }
@@ -64920,10 +64957,10 @@ function simple_git_dist_F(t, e) {
 function simple_git_dist_G(t) {
   return (Array.isArray(t) ? Buffer.concat(t) : t).toString("utf-8");
 }
-function dist_Ke(t) {
+function simple_git_dist_We(t) {
   return t ? Buffer.isBuffer(t) ? t.length : Buffer.byteLength(t) : 0;
 }
-function dist_We(t, e) {
+function dist_He(t, e) {
   const n = {};
   return e.forEach((r) => {
     t[r] !== void 0 && (n[r] = t[r]);
@@ -64940,15 +64977,15 @@ function dist_y(t, e, n) {
   return e(t) ? t : arguments.length > 2 ? n : void 0;
 }
 const simple_git_dist_V = (t) => Array.isArray(t);
-function dist_ot(t, e) {
+function dist_it(t, e) {
   const n = dist_r(t) ? "string" : typeof t;
   return /number|string|boolean/.test(n) && (!e || !e.includes(n));
 }
-const p = (t) => typeof t == "string" || dist_r(t), dist_He = (t) => p(t) || Buffer.isBuffer(t), simple_git_dist_z = (t) => p(t) || Array.isArray(t) && t.every(p);
-function dist_ht(t) {
-  return !!t && dist_lt(t) === "[object Object]";
+const p = (t) => typeof t == "string" || dist_r(t), dist_Ve = (t) => p(t) || Buffer.isBuffer(t), simple_git_dist_z = (t) => p(t) || Array.isArray(t) && t.every(p);
+function dist_mt(t) {
+  return !!t && dist_ht(t) === "[object Object]";
 }
-function dist_Ve(t) {
+function dist_Ye(t) {
   return typeof t == "function";
 }
 const dist_Ft = (t) => t == null || "number|boolean|function".includes(typeof t) ? !1 : typeof t.length == "number";
@@ -64961,12 +64998,12 @@ class dist_q {
     return new dist_q(this.stdOut.toString("utf8"), this.stdErr.toString("utf8"));
   }
 }
-function dist_Ye() {
+function dist_Qe() {
   throw new Error("LineParser:useMatches not implemented");
 }
 class l {
   constructor(e, n) {
-    this.matches = [], this.useMatches = dist_Ye, this.parse = (r, s) => (this.resetMatches(), this._regExp.every((o, i) => this.addMatch(o, i, r(i))) ? this.useMatches(s, this.prepareMatches()) !== !1 : !1), this._regExp = Array.isArray(e) ? e : [e], n && (this.useMatches = n);
+    this.matches = [], this.useMatches = dist_Qe, this.parse = (r, s) => (this.resetMatches(), this._regExp.every((o, i) => this.addMatch(o, i, r(i))) ? this.useMatches(s, this.prepareMatches()) !== !1 : !1), this._regExp = Array.isArray(e) ? e : [e], n && (this.useMatches = n);
   }
   resetMatches() {
     this.matches.length = 0;
@@ -64990,56 +65027,56 @@ class simple_git_dist_N extends l {
     (e > 0 || n.length > 1) && super.pushMatch(e, n);
   }
 }
-const dist_Qe = {
+const dist_Xe = {
   binary: "git",
   maxConcurrentProcesses: 5,
   config: [],
   trimmed: !1
 };
-function dist_Xe(...t) {
+function dist_Je(...t) {
   const e = process.cwd(), n = Object.assign(
-    { baseDir: e, ...dist_Qe },
+    { baseDir: e, ...dist_Xe },
     ...t.filter((r) => typeof r == "object" && r)
   );
   return n.baseDir = n.baseDir || e, n.trimmed = n.trimmed === !0, n;
 }
 function dist_Gt(t, e = []) {
-  return dist_ht(t) ? Object.keys(t).reduce((n, r) => {
+  return dist_mt(t) ? Object.keys(t).reduce((n, r) => {
     const s = t[r];
     if (dist_r(s))
       n.push(s);
-    else if (dist_ot(s, ["boolean"]))
+    else if (dist_it(s, ["boolean"]))
       n.push(r + "=" + s);
     else if (Array.isArray(s))
       for (const o of s)
-        dist_ot(o, ["string", "number"]) || n.push(r + "=" + o);
+        dist_it(o, ["string", "number"]) || n.push(r + "=" + o);
     else
       n.push(r);
     return n;
   }, e) : e;
 }
-function dist_m(t, e = 0, n = !1) {
+function m(t, e = 0, n = !1) {
   const r = [];
   for (let s = 0, o = e < 0 ? t.length : e; s < o; s++)
     "string|number".includes(typeof t[s]) && r.push(String(t[s]));
-  return dist_Gt(dist_mt(t), r), n || r.push(...dist_Je(t)), r;
+  return dist_Gt(dist_pt(t), r), n || r.push(...dist_Ze(t)), r;
 }
-function dist_Je(t) {
-  const e = typeof simple_git_dist_P(t) == "function";
-  return simple_git_dist_j(dist_y(simple_git_dist_P(t, e ? 1 : 0), simple_git_dist_V, []));
+function dist_Ze(t) {
+  const e = typeof simple_git_dist_M(t) == "function";
+  return simple_git_dist_j(dist_y(simple_git_dist_M(t, e ? 1 : 0), simple_git_dist_V, []));
 }
-function dist_mt(t) {
-  const e = dist_Ve(simple_git_dist_P(t));
-  return dist_y(simple_git_dist_P(t, e ? 1 : 0), dist_ht);
+function dist_pt(t) {
+  const e = dist_Ye(simple_git_dist_M(t));
+  return dist_y(simple_git_dist_M(t, e ? 1 : 0), dist_mt);
 }
-function u(t, e = !0) {
-  const n = simple_git_dist_Ue(simple_git_dist_P(t));
-  return e || simple_git_dist_Fe(n) ? n : void 0;
+function dist_u(t, e = !0) {
+  const n = simple_git_dist_Fe(simple_git_dist_M(t));
+  return e || simple_git_dist_Ge(n) ? n : void 0;
 }
 function dist_kt(t, e) {
   return t(e.stdOut, e.stdErr);
 }
-function dist_S(t, e, n, r = !0) {
+function S(t, e, n, r = !0) {
   return dist_(n).forEach((s) => {
     for (let o = simple_git_dist_H(s, r), i = 0, a = o.length; i < a; i++) {
       const c = (h = 0) => {
@@ -65050,74 +65087,74 @@ function dist_S(t, e, n, r = !0) {
     }
   }), t;
 }
-var dist_Ze = /* @__PURE__ */ ((t) => (t.BARE = "bare", t.IN_TREE = "tree", t.IS_REPO_ROOT = "root", t))(dist_Ze || {});
-const dist_pt = ({ exitCode: t }, e, n, r) => {
-  if (t === simple_git_dist_Y.UNCLEAN && rn(e))
+var dist_tn = /* @__PURE__ */ ((t) => (t.BARE = "bare", t.IN_TREE = "tree", t.IS_REPO_ROOT = "root", t))(dist_tn || {});
+const dist_dt = ({ exitCode: t }, e, n, r) => {
+  if (t === simple_git_dist_Y.UNCLEAN && sn(e))
     return n(Buffer.from("false"));
   r(e);
 }, dist_zt = (t) => t.trim() === "true";
-function dist_tn(t) {
+function en(t) {
   switch (t) {
     case "bare":
-      return nn();
+      return rn();
     case "root":
-      return en();
+      return nn();
   }
   return {
     commands: ["rev-parse", "--is-inside-work-tree"],
     format: "utf-8",
-    onError: dist_pt,
+    onError: dist_dt,
     parser: dist_zt
   };
 }
-function en() {
+function nn() {
   return {
     commands: ["rev-parse", "--git-dir"],
     format: "utf-8",
-    onError: dist_pt,
+    onError: dist_dt,
     parser(e) {
       return /^\.(git)?$/.test(e.trim());
     }
   };
 }
-function nn() {
+function rn() {
   return {
     commands: ["rev-parse", "--is-bare-repository"],
     format: "utf-8",
-    onError: dist_pt,
+    onError: dist_dt,
     parser: dist_zt
   };
 }
-function rn(t) {
+function sn(t) {
   return /(Not a git repository|Kein Git-Repository)/i.test(String(t));
 }
-class sn {
+class dist_on {
   constructor(e) {
     this.paths = [], this.files = [], this.folders = [], this.dryRun = e;
   }
 }
-const dist_on = /^[a-z]+\s*/i, dist_an = /^[a-z]+\s+[a-z]+\s*/i, dist_un = /\/$/;
-function dist_cn(t, e) {
-  const n = new sn(t), r = t ? dist_an : dist_on;
+const dist_an = /^[a-z]+\s*/i, dist_un = /^[a-z]+\s+[a-z]+\s*/i, dist_cn = /\/$/;
+function dist_fn(t, e) {
+  const n = new dist_on(t), r = t ? dist_un : dist_an;
   return simple_git_dist_H(e).forEach((s) => {
     const o = s.replace(r, "");
-    n.paths.push(o), (dist_un.test(o) ? n.folders : n.files).push(o);
+    n.paths.push(o), (dist_cn.test(o) ? n.folders : n.files).push(o);
   }), n;
 }
 const dist_qt = [];
-function dist_fn(t) {
+function dist_ln(t) {
   return {
     commands: dist_qt,
     format: "empty",
     parser: t
   };
 }
-function b(t) {
+function dist_b(t) {
   return {
     commands: dist_qt,
     format: "empty",
     parser() {
-      throw typeof t == "string" ? new dist_Ie(t) : t;
+      throw typeof t == "string" ? new simple_git_dist_Ue(t) : t;
     }
   };
 }
@@ -65139,54 +65176,54 @@ function dist_Kt(t) {
     }
   };
 }
-function dist_ln(t) {
+function dist_hn(t) {
   return t.format === "buffer";
 }
 function dist_t(t) {
   return t.format === "empty" || !t.commands.length;
 }
-const dist_hn = "Git clean interactive mode is not supported", dist_mn = 'Git clean mode parameter ("n" or "f") is required', dist_pn = "Git clean unknown option found in: ";
+const dist_mn = "Git clean interactive mode is not supported", dist_pn = 'Git clean mode parameter ("n" or "f") is required', dist_dn = "Git clean unknown option found in: ";
 var dist_Wt = /* @__PURE__ */ ((t) => (t.DRY_RUN = "n", t.FORCE = "f", t.IGNORED_INCLUDED = "x", t.IGNORED_ONLY = "X", t.EXCLUDING = "e", t.QUIET = "q", t.RECURSIVE = "d", t))(dist_Wt || {});
 const dist_Ht = /* @__PURE__ */ new Set([
   "i",
   ...simple_git_dist_j(Object.values(dist_Wt))
 ]);
-function dist_dn(t, e) {
-  const { cleanMode: n, options: r, valid: s } = dist_wn(t);
-  return n ? s.options ? (r.push(...e), r.some(dist_kn) ? b(dist_hn) : dist_gn(n, r)) : b(dist_pn + JSON.stringify(t)) : b(dist_mn);
-}
 function dist_gn(t, e) {
+  const { cleanMode: n, options: r, valid: s } = dist_bn(t);
+  return n ? s.options ? (r.push(...e), r.some(_n) ? dist_b(dist_mn) : yn(n, r)) : dist_b(dist_dn + JSON.stringify(t)) : dist_b(dist_pn);
+}
+function yn(t, e) {
   return {
     commands: ["clean", `-${t}`, ...e],
     format: "utf-8",
     parser(r) {
-      return dist_cn(t === "n", r);
+      return dist_fn(t === "n", r);
     }
   };
 }
-function yn(t) {
+function dist_wn(t) {
   return Array.isArray(t) && t.every((e) => dist_Ht.has(e));
 }
-function dist_wn(t) {
+function dist_bn(t) {
   let e, n = [], r = { cleanMode: !1, options: !0 };
   return t.replace(/[^a-z]i/g, "").split("").forEach((s) => {
-    dist_bn(s) ? (e = s, r.cleanMode = !0) : r.options = r.options && Tn(n[n.length] = `-${s}`);
+    Tn(s) ? (e = s, r.cleanMode = !0) : r.options = r.options && dist_kn(n[n.length] = `-${s}`);
   }), {
     cleanMode: e,
     options: n,
     valid: r
   };
 }
-function dist_bn(t) {
+function Tn(t) {
   return t === "f" || t === "n";
 }
-function Tn(t) {
+function dist_kn(t) {
   return /^-[a-z]$/i.test(t) && dist_Ht.has(t.charAt(1));
 }
-function dist_kn(t) {
+function _n(t) {
   return /^-[^\-]/.test(t) ? t.indexOf("i") > 0 : t === "--interactive";
 }
-class _n {
+class dist_vn {
   constructor() {
     this.files = [], this.values = /* @__PURE__ */ Object.create(null);
   }
@@ -65195,7 +65232,7 @@ class _n {
   }
   addFile(e) {
     if (!(e in this.values)) {
-      const n = simple_git_dist_P(this.files);
+      const n = simple_git_dist_M(this.files);
       this.values[e] = n ? Object.create(this.values[n]) : {}, this.files.push(e);
     }
     return this.values[e];
@@ -65205,13 +65242,13 @@ class _n {
     Object.hasOwn(s, n) ? Array.isArray(s[n]) ? s[n].push(r) : s[n] = [s[n], r] : s[n] = r, this._all = void 0;
   }
 }
-function dist_vn(t) {
-  const e = new _n();
+function dist_En(t) {
+  const e = new dist_vn();
   for (const n of dist_Vt(t))
     e.addValue(n.file, String(n.key), n.value);
   return e;
 }
-function dist_En(t, e) {
+function dist_Sn(t, e) {
   let n = null;
   const r = [], s = /* @__PURE__ */ new Map();
   for (const o of dist_Vt(t, e))
@@ -65224,17 +65261,17 @@ function dist_En(t, e) {
     values: r
   };
 }
-function dist_Sn(t) {
+function Rn(t) {
   return t.replace(/^(file):/, "");
 }
 function* dist_Vt(t, e = null) {
   const n = t.split("\0");
   for (let r = 0, s = n.length - 1; r < s; ) {
-    const o = dist_Sn(n[r++]);
+    const o = Rn(n[r++]);
     let i = n[r++], a = e;
     if (i.includes(`
 `)) {
-      const c = simple_git_dist_Ge(i, `
+      const c = dist_ze(i, `
 `);
       a = c[0], i = c[1];
     }
@@ -65245,7 +65282,7 @@ var dist_Yt = /* @__PURE__ */ ((t) => (t.system = "system", t.global = "global",
 function simple_git_dist_X(t, e) {
   return typeof t == "string" && Object.hasOwn(dist_Yt, t) ? t : e;
 }
-function Rn(t, e, n, r) {
+function On(t, e, n, r) {
   const s = ["config", `--${r}`];
   return n && s.push("--add"), s.push(t, e), {
     commands: s,
@@ -65261,25 +65298,25 @@ function dist_Cn(t, e) {
     commands: n,
     format: "utf-8",
     parser(r) {
-      return dist_En(r, t);
+      return dist_Sn(r, t);
     }
   };
 }
-function On(t) {
+function An(t) {
   const e = ["config", "--list", "--show-origin", "--null"];
   return t && e.push(`--${t}`), {
     commands: e,
     format: "utf-8",
     parser(n) {
-      return dist_vn(n);
+      return dist_En(n);
     }
   };
 }
-function An() {
+function dist_xn() {
   return {
     addConfig(t, e, ...n) {
       return this._runTask(
-        Rn(
+        On(
           t,
           e,
           n[0] === !0,
@@ -65289,52 +65326,52 @@ function An() {
             /* local */
           )
         ),
-        u(arguments)
+        dist_u(arguments)
       );
     },
     getConfig(t, e) {
       return this._runTask(
         dist_Cn(t, simple_git_dist_X(e, void 0)),
-        u(arguments)
+        dist_u(arguments)
       );
     },
     listConfig(...t) {
       return this._runTask(
-        On(simple_git_dist_X(t[0], void 0)),
-        u(arguments)
+        An(simple_git_dist_X(t[0], void 0)),
+        dist_u(arguments)
       );
     }
   };
 }
 var dist_Qt = /* @__PURE__ */ ((t) => (t.ADDED = "A", t.COPIED = "C", t.DELETED = "D", t.MODIFIED = "M", t.RENAMED = "R", t.CHANGED = "T", t.UNMERGED = "U", t.UNKNOWN = "X", t.BROKEN = "B", t))(dist_Qt || {});
-const dist_xn = new Set(Object.values(dist_Qt));
-function $n(t) {
-  return dist_xn.has(t);
+const $n = new Set(Object.values(dist_Qt));
+function Nn(t) {
+  return $n.has(t);
 }
 var dist_vt;
-const Nn = ["-h"], dist_B = /* @__PURE__ */ Symbol("grepQuery");
-class Pn {
+const Pn = ["-h"], B = /* @__PURE__ */ Symbol("grepQuery");
+class Mn {
   constructor() {
     this[dist_vt] = [];
   }
-  *[(dist_vt = dist_B, Symbol.iterator)]() {
-    for (const e of this[dist_B])
+  *[(dist_vt = B, Symbol.iterator)]() {
+    for (const e of this[B])
       yield e;
   }
   and(...e) {
-    return e.length && this[dist_B].push("--and", "(", ...simple_git_dist_F(e, "-e"), ")"), this;
+    return e.length && this[B].push("--and", "(", ...simple_git_dist_F(e, "-e"), ")"), this;
   }
   param(...e) {
-    return this[dist_B].push(...simple_git_dist_F(e, "-e")), this;
+    return this[B].push(...simple_git_dist_F(e, "-e")), this;
   }
 }
-function Mn(...t) {
-  return new Pn().param(...t);
+function Dn(...t) {
+  return new Mn().param(...t);
 }
-function Dn(t) {
+function Ln(t) {
   const e = /* @__PURE__ */ new Set(), n = {};
-  return dist_ct(t, (r) => {
-    const [s, o, i] = r.split(simple_git_dist_U);
+  return dist_ft(t, (r) => {
+    const [s, o, i] = r.split(dist_U);
     e.add(s), (n[s] = n[s] || []).push({
       line: dist_g(o),
       path: s,
@@ -65345,24 +65382,24 @@ function Dn(t) {
     results: n
   };
 }
-function Ln() {
+function jn() {
   return {
     grep(t) {
-      const e = u(arguments), n = dist_m(arguments);
-      for (const s of Nn)
+      const e = dist_u(arguments), n = m(arguments);
+      for (const s of Pn)
         if (n.includes(s))
           return this._runTask(
-            b(`git.grep: use of "${s}" is not supported.`),
+            dist_b(`git.grep: use of "${s}" is not supported.`),
             e
           );
-      typeof t == "string" && (t = Mn().param(t));
+      typeof t == "string" && (t = Dn().param(t));
       const r = ["grep", "--null", "-n", "--full-name", ...n, ...t];
       return this._runTask(
         {
           commands: r,
           format: "utf-8",
           parser(s) {
-            return Dn(s);
+            return Ln(s);
           }
         },
         e
@@ -65371,12 +65408,12 @@ function Ln() {
   };
 }
 var dist_Xt = /* @__PURE__ */ ((t) => (t.MIXED = "mixed", t.SOFT = "soft", t.HARD = "hard", t.MERGE = "merge", t.KEEP = "keep", t))(dist_Xt || {});
-const jn = simple_git_dist_j(Object.values(dist_Xt));
-function Bn(t, e) {
+const Bn = simple_git_dist_j(Object.values(dist_Xt));
+function In(t, e) {
   const n = ["reset"];
   return dist_Jt(t) && n.push(`--${t}`), n.push(...e), d(n);
 }
-function In(t) {
+function Un(t) {
   if (dist_Jt(t))
     return t;
   switch (typeof t) {
@@ -65386,11 +65423,11 @@ function In(t) {
   }
 }
 function dist_Jt(t) {
-  return typeof t == "string" && jn.includes(t);
+  return typeof t == "string" && Bn.includes(t);
 }
 debug_src.formatters.L = (t) => String(dist_Ft(t) ? t.length : "-");
-debug_src.formatters.B = (t) => Buffer.isBuffer(t) ? t.toString("utf8") : dist_lt(t);
-function Un() {
+debug_src.formatters.B = (t) => Buffer.isBuffer(t) ? t.toString("utf8") : dist_ht(t);
+function Fn() {
   return debug_src("simple-git");
 }
 function dist_Et(t, e, n) {
@@ -65400,17 +65437,17 @@ function dist_Et(t, e, n) {
     t(`%s ${r}`, e, ...s), n && n(r, ...s);
   };
 }
-function Fn(t, e, { namespace: n }) {
+function Gn(t, e, { namespace: n }) {
   if (typeof t == "string")
     return t;
   const r = e && e.namespace || "";
   return r.startsWith(n) ? r.substr(n.length + 1) : r || n;
 }
-function simple_git_dist_$(t, e, n, r = Un()) {
-  const s = t && `[${t}]` || "", o = [], i = typeof e == "string" ? r.extend(e) : e, a = Fn(dist_y(e, p), i, r);
+function simple_git_dist_$(t, e, n, r = Fn()) {
+  const s = t && `[${t}]` || "", o = [], i = typeof e == "string" ? r.extend(e) : e, a = Gn(dist_y(e, p), i, r);
   return h(n);
   function c(w, T) {
-    return dist_C(
+    return simple_git_dist_O(
       o,
       simple_git_dist_$(t, a.replace(/^[^:]+/, w), T, r)
     );
@@ -65425,7 +65462,7 @@ function simple_git_dist_$(t, e, n, r = Un()) {
     });
   }
 }
-const simple_git_dist_D = class D {
+const simple_git_dist_L = class L {
   constructor(e = "GitExecutor") {
     this.logLabel = e, this._queue = /* @__PURE__ */ new Map();
   }
@@ -65433,7 +65470,7 @@ const simple_git_dist_D = class D {
     return this._queue.get(e);
   }
   createProgress(e) {
-    const n = D.getName(e.commands[0]), r = simple_git_dist_$(this.logLabel, n);
+    const n = L.getName(e.commands[0]), r = simple_git_dist_$(this.logLabel, n);
     return {
       task: e,
       logger: r,
@@ -65461,18 +65498,18 @@ const simple_git_dist_D = class D {
   attempt(e) {
     const n = this.withProgress(e);
     if (!n)
-      throw new simple_git_dist_A(void 0, "TasksPendingQueue: attempt called for an unknown task");
+      throw new dist_A(void 0, "TasksPendingQueue: attempt called for an unknown task");
     return n.logger("Starting task"), n;
   }
   static getName(e = "empty") {
-    return `task:${e}:${++D.counter}`;
+    return `task:${e}:${++L.counter}`;
   }
 };
-simple_git_dist_D.counter = 0;
-let dist_it = simple_git_dist_D;
-class Gn {
+simple_git_dist_L.counter = 0;
+let dist_at = simple_git_dist_L;
+class zn {
   constructor(e, n, r) {
-    this._executor = e, this._scheduler = n, this._plugins = r, this._chain = Promise.resolve(), this._queue = new dist_it();
+    this._executor = e, this._scheduler = n, this._plugins = r, this._chain = Promise.resolve(), this._queue = new dist_at();
   }
   get cwd() {
     return this._cwd || this._executor.cwd;
@@ -65504,7 +65541,7 @@ class Gn {
     }
   }
   onFatalException(e, n) {
-    const r = n instanceof simple_git_dist_A ? Object.assign(n, { task: e }) : new simple_git_dist_A(e, n && String(n));
+    const r = n instanceof dist_A ? Object.assign(n, { task: e }) : new dist_A(e, n && String(n));
     return this._chain = Promise.resolve(), this._queue.fatal(r), r;
   }
   async attemptRemoteTask(e, n) {
@@ -65519,7 +65556,7 @@ class Gn {
       this.outputHandler,
       n.step("SPAWN")
     ), i = await this.handleTaskData(e, s, o, n.step("HANDLE"));
-    return n("passing response to task's parser as a %s", e.format), dist_ln(e) ? dist_kt(e.parser, i) : dist_kt(e.parser, i.asStrings());
+    return n("passing response to task's parser as a %s", e.format), dist_hn(e) ? dist_kt(e.parser, i) : dist_kt(e.parser, i.asStrings());
   }
   async attemptEmptyTask(e, n) {
     return n("empty task bypassing child process to call to task's parser"), e.parser(this);
@@ -65541,7 +65578,7 @@ class Gn {
           r,
           T,
           (k) => {
-            s.info("custom error handler treated as success"), s("custom error returned a %s", dist_lt(k)), h(
+            s.info("custom error handler treated as success"), s("custom error returned a %s", dist_ht(k)), h(
               new dist_q(
                 Array.isArray(k) ? Buffer.concat(k) : k,
                 Buffer.concat(c)
@@ -65594,7 +65631,7 @@ class Gn {
       ), k.stderr.on(
         "data",
         dist_St(w, "stdErr", o, i.step("stdErr"))
-      ), k.on("error", zn(w, o)), s && (o("Passing child process stdOut/stdErr to custom outputHandler"), s(n, k.stdout, k.stderr, [...r])), this._plugins.exec("spawn.after", void 0, {
+      ), k.on("error", qn(w, o)), s && (o("Passing child process stdOut/stdErr to custom outputHandler"), s(n, k.stdout, k.stderr, [...r])), this._plugins.exec("spawn.after", void 0, {
         ...this.taskContext(e, r),
         spawned: k,
         close(R, v) {
@@ -65622,14 +65659,14 @@ class Gn {
   }
   taskContext(e, n) {
     return {
-      method: String(dist_ze(e.commands) || ""),
+      method: String(dist_qe(e.commands) || ""),
       commands: n,
       env: { ...this.env },
       input: dist_t(e) ? void 0 : e.input
     };
   }
 }
-function zn(t, e) {
+function qn(t, e) {
   return (n) => {
     e("[ERROR] child process exception %o", n), t.push(Buffer.from(String(n.stack), "ascii"));
   };
@@ -65639,18 +65676,18 @@ function dist_St(t, e, n, r) {
     n("%s received %L bytes", e, s), r("%B", s), t.push(s);
   };
 }
-class qn {
+class Kn {
   constructor(e, n, r) {
     this.cwd = e, this._scheduler = n, this._plugins = r, this._chain = this.chain();
   }
   chain() {
-    return new Gn(this, this._scheduler, this._plugins);
+    return new zn(this, this._scheduler, this._plugins);
   }
   push(e) {
     return this._chain.push(e);
   }
 }
-function Kn(t, e, n = dist_W) {
+function Wn(t, e, n = dist_W) {
   const r = (o) => {
     n(null, o);
   }, s = (o) => {
@@ -65659,7 +65696,7 @@ function Kn(t, e, n = dist_W) {
   e.then(r, s);
 }
 function dist_Rt(t, e) {
-  return dist_fn((n) => {
+  return dist_ln((n) => {
     if (!dist_It(t))
       throw new Error(`Git.cwd: cannot change to non-directory "${t}"`);
     return (e || n).cwd = t;
@@ -65667,26 +65704,26 @@ function dist_Rt(t, e) {
 }
 function simple_git_dist_J(t) {
   const e = ["checkout", ...t];
-  return e[1] === "-b" && e.includes("-B") && (e[1] = dist_ft(e, "-B")), d(e);
+  return e[1] === "-b" && e.includes("-B") && (e[1] = dist_lt(e, "-B")), d(e);
 }
-function Wn() {
+function Hn() {
   return {
     checkout() {
       return this._runTask(
-        simple_git_dist_J(dist_m(arguments, 1)),
-        u(arguments)
+        simple_git_dist_J(m(arguments, 1)),
+        dist_u(arguments)
       );
     },
     checkoutBranch(t, e) {
       return this._runTask(
-        simple_git_dist_J(["-b", t, e, ...dist_m(arguments)]),
-        u(arguments)
+        simple_git_dist_J(["-b", t, e, ...m(arguments)]),
+        dist_u(arguments)
       );
     },
     checkoutLocalBranch(t) {
       return this._runTask(
-        simple_git_dist_J(["-b", t, ...dist_m(arguments)]),
-        u(arguments)
+        simple_git_dist_J(["-b", t, ...m(arguments)]),
+        dist_u(arguments)
       );
     }
   };
@@ -65694,40 +65731,40 @@ function Wn() {
 const dist_Zt = (t, e, n) => {
   const r = ["clone", ...n];
   return p(t) && r.push(dist_c(t)), p(e) && r.push(dist_c(e)), d(r);
-}, Hn = (t, e, n) => (dist_C(n, "--mirror"), dist_Zt(t, e, n));
-function dist_Ct(t, e, n, ...r) {
-  return p(n) ? e(n, dist_y(r[0], p), dist_m(arguments)) : b(`git.${t}() requires a string 'repoPath'`);
+}, Vn = (t, e, n) => (simple_git_dist_O(n, "--mirror"), dist_Zt(t, e, n));
+function dist_Ot(t, e, n, ...r) {
+  return p(n) ? e(n, dist_y(r[0], p), m(arguments)) : dist_b(`git.${t}() requires a string 'repoPath'`);
 }
-function Vn() {
+function Yn() {
   return {
     clone(t, ...e) {
       return this._runTask(
-        dist_Ct("clone", dist_Zt, dist_y(t, p), ...e),
-        u(arguments)
+        dist_Ot("clone", dist_Zt, dist_y(t, p), ...e),
+        dist_u(arguments)
       );
     },
     mirror(t, ...e) {
       return this._runTask(
-        dist_Ct("mirror", Hn, dist_y(t, p), ...e),
-        u(arguments)
+        dist_Ot("mirror", Vn, dist_y(t, p), ...e),
+        dist_u(arguments)
       );
     }
   };
 }
-function Yn(t, e, n = !1) {
-  if (!dist_$e(t))
-    return b(
+function Qn(t, e, n = !1) {
+  if (!dist_Le(t))
+    return dist_b(
       "git.cmd must be used as a tagged template literal, for example git.cmd`status`, use git.raw to supply an array of arguments"
     );
   try {
-    return d(dist_Ge(t, e), n);
+    return d(dist_je(t, e), n);
   } catch (r) {
-    if (r instanceof dist_Ee)
-      return b(`git.cmd: ${r.message}`);
+    if (r instanceof dist_Pe)
+      return dist_b(`git.cmd: ${r.message}`);
     throw r;
   }
 }
-const Qn = [
+const Xn = [
   new l(/^\[([^\s]+)( \([^)]+\))? ([^\]]+)/, (t, [e, n, r]) => {
     t.branch = e, t.commit = r, t.root = !!n;
   }),
@@ -65753,8 +65790,8 @@ const Qn = [
     }
   )
 ];
-function Xn(t) {
-  return dist_S({
+function Jn(t) {
+  return S({
     author: null,
     branch: "",
     commit: "",
@@ -65764,9 +65801,9 @@ function Xn(t) {
       insertions: 0,
       deletions: 0
     }
-  }, Qn, t);
+  }, Xn, t);
 }
-function Jn(t, e, n) {
+function Zn(t, e, n) {
   return {
     commands: [
       "-c",
@@ -65777,30 +65814,30 @@ function Jn(t, e, n) {
       ...n
     ],
     format: "utf-8",
-    parser: Xn
+    parser: Jn
   };
 }
-function Zn() {
+function dist_tr() {
   return {
     commit(e, ...n) {
-      const r = u(arguments), s = t(e) || Jn(
+      const r = dist_u(arguments), s = t(e) || Zn(
         dist_(e),
         dist_(dist_y(n[0], simple_git_dist_z, [])),
         [
           ...simple_git_dist_j(dist_y(n[1], simple_git_dist_V, [])),
-          ...dist_m(arguments, 0, !0)
+          ...m(arguments, 0, !0)
         ]
       );
       return this._runTask(s, r);
     }
   };
   function t(e) {
-    return !simple_git_dist_z(e) && b(
+    return !simple_git_dist_z(e) && dist_b(
       "git.commit: requires the commit message to be supplied as a string/string[]"
     );
   }
 }
-function dist_tr() {
+function er() {
   return {
     count: 0,
     garbage: 0,
@@ -65812,47 +65849,47 @@ function dist_tr() {
     sizePack: 0
   };
 }
-const er = new l(
+const nr = new l(
   /([a-z-]+): (\d+)$/,
   (t, [e, n]) => {
     const r = dist_Ut(e);
     Object.hasOwn(t, r) && (t[r] = dist_g(n));
   }
 );
-function nr() {
+function dist_rr() {
   return {
     countObjects() {
       return this._runTask({
         commands: ["count-objects", "--verbose"],
         format: "utf-8",
         parser(t) {
-          return dist_S(dist_tr(), [er], t);
+          return S(er(), [nr], t);
         }
       });
     }
   };
 }
-function dist_rr() {
+function sr() {
   return {
     emptyTreeCommit() {
       return this._runTask(
         d(["hash-object", "-t", "tree", "/dev/null"], !0),
-        u(arguments)
+        dist_u(arguments)
       );
     }
   };
 }
-function sr() {
+function or() {
   return {
     firstCommit() {
       return this._runTask(
         d(["rev-list", "--max-parents=0", "HEAD"], !0),
-        u(arguments)
+        dist_u(arguments)
       );
     }
   };
 }
-function or(t, e) {
+function ir(t, e) {
   const n = ["hash-object", t];
   return e && n.push("-w"), d(n, !0);
 }
@@ -65861,13 +65898,13 @@ class simple_git_dist_Z {
     this.bare = e, this.path = n, this.existing = r, this.gitDir = s;
   }
 }
-const ir = /^Init.+ repository in (.+)$/, ar = /^Rein.+ in (.+)$/;
-function ur(t, e, n) {
+const ar = /^Init.+ repository in (.+)$/, ur = /^Rein.+ in (.+)$/;
+function cr(t, e, n) {
   const r = String(n).trim();
   let s;
-  if (s = ir.exec(r))
-    return new simple_git_dist_Z(t, e, !1, s[1]);
   if (s = ar.exec(r))
+    return new simple_git_dist_Z(t, e, !1, s[1]);
+  if (s = ur.exec(r))
     return new simple_git_dist_Z(t, e, !0, s[1]);
   let o = "";
   const i = r.split(" ");
@@ -65879,25 +65916,25 @@ function ur(t, e, n) {
   return new simple_git_dist_Z(t, e, /^re/i.test(r), o);
 }
 const simple_git_dist_te = "--bare";
-function cr(t) {
+function fr(t) {
   return t.includes(simple_git_dist_te);
 }
-function fr(t = !1, e, n) {
+function lr(t = !1, e, n) {
   const r = ["init", ...n];
-  return t && !cr(r) && r.splice(1, 0, simple_git_dist_te), {
+  return t && !fr(r) && r.splice(1, 0, simple_git_dist_te), {
     commands: r,
     format: "utf-8",
     parser(s) {
-      return ur(r.includes("--bare"), e, s);
+      return cr(r.includes("--bare"), e, s);
     }
   };
 }
-function lr(t) {
-  return t === void 0 ? b("interpretTrailers called without input content") : {
+function hr(t) {
+  return t === void 0 ? dist_b("interpretTrailers called without input content") : {
     format: "utf-8",
     parser(e) {
       return Object.fromEntries(
-        dist_ct(e, (n) => {
+        dist_ft(e, (n) => {
           const r = n.indexOf(":");
           return [
             dist_Ut(n.substring(0, r).toLowerCase()),
@@ -65910,19 +65947,19 @@ function lr(t) {
     input: t
   };
 }
-function hr() {
+function mr() {
   return {
     interpretTrailers(t) {
       return this._runTask(
-        lr(dist_y(t, dist_He)),
-        u(arguments)
+        hr(dist_y(t, dist_Ve)),
+        dist_u(arguments)
       );
     }
   };
 }
-var simple_git_dist_O = /* @__PURE__ */ ((t) => (t.NONE = "", t.STAT = "--stat", t.NUM_STAT = "--numstat", t.NAME_ONLY = "--name-only", t.NAME_STATUS = "--name-status", t))(simple_git_dist_O || {});
+var dist_C = /* @__PURE__ */ ((t) => (t.NONE = "", t.STAT = "--stat", t.NUM_STAT = "--numstat", t.NAME_ONLY = "--name-only", t.NAME_STATUS = "--name-status", t))(dist_C || {});
 const simple_git_dist_ee = /^--(stat|numstat|name-only|name-status)(=|$)/;
-function dist_dt(t) {
+function dist_gt(t) {
   for (let e = 0; e < t.length; e++) {
     const n = simple_git_dist_ee.exec(t[e]);
     if (n)
@@ -65930,15 +65967,15 @@ function dist_dt(t) {
   }
   return "";
 }
-function mr(t) {
+function pr(t) {
   return simple_git_dist_ee.test(t);
 }
-class pr {
+class dr {
   constructor() {
     this.changed = 0, this.deletions = 0, this.insertions = 0, this.files = [];
   }
 }
-const dist_Ot = [
+const dist_Ct = [
   new l(
     /^(.+)\s+\|\s+(\d+)(\s+[+\-]+)?$/,
     (t, [e, n, r = ""]) => {
@@ -65977,7 +66014,7 @@ const dist_Ot = [
       t.changed = dist_g(e), t.insertions = dist_g(r?.[1]), t.deletions = dist_g(s?.[1]);
     }
   )
-], dr = [
+], gr = [
   new l(
     /(\d+)\t(\d+)\t(.+)$/,
     (t, [e, n, r]) => {
@@ -65999,7 +66036,7 @@ const dist_Ot = [
       binary: !0
     });
   })
-], gr = [
+], yr = [
   new l(/(.+)$/, (t, [e]) => {
     t.changed++, t.files.push({
       file: e,
@@ -66009,7 +66046,7 @@ const dist_Ot = [
       binary: !1
     });
   })
-], yr = [
+], wr = [
   new l(
     /([ACDMRTUXB])([0-9]{0,3})\t(.[^\t]*)(\t(.[^\t]*))?$/,
     (t, [e, n, r, s, o]) => {
@@ -66019,31 +66056,31 @@ const dist_Ot = [
         insertions: 0,
         deletions: 0,
         binary: !1,
-        status: dist_Tt($n(e) && e),
+        status: dist_Tt(Nn(e) && e),
         from: dist_Tt(!!o && r !== o && r),
         similarity: dist_g(n)
       });
     }
   )
-], wr = {
-  [simple_git_dist_O.NONE]: dist_Ot,
-  [simple_git_dist_O.STAT]: dist_Ot,
-  [simple_git_dist_O.NUM_STAT]: dr,
-  [simple_git_dist_O.NAME_STATUS]: yr,
-  [simple_git_dist_O.NAME_ONLY]: gr
+], br = {
+  [dist_C.NONE]: dist_Ct,
+  [dist_C.STAT]: dist_Ct,
+  [dist_C.NUM_STAT]: gr,
+  [dist_C.NAME_STATUS]: wr,
+  [dist_C.NAME_ONLY]: yr
 };
-function dist_ne(t = simple_git_dist_O.NONE) {
-  const e = wr[t];
-  return (n) => dist_S(new pr(), e, n, !1);
+function dist_ne(t = dist_C.NONE) {
+  const e = br[t];
+  return (n) => S(new dr(), e, n, !1);
 }
-const simple_git_dist_re = "òòòòòò ", simple_git_dist_se = " òò", simple_git_dist_oe = " ò ", br = ["hash", "date", "message", "refs", "author_name", "author_email"];
-function Tr(t, e) {
+const simple_git_dist_re = "òòòòòò ", simple_git_dist_se = " òò", simple_git_dist_oe = " ò ", Tr = ["hash", "date", "message", "refs", "author_name", "author_email"];
+function kr(t, e) {
   return e.reduce(
     (n, r, s) => (n[r] = t[s] || "", n),
     /* @__PURE__ */ Object.create({ diff: null })
   );
 }
-function dist_ie(t = simple_git_dist_oe, e = br, n = simple_git_dist_O.NONE) {
+function dist_ie(t = simple_git_dist_oe, e = Tr, n = dist_C.NONE) {
   const r = dist_ne(n);
   return function(s) {
     const o = simple_git_dist_H(
@@ -66051,7 +66088,7 @@ function dist_ie(t = simple_git_dist_oe, e = br, n = simple_git_dist_O.NONE) {
       !1,
       simple_git_dist_re
     ).map(function(i) {
-      const a = i.split(simple_git_dist_se), c = Tr(a[0].split(t), e);
+      const a = i.split(simple_git_dist_se), c = kr(a[0].split(t), e);
       return a.length > 1 && a[1].trim() && (c.diff = r(a[1])), c;
     });
     return {
@@ -66061,38 +66098,38 @@ function dist_ie(t = simple_git_dist_oe, e = br, n = simple_git_dist_O.NONE) {
     };
   };
 }
-function kr(t) {
-  let e = dist_dt(t);
+function _r(t) {
+  let e = dist_gt(t);
   const n = ["diff"];
-  return e === simple_git_dist_O.NONE && (e = simple_git_dist_O.STAT, n.push("--stat=4096")), n.push(...t), dist_gt(n) || {
+  return e === dist_C.NONE && (e = dist_C.STAT, n.push("--stat=4096")), n.push(...t), dist_yt(n) || {
     commands: n,
     format: "utf-8",
     parser: dist_ne(e)
   };
 }
-function dist_gt(t) {
-  const e = t.filter(mr);
+function dist_yt(t) {
+  const e = t.filter(pr);
   if (e.length > 1)
-    return b(
+    return dist_b(
       `Summary flags are mutually exclusive - pick one of ${e.join(",")}`
     );
   if (e.length && t.includes("-z"))
-    return b(
+    return dist_b(
       `Summary flag ${e} parsing is not compatible with null termination option '-z'`
     );
 }
 var simple_git_dist_ae = /* @__PURE__ */ ((t) => (t[t["--pretty"] = 0] = "--pretty", t[t["max-count"] = 1] = "max-count", t[t.maxCount = 2] = "maxCount", t[t.n = 3] = "n", t[t.file = 4] = "file", t[t.format = 5] = "format", t[t.from = 6] = "from", t[t.to = 7] = "to", t[t.splitter = 8] = "splitter", t[t.symmetric = 9] = "symmetric", t[t.mailMap = 10] = "mailMap", t[t.multiLine = 11] = "multiLine", t[t.strictDate = 12] = "strictDate", t))(simple_git_dist_ae || {});
-function _r(t, e) {
+function vr(t, e) {
   const n = [], r = [];
   return Object.keys(t).forEach((s) => {
     n.push(s), r.push(String(t[s]));
   }), [n, r.join(e)];
 }
-function vr(t) {
+function Er(t) {
   return Object.keys(t).reduce((e, n) => (n in simple_git_dist_ae || (e[n] = t[n]), e), {});
 }
 function simple_git_dist_ue(t = {}, e = []) {
-  const n = dist_y(t.splitter, p, simple_git_dist_oe), r = dist_ht(t.format) ? t.format : {
+  const n = dist_y(t.splitter, p, simple_git_dist_oe), r = dist_mt(t.format) ? t.format : {
     hash: "%H",
     date: t.strictDate === !1 ? "%ai" : "%aI",
     message: "%s",
@@ -66100,7 +66137,7 @@ function simple_git_dist_ue(t = {}, e = []) {
     body: t.multiLine ? "%B" : "%b",
     author_name: t.mailMap !== !1 ? "%aN" : "%an",
     author_email: t.mailMap !== !1 ? "%aE" : "%ae"
-  }, [s, o] = _r(r, n), i = [], a = [
+  }, [s, o] = vr(r, n), i = [], a = [
     `--pretty=format:${simple_git_dist_re}${o}${simple_git_dist_se}`,
     ...e
   ], c = t.n || t["max-count"] || t.maxCount;
@@ -66108,35 +66145,35 @@ function simple_git_dist_ue(t = {}, e = []) {
     const h = t.symmetric !== !1 ? "..." : "..";
     i.push(`${t.from || ""}${h}${t.to || ""}`);
   }
-  return p(t.file) && a.push("--follow", dist_c(t.file)), dist_Gt(vr(t), a), {
+  return p(t.file) && a.push("--follow", dist_c(t.file)), dist_Gt(Er(t), a), {
     fields: s,
     splitter: n,
     commands: [...a, ...i]
   };
 }
-function Er(t, e, n) {
-  const r = dist_ie(t, e, dist_dt(n));
+function Sr(t, e, n) {
+  const r = dist_ie(t, e, dist_gt(n));
   return {
     commands: ["log", ...n],
     format: "utf-8",
     parser: r
   };
 }
-function Sr() {
+function Rr() {
   return {
     log(...n) {
-      const r = u(arguments), s = simple_git_dist_ue(
-        dist_mt(arguments),
+      const r = dist_u(arguments), s = simple_git_dist_ue(
+        dist_pt(arguments),
         simple_git_dist_j(dist_y(arguments[0], simple_git_dist_V, []))
-      ), o = e(...n) || dist_gt(s.commands) || t(s);
+      ), o = e(...n) || dist_yt(s.commands) || t(s);
       return this._runTask(o, r);
     }
   };
   function t(n) {
-    return Er(n.splitter, n.fields, n.commands);
+    return Sr(n.splitter, n.fields, n.commands);
   }
   function e(n, r) {
-    return p(n) && p(r) && b(
+    return p(n) && p(r) && dist_b(
       "git.log(string, string) should be replaced with git.log({ from: string, to: string })"
     );
   }
@@ -66149,7 +66186,7 @@ class dist_tt {
     return `${this.file}:${this.reason}`;
   }
 }
-class Rr {
+class Or {
   constructor() {
     this.conflicts = [], this.merges = [], this.result = "success";
   }
@@ -66205,7 +66242,7 @@ function dist_At(t) {
     delta: dist_g(n && n[1] || "0")
   };
 }
-const Or = [
+const Ar = [
   new simple_git_dist_N(
     /^remote:\s*(enumerating|counting|compressing) objects: (\d+),/i,
     (t, [e, n]) => {
@@ -66227,9 +66264,9 @@ const Or = [
       s.total = dist_At(e), s.reused = dist_At(n), s.packReused = dist_g(r);
     }
   )
-], Ar = [
+], xr = [
   new simple_git_dist_N(/^remote:\s*(.+)$/, (t, [e]) => (t.remoteMessages.all.push(e.trim()), !1)),
-  ...Or,
+  ...Ar,
   new simple_git_dist_N(
     [/create a (?:pull|merge) request/i, /\s(https?:\/\/\S+)$/],
     (t, [e]) => {
@@ -66248,22 +66285,22 @@ const Or = [
   )
 ];
 function simple_git_dist_fe(t, e) {
-  return dist_S({ remoteMessages: new xr() }, Ar, e);
+  return S({ remoteMessages: new $r() }, xr, e);
 }
-class xr {
+class $r {
   constructor() {
     this.all = [];
   }
 }
-const $r = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Nr = /(\d+)\D+((\d+)\D+\(\+\))?(\D+(\d+)\D+\(-\))?/, Pr = /^(create|delete) mode \d+ (.+)/, Mr = [
-  new l($r, (t, [e, n, r]) => {
+const Nr = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Pr = /(\d+)\D+((\d+)\D+\(\+\))?(\D+(\d+)\D+\(-\))?/, Mr = /^(create|delete) mode \d+ (.+)/, Dr = [
+  new l(Nr, (t, [e, n, r]) => {
     t.files.push(e), n && (t.insertions[e] = n.length), r && (t.deletions[e] = r.length);
   }),
-  new l(Nr, (t, [e, , n, , r]) => n !== void 0 || r !== void 0 ? (t.summary.changes = +e || 0, t.summary.insertions = +n || 0, t.summary.deletions = +r || 0, !0) : !1),
-  new l(Pr, (t, [e, n]) => {
-    dist_C(t.files, n), dist_C(e === "create" ? t.created : t.deleted, n);
+  new l(Pr, (t, [e, , n, , r]) => n !== void 0 || r !== void 0 ? (t.summary.changes = +e || 0, t.summary.insertions = +n || 0, t.summary.deletions = +r || 0, !0) : !1),
+  new l(Mr, (t, [e, n]) => {
+    simple_git_dist_O(t.files, n), simple_git_dist_O(e === "create" ? t.created : t.deleted, n);
   })
-], Dr = [
+], Lr = [
   new l(/^from\s(.+)$/i, (t, [e]) => {
     t.remote = e;
   }),
@@ -66276,16 +66313,16 @@ const $r = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Nr = /(\d+)\D+((\d+)\D+\(\+\))?(\
       t.branch.local = r, t.hash.local = e, t.branch.remote = s, t.hash.remote = n;
     }
   )
-], Lr = (t, e) => dist_S(new simple_git_dist_ce(), Mr, [t, e]), simple_git_dist_le = (t, e) => Object.assign(
+], jr = (t, e) => S(new simple_git_dist_ce(), Dr, [t, e]), simple_git_dist_le = (t, e) => Object.assign(
   new simple_git_dist_ce(),
-  Lr(t, e),
+  jr(t, e),
   simple_git_dist_fe(t, e)
 );
-function jr(t, e) {
-  const n = dist_S(new Cr(), Dr, [t, e]);
+function Br(t, e) {
+  const n = S(new Cr(), Lr, [t, e]);
   return n.message && n;
 }
-const Br = [
+const Ir = [
   new l(/^Auto-merging\s+(.+)$/, (t, [e]) => {
     t.merges.push(e);
   }),
@@ -66304,20 +66341,20 @@ const Br = [
   new l(/^Automatic merge failed;\s+(.+)$/, (t, [e]) => {
     t.result = e;
   })
-], Ir = (t, e) => Object.assign(Ur(t), simple_git_dist_le(t, e)), Ur = (t) => dist_S(new Rr(), Br, t);
+], Ur = (t, e) => Object.assign(Fr(t), simple_git_dist_le(t, e)), Fr = (t) => S(new Or(), Ir, t);
 function dist_xt(t) {
   return t.length ? {
     commands: ["merge", ...t],
     format: "utf-8",
     parser(e, n) {
-      const r = Ir(e, n);
+      const r = Ur(e, n);
       if (r.failed)
-        throw new dist_ut(r);
+        throw new dist_ct(r);
       return r;
     }
-  } : b("Git.merge requires at least one option");
+  } : dist_b("Git.merge requires at least one option");
 }
-function Fr(t, e, n) {
+function Gr(t, e, n) {
   const r = n.includes("deleted"), s = n.includes("tag") || /^refs\/tags/.test(t), o = !n.includes("new");
   return {
     deleted: r,
@@ -66329,7 +66366,7 @@ function Fr(t, e, n) {
     remote: e
   };
 }
-const Gr = [
+const zr = [
   new l(/^Pushing to (.+)$/, (t, [e]) => {
     t.repo = e;
   }),
@@ -66340,7 +66377,7 @@ const Gr = [
     };
   }),
   new l(/^[=*-]\s+([^:]+):(\S+)\s+\[(.+)]$/, (t, [e, n, r]) => {
-    t.pushed.push(Fr(e, n, r));
+    t.pushed.push(Gr(e, n, r));
   }),
   new l(
     /^Branch '([^']+)' set up to track remote branch '([^']+)' from '([^']+)'/,
@@ -66368,58 +66405,58 @@ const Gr = [
       };
     }
   )
-], zr = (t, e) => {
-  const n = qr(t, e), r = simple_git_dist_fe(t, e);
+], qr = (t, e) => {
+  const n = Kr(t, e), r = simple_git_dist_fe(t, e);
   return {
     ...n,
     ...r
   };
-}, qr = (t, e) => dist_S({ pushed: [] }, Gr, [t, e]);
-function Kr(t = {}, e) {
-  return dist_C(e, "--tags"), simple_git_dist_he(t, e);
+}, Kr = (t, e) => S({ pushed: [] }, zr, [t, e]);
+function Wr(t = {}, e) {
+  return simple_git_dist_O(e, "--tags"), simple_git_dist_he(t, e);
 }
 function simple_git_dist_he(t = {}, e) {
   const n = ["push", ...e];
-  return t.branch && n.splice(1, 0, t.branch), t.remote && n.splice(1, 0, t.remote), dist_ft(n, "-v"), dist_C(n, "--verbose"), dist_C(n, "--porcelain"), {
+  return t.branch && n.splice(1, 0, t.branch), t.remote && n.splice(1, 0, t.remote), dist_lt(n, "-v"), simple_git_dist_O(n, "--verbose"), simple_git_dist_O(n, "--porcelain"), {
     commands: n,
     format: "utf-8",
-    parser: zr
+    parser: qr
   };
 }
-function Wr() {
+function Hr() {
   return {
     showBuffer() {
-      const t = ["show", ...dist_m(arguments, 1)];
+      const t = ["show", ...m(arguments, 1)];
       return t.includes("--binary") || t.splice(1, 0, "--binary"), this._runTask(
         dist_Kt(t),
-        u(arguments)
+        dist_u(arguments)
       );
     },
     show() {
-      const t = ["show", ...dist_m(arguments, 1)];
+      const t = ["show", ...m(arguments, 1)];
       return this._runTask(
         d(t),
-        u(arguments)
+        dist_u(arguments)
       );
     }
   };
 }
-const Hr = /^(.+)\0(.+)$/;
-class Vr {
+const Vr = /^(.+)\0(.+)$/;
+class Yr {
   constructor(e, n, r) {
     if (this.path = e, this.index = n, this.working_dir = r, n === "R" || r === "R") {
-      const s = Hr.exec(e) || [null, e, e];
+      const s = Vr.exec(e) || [null, e, e];
       this.from = s[2] || "", this.path = s[1] || "";
     }
   }
 }
-class Yr {
+class Qr {
   constructor() {
     this.not_added = [], this.conflicted = [], this.created = [], this.deleted = [], this.ignored = void 0, this.modified = [], this.renamed = [], this.files = [], this.staged = [], this.ahead = 0, this.behind = 0, this.current = null, this.tracking = null, this.detached = !1, this.isClean = () => !this.files.length;
   }
 }
 function dist_$t(t) {
-  const [e, n] = t.split(simple_git_dist_U);
+  const [e, n] = t.split(dist_U);
   return {
     from: n || e,
     to: e
@@ -66431,7 +66468,7 @@ function simple_git_dist_E(t, e, n) {
 function dist_nt(t, ...e) {
   return e.map((n) => simple_git_dist_E(t, n, (r, s) => r.conflicted.push(s)));
 }
-const Qr = new Map([
+const Xr = new Map([
   simple_git_dist_E(
     " ",
     "A",
@@ -66504,15 +66541,15 @@ const Qr = new Map([
       t.ahead = a && +a[1] || 0, a = r.exec(e), t.behind = a && +a[1] || 0, a = s.exec(e), t.current = dist_y(a?.[1], p, null), a = o.exec(e), t.tracking = dist_y(a?.[1], p, null), a = i.exec(e), a && (t.current = dist_y(a?.[1], p, t.current)), t.detached = /\(no branch\)/.test(e);
     }
   ]
-]), Xr = function(t) {
-  const e = t.split(simple_git_dist_U), n = new Yr();
+]), Jr = function(t) {
+  const e = t.split(dist_U), n = new Qr();
   for (let r = 0, s = e.length; r < s; ) {
     let o = e[r++].trim();
-    o && (o.charAt(0) === "R" && (o += simple_git_dist_U + (e[r++] || "")), Jr(n, o));
+    o && (o.charAt(0) === "R" && (o += dist_U + (e[r++] || "")), Zr(n, o));
   }
   return n;
 };
-function Jr(t, e) {
+function Zr(t, e) {
   const n = e.trim();
   switch (" ") {
     case n.charAt(2):
@@ -66523,12 +66560,12 @@ function Jr(t, e) {
       return;
   }
   function r(s, o, i) {
-    const a = `${s}${o}`, c = Qr.get(a);
-    c && c(t, i), a !== "##" && a !== "!!" && t.files.push(new Vr(i, s, o));
+    const a = `${s}${o}`, c = Xr.get(a);
+    c && c(t, i), a !== "##" && a !== "!!" && t.files.push(new Yr(i, s, o));
   }
 }
-const Zr = ["--null", "-z"];
-function dist_ts(t) {
+const dist_ts = ["--null", "-z"];
+function dist_es(t) {
   return {
     format: "utf-8",
     commands: [
@@ -66537,10 +66574,10 @@ function dist_ts(t) {
       "-b",
       "-u",
       "--null",
-      ...t.filter((n) => !Zr.includes(n))
+      ...t.filter((n) => !dist_ts.includes(n))
     ],
     parser(n) {
-      return Xr(n);
+      return Jr(n);
     }
   };
 }
@@ -66564,16 +66601,16 @@ function simple_git_dist_K(t = 0, e = 0, n = 0, r = "", s = !0) {
     }
   );
 }
-function dist_es() {
+function dist_ns() {
   return simple_git_dist_K(0, 0, 0, "", !1);
 }
-function dist_ns() {
+function dist_rs() {
   return {
     version() {
       return this._runTask({
         commands: ["--version"],
         format: "utf-8",
-        parser: dist_ss,
+        parser: dist_os,
         onError(t, e, n, r) {
           if (t.exitCode === simple_git_dist_Y.NOT_FOUND)
             return n(Buffer.from(simple_git_dist_me));
@@ -66583,7 +66620,7 @@ function dist_ns() {
     }
   };
 }
-const dist_rs = [
+const dist_ss = [
   new l(
     /version (\d+)\.(\d+)\.(\d+)(?:\s*\((.+)\))?/,
     (t, [e, n, r, s = ""]) => {
@@ -66600,8 +66637,8 @@ const dist_rs = [
     }
   )
 ];
-function dist_ss(t) {
-  return t === simple_git_dist_me ? dist_es() : dist_S(simple_git_dist_K(0, 0, 0, t), dist_rs, t);
+function dist_os(t) {
+  return t === simple_git_dist_me ? dist_ns() : S(simple_git_dist_K(0, 0, 0, t), dist_ss, t);
 }
 class simple_git_dist_pe {
   constructor(e) {
@@ -66609,7 +66646,7 @@ class simple_git_dist_pe {
   }
   _runTask(e, n) {
     const r = this._executor.chain(), s = r.push(e);
-    return n && Kn(e, s, n), Object.create(this, {
+    return n && Wn(e, s, n), Object.create(this, {
       then: { value: s.then.bind(s) },
       catch: { value: s.catch.bind(s) },
       _executor: { value: r }
@@ -66618,14 +66655,14 @@ class simple_git_dist_pe {
   add(e) {
     return this._runTask(
       d(["add", ...dist_(e)]),
-      u(arguments)
+      dist_u(arguments)
     );
   }
   cmd(e, ...n) {
-    return this._runTask(Yn(e, n, this._trimmed));
+    return this._runTask(Qn(e, n, this._trimmed));
   }
   cwd(e) {
-    const n = u(arguments);
+    const n = dist_u(arguments);
     return typeof e == "string" ? this._runTask(dist_Rt(e, this._executor), n) : typeof e?.path == "string" ? this._runTask(
       dist_Rt(
         e.path,
@@ -66633,34 +66670,34 @@ class simple_git_dist_pe {
       ),
       n
     ) : this._runTask(
-      b("Git.cwd: workingDirectory must be supplied as a string"),
+      dist_b("Git.cwd: workingDirectory must be supplied as a string"),
       n
     );
   }
   hashObject(e, n) {
     return this._runTask(
-      or(e, n === !0),
-      u(arguments)
+      ir(e, n === !0),
+      dist_u(arguments)
     );
   }
   init(e) {
     return this._runTask(
-      fr(e === !0, this._executor.cwd, dist_m(arguments)),
-      u(arguments)
+      lr(e === !0, this._executor.cwd, m(arguments)),
+      dist_u(arguments)
     );
   }
   merge() {
     return this._runTask(
-      dist_xt(dist_m(arguments)),
-      u(arguments)
+      dist_xt(m(arguments)),
+      dist_u(arguments)
     );
   }
   mergeFromTo(e, n) {
     return p(e) && p(n) ? this._runTask(
-      dist_xt([e, n, ...dist_m(arguments)]),
-      u(arguments, !1)
+      dist_xt([e, n, ...m(arguments)]),
+      dist_u(arguments, !1)
     ) : this._runTask(
-      b(
+      dist_b(
         "Git.mergeFromTo requires that the 'remote' and 'branch' arguments are supplied as strings"
       )
     );
@@ -66674,39 +66711,39 @@ class simple_git_dist_pe {
         remote: dist_y(arguments[0], p),
         branch: dist_y(arguments[1], p)
       },
-      dist_m(arguments)
+      m(arguments)
     );
-    return this._runTask(e, u(arguments));
+    return this._runTask(e, dist_u(arguments));
   }
   stash() {
     return this._runTask(
-      d(["stash", ...dist_m(arguments)]),
-      u(arguments)
+      d(["stash", ...m(arguments)]),
+      dist_u(arguments)
     );
   }
   status() {
     return this._runTask(
-      dist_ts(dist_m(arguments)),
-      u(arguments)
+      dist_es(m(arguments)),
+      dist_u(arguments)
     );
   }
 }
 Object.assign(
   simple_git_dist_pe.prototype,
-  Wn(),
-  Vn(),
-  Zn(),
-  An(),
-  nr(),
+  Hn(),
+  Yn(),
+  dist_tr(),
+  dist_xn(),
   dist_rr(),
   sr(),
-  Ln(),
-  hr(),
-  Sr(),
-  Wr(),
-  dist_ns()
+  or(),
+  jn(),
+  mr(),
+  Rr(),
+  Hr(),
+  dist_rs()
 );
-const dist_os = /* @__PURE__ */ (() => {
+const dist_is = /* @__PURE__ */ (() => {
   let t = 0;
   return () => {
     t++;
@@ -66718,7 +66755,7 @@ const dist_os = /* @__PURE__ */ (() => {
     };
   };
 })();
-class dist_is {
+class dist_as {
   constructor(e = 2) {
     this.concurrency = e, this.logger = simple_git_dist_$("", "scheduler"), this.pending = [], this.running = [], this.logger("Constructed, concurrency=%s", e);
   }
@@ -66732,21 +66769,21 @@ class dist_is {
       );
       return;
     }
-    const e = dist_C(this.running, this.pending.shift());
+    const e = simple_git_dist_O(this.running, this.pending.shift());
     this.logger("Attempting id=%s", e.id), e.done(() => {
-      this.logger("Completing id=", e.id), dist_ft(this.running, e), this.schedule();
+      this.logger("Completing id=", e.id), dist_lt(this.running, e), this.schedule();
     });
   }
   next() {
-    const { promise: e, id: n } = dist_C(this.pending, dist_os());
+    const { promise: e, id: n } = simple_git_dist_O(this.pending, dist_is());
     return this.logger("Scheduling id=%s", n), this.schedule(), e;
   }
 }
-function dist_as(t, e) {
+function dist_us(t, e) {
   return d(["apply", ...e, ...t]);
 }
 var simple_git_dist_de = /* @__PURE__ */ ((t) => (t.CURRENT = "*", t.LINKED = "+", t))(simple_git_dist_de || {});
-class dist_us {
+class dist_cs {
   constructor() {
     this.all = [], this.branches = {}, this.current = "", this.detached = !1;
   }
@@ -66760,7 +66797,7 @@ class dist_us {
     };
   }
 }
-const dist_cs = [
+const dist_fs = [
   new l(
     /^([*+]\s)?\((?:HEAD )?detached (?:from|at) (\S+)\)\s+([a-z0-9]+)\s(.*)$/,
     (t, [e, n, r, s]) => {
@@ -66773,20 +66810,20 @@ const dist_cs = [
       t.push(dist_Nt(e), !1, n, r, s);
     }
   )
-], dist_fs = new l(/^(\S+)$/s, (t, [e]) => {
+], dist_ls = new l(/^(\S+)$/s, (t, [e]) => {
   t.push(simple_git_dist_de.CURRENT, !1, e, "", "");
 });
 function dist_Nt(t) {
   return t ? t.charAt(0) : "";
 }
 function simple_git_dist_ge(t, e = !1) {
-  return dist_S(
-    new dist_us(),
-    e ? [dist_fs] : dist_cs,
+  return S(
+    new dist_cs(),
+    e ? [dist_ls] : dist_fs,
     t
   );
 }
-class dist_ls {
+class dist_hs {
   constructor() {
     this.all = [], this.branches = {}, this.errors = [];
   }
@@ -66794,48 +66831,48 @@ class dist_ls {
     return !this.errors.length;
   }
 }
-function dist_hs(t, e) {
+function dist_ms(t, e) {
   return {
     branch: t,
     hash: e,
     success: !0
   };
 }
-function dist_ms(t) {
+function ps(t) {
   return {
     branch: t,
     hash: null,
     success: !1
   };
 }
-const ps = /(\S+)\s+\(\S+\s([^)]+)\)/, simple_git_dist_ye = /^error[^']+'([^']+)'/m, dist_ds = [
-  new l(ps, (t, [e, n]) => {
-    const r = dist_hs(e, n);
+const dist_ds = /(\S+)\s+\(\S+\s([^)]+)\)/, simple_git_dist_ye = /^error[^']+'([^']+)'/m, dist_gs = [
+  new l(dist_ds, (t, [e, n]) => {
+    const r = dist_ms(e, n);
     t.all.push(r), t.branches[e] = r;
   }),
   new l(simple_git_dist_ye, (t, [e]) => {
-    const n = dist_ms(e);
+    const n = ps(e);
     t.errors.push(n), t.all.push(n), t.branches[e] = n;
   })
-], dist_yt = (t, e) => dist_S(new dist_ls(), dist_ds, [t, e]);
+], dist_wt = (t, e) => S(new dist_hs(), dist_gs, [t, e]);
 function simple_git_dist_we(t, e) {
   return e === simple_git_dist_Y.ERROR && simple_git_dist_ye.test(t);
 }
-function dist_gs(t) {
+function ys(t) {
   const e = ["-d", "-D", "--delete"];
   return t.some((n) => e.includes(n));
 }
-function ys(t) {
-  const e = dist_gs(t), n = t.includes("--show-current"), r = ["branch", ...t];
+function dist_ws(t) {
+  const e = ys(t), n = t.includes("--show-current"), r = ["branch", ...t];
   return r.length === 1 && r.push("-a"), r.includes("-v") || r.splice(1, 0, "-v"), {
     format: "utf-8",
     commands: r,
     parser(s, o) {
-      return e ? dist_yt(s, o).all[0] : simple_git_dist_ge(s, n);
+      return e ? dist_wt(s, o).all[0] : simple_git_dist_ge(s, n);
     }
   };
 }
-function dist_ws() {
+function dist_bs() {
   return {
     format: "utf-8",
     commands: ["branch", "-v"],
@@ -66844,12 +66881,12 @@ function dist_ws() {
     }
   };
 }
-function dist_bs(t, e = !1) {
+function dist_Ts(t, e = !1) {
   return {
     format: "utf-8",
     commands: ["branch", "-v", e ? "-D" : "-d", ...t],
     parser(n, r) {
-      return dist_yt(n, r);
+      return dist_wt(n, r);
     },
     onError({ exitCode: n, stdOut: r }, s, o, i) {
       if (!simple_git_dist_we(String(s), n))
@@ -66858,17 +66895,17 @@ function dist_bs(t, e = !1) {
     }
   };
 }
-function dist_Ts(t, e = !1) {
+function dist_ks(t, e = !1) {
   const n = {
     format: "utf-8",
     commands: ["branch", "-v", e ? "-D" : "-d", t],
     parser(r, s) {
-      return dist_yt(r, s).branches[t];
+      return dist_wt(r, s).branches[t];
     },
     onError({ exitCode: r, stdErr: s, stdOut: o }, i, a, c) {
       if (!simple_git_dist_we(String(i), r))
         return c(i);
-      throw new dist_ut(
+      throw new dist_ct(
         n.parser(simple_git_dist_G(o), simple_git_dist_G(s)),
         String(i)
       );
@@ -66876,21 +66913,21 @@ function dist_Ts(t, e = !1) {
   };
   return n;
 }
-function dist_ks(t) {
+function dist_s(t) {
   return {
     commands: ["check-ignore", ...t],
     format: "utf-8",
-    parser: dist_s
+    parser: dist_vs
   };
 }
-function dist_s(t) {
-  return t.split(/\n/g).map(dist_vs).filter(Boolean);
-}
 function dist_vs(t) {
+  return t.split(/\n/g).map(dist_Es).filter(Boolean);
+}
+function dist_Es(t) {
   const e = t.trim().replace(/^["']|["']$/g, "");
   return e && (0,external_node_path_namespaceObject.normalize)(e);
 }
-const dist_Es = [
+const dist_Ss = [
   new l(/From (.+)$/, (t, [e]) => {
     t.remote = e;
   }),
@@ -66923,43 +66960,43 @@ const dist_Es = [
     }
   )
 ];
-function dist_Ss(t, e) {
-  return dist_S({
+function dist_Rs(t, e) {
+  return S({
     raw: t,
     remote: null,
     branches: [],
     tags: [],
     updated: [],
     deleted: []
-  }, dist_Es, [t, e]);
+  }, dist_Ss, [t, e]);
 }
-function dist_Rs(t) {
+function dist_Os(t) {
   return /^--upload-pack(=|$)/.test(t);
 }
 function dist_Cs(t, e, n) {
   const r = ["fetch", ...n];
-  return t && e && r.push(t, e), r.find(dist_Rs) ? b("git.fetch: potential exploit argument blocked.") : {
+  return t && e && r.push(t, e), r.find(dist_Os) ? dist_b("git.fetch: potential exploit argument blocked.") : {
     commands: r,
     format: "utf-8",
-    parser: dist_Ss
+    parser: dist_Rs
   };
 }
-const dist_Os = [
+const dist_As = [
   new l(/^Renaming (.+) to (.+)$/, (t, [e, n]) => {
     t.moves.push({ from: e, to: n });
   })
 ];
-function dist_As(t) {
-  return dist_S({ moves: [] }, dist_Os, t);
+function dist_xs(t) {
+  return S({ moves: [] }, dist_As, t);
 }
-function dist_xs(t, e) {
+function dist_$s(t, e) {
   return {
     commands: ["mv", "-v", ...dist_(t), e],
     format: "utf-8",
-    parser: dist_As
+    parser: dist_xs
   };
 }
-function dist_$s(t, e, n) {
+function dist_Ns(t, e, n) {
   const r = ["pull", ...n];
   return t && e && r.splice(1, 0, t, e), {
     commands: r,
@@ -66968,21 +67005,21 @@ function dist_$s(t, e, n) {
       return simple_git_dist_le(s, o);
     },
     onError(s, o, i, a) {
-      const c = jr(
+      const c = Br(
         simple_git_dist_G(s.stdOut),
         simple_git_dist_G(s.stdErr)
       );
       if (c)
-        return a(new dist_ut(c));
+        return a(new dist_ct(c));
       a(o);
     }
   };
 }
-function dist_Ns(t) {
+function dist_Ps(t) {
   const e = {};
   return simple_git_dist_be(t, ([n]) => e[n] = { name: n }), Object.values(e);
 }
-function dist_Ps(t) {
+function dist_Ms(t) {
   const e = {};
   return simple_git_dist_be(t, ([n, r, s]) => {
     Object.hasOwn(e, n) || (e[n] = {
@@ -66992,101 +67029,101 @@ function dist_Ps(t) {
   }), Object.values(e);
 }
 function simple_git_dist_be(t, e) {
-  dist_ct(t, (n) => e(n.split(/\s+/)));
+  dist_ft(t, (n) => e(n.split(/\s+/)));
 }
-function dist_Ms(t, e, n) {
+function dist_Ds(t, e, n) {
   return d(["remote", "add", ...n, t, e]);
 }
-function dist_Ds(t) {
+function dist_Ls(t) {
   const e = ["remote"];
   return t && e.push("-v"), {
     commands: e,
     format: "utf-8",
-    parser: t ? dist_Ps : dist_Ns
+    parser: t ? dist_Ms : dist_Ps
   };
-}
-function dist_Ls(t) {
-  const e = [...t];
-  return e[0] !== "ls-remote" && e.unshift("ls-remote"), d(e);
 }
 function dist_js(t) {
   const e = [...t];
-  return e[0] !== "remote" && e.unshift("remote"), d(e);
+  return e[0] !== "ls-remote" && e.unshift("ls-remote"), d(e);
 }
 function dist_Bs(t) {
+  const e = [...t];
+  return e[0] !== "remote" && e.unshift("remote"), d(e);
+}
+function dist_Is(t) {
   return d(["remote", "remove", t]);
 }
-function dist_Is(t = {}, e) {
+function dist_Us(t = {}, e) {
   const n = simple_git_dist_ue(t), r = ["stash", "list", ...n.commands, ...e], s = dist_ie(
     n.splitter,
     n.fields,
-    dist_dt(r)
+    dist_gt(r)
   );
-  return dist_gt(r) || {
+  return dist_yt(r) || {
     commands: r,
     format: "utf-8",
     parser: s
   };
 }
-function dist_Us(t, e) {
+function dist_Fs(t, e) {
   return simple_git_dist_Q(["add", t, e]);
 }
-function dist_Fs(t) {
+function dist_Gs(t) {
   return simple_git_dist_Q(["init", ...t]);
 }
 function simple_git_dist_Q(t) {
   const e = [...t];
   return e[0] !== "submodule" && e.unshift("submodule"), d(e);
 }
-function dist_Gs(t) {
+function dist_zs(t) {
   return simple_git_dist_Q(["update", ...t]);
 }
-class dist_zs {
+class dist_qs {
   constructor(e, n) {
     this.all = e, this.latest = n;
   }
 }
-const dist_qs = function(t, e = !1) {
+const dist_Ks = function(t, e = !1) {
   const n = t.split(`
-`).map(dist_Ws).filter(Boolean);
+`).map(dist_Hs).filter(Boolean);
   e || n.sort(function(s, o) {
     const i = s.split("."), a = o.split(".");
     if (i.length === 1 || a.length === 1)
-      return dist_Ks(simple_git_dist_I(i[0]), simple_git_dist_I(a[0]));
+      return dist_Ws(simple_git_dist_I(i[0]), simple_git_dist_I(a[0]));
     for (let c = 0, h = Math.max(i.length, a.length); c < h; c++) {
-      const w = Te(simple_git_dist_I(i[c]), simple_git_dist_I(a[c]));
+      const w = dist_Te(simple_git_dist_I(i[c]), simple_git_dist_I(a[c]));
       if (w)
         return w;
     }
     return 0;
   });
   const r = e ? n[0] : [...n].reverse().find((s) => s.indexOf(".") >= 0);
-  return new dist_zs(n, r);
+  return new dist_qs(n, r);
 };
-function dist_Ks(t, e) {
+function dist_Ws(t, e) {
   const n = Number.isNaN(t), r = Number.isNaN(e);
-  return n !== r ? n ? 1 : -1 : n ? Te(t, e) : 0;
+  return n !== r ? n ? 1 : -1 : n ? dist_Te(t, e) : 0;
 }
-function Te(t, e) {
+function dist_Te(t, e) {
   return t === e ? 0 : t > e ? 1 : -1;
 }
-function dist_Ws(t) {
+function dist_Hs(t) {
   return t.trim();
 }
 function simple_git_dist_I(t) {
   return typeof t == "string" && parseInt(t.replace(/^\D+/g, ""), 10) || 0;
 }
-function dist_Hs(t = []) {
+function dist_Vs(t = []) {
   const e = t.some((n) => /^--sort=/.test(n));
   return {
     format: "utf-8",
     commands: ["tag", "-l", ...t],
     parser(n) {
-      return dist_qs(n, e);
+      return dist_Ks(n, e);
     }
   };
 }
-function dist_Vs(t) {
+function dist_Ys(t) {
   return {
     format: "utf-8",
     commands: ["tag", t],
@@ -67095,7 +67132,7 @@ function dist_Vs(t) {
     }
   };
 }
-function dist_Ys(t, e) {
+function dist_Qs(t, e) {
   return {
     format: "utf-8",
     commands: ["tag", "-a", "-m", e, t],
@@ -67105,9 +67142,9 @@ function dist_Ys(t, e) {
   };
 }
 function dist_f(t, e) {
-  this._plugins = e, this._executor = new qn(
+  this._plugins = e, this._executor = new Kn(
     t.baseDir,
-    new dist_is(t.maxConcurrentProcesses),
+    new dist_as(t.maxConcurrentProcesses),
     e
   ), this._trimmed = t.trimmed;
 }
@@ -67120,15 +67157,15 @@ dist_f.prototype.env = function(t, e) {
 };
 dist_f.prototype.stashList = function(t) {
   return this._runTask(
-    dist_Is(
-      dist_mt(arguments) || {},
+    dist_Us(
+      dist_pt(arguments) || {},
       simple_git_dist_V(t) && t || []
     ),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.mv = function(t, e) {
-  return this._runTask(dist_xs(t, e), u(arguments));
+  return this._runTask(dist_$s(t, e), dist_u(arguments));
 };
 dist_f.prototype.checkoutLatestTag = function(t) {
   var e = this;
@@ -67140,12 +67177,12 @@ dist_f.prototype.checkoutLatestTag = function(t) {
 };
 dist_f.prototype.pull = function(t, e, n, r) {
   return this._runTask(
-    dist_$s(
+    dist_Ns(
       dist_y(t, p),
       dist_y(e, p),
-      dist_m(arguments)
+      m(arguments)
     ),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.fetch = function(t, e) {
@@ -67153,153 +67190,153 @@ dist_f.prototype.fetch = function(t, e) {
     dist_Cs(
       dist_y(t, p),
       dist_y(e, p),
-      dist_m(arguments)
+      m(arguments)
     ),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.tags = function(t, e) {
   return this._runTask(
-    dist_Hs(dist_m(arguments)),
-    u(arguments)
+    dist_Vs(m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.rebase = function() {
   return this._runTask(
-    d(["rebase", ...dist_m(arguments)]),
-    u(arguments)
+    d(["rebase", ...m(arguments)]),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.reset = function(t) {
   return this._runTask(
-    Bn(In(t), dist_m(arguments)),
-    u(arguments)
+    In(Un(t), m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.revert = function(t) {
-  const e = u(arguments);
-  return typeof t != "string" ? this._runTask(b("Commit must be a string"), e) : this._runTask(
-    d(["revert", ...dist_m(arguments, 0, !0), t]),
+  const e = dist_u(arguments);
+  return typeof t != "string" ? this._runTask(dist_b("Commit must be a string"), e) : this._runTask(
+    d(["revert", ...m(arguments, 0, !0), t]),
     e
   );
 };
 dist_f.prototype.addTag = function(t) {
-  const e = typeof t == "string" ? dist_Vs(t) : b("Git.addTag requires a tag name");
-  return this._runTask(e, u(arguments));
+  const e = typeof t == "string" ? dist_Ys(t) : dist_b("Git.addTag requires a tag name");
+  return this._runTask(e, dist_u(arguments));
 };
 dist_f.prototype.addAnnotatedTag = function(t, e) {
   return this._runTask(
-    dist_Ys(t, e),
-    u(arguments)
+    dist_Qs(t, e),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.deleteLocalBranch = function(t, e, n) {
   return this._runTask(
-    dist_Ts(t, typeof e == "boolean" ? e : !1),
-    u(arguments)
+    dist_ks(t, typeof e == "boolean" ? e : !1),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.deleteLocalBranches = function(t, e, n) {
   return this._runTask(
-    dist_bs(t, typeof e == "boolean" ? e : !1),
-    u(arguments)
+    dist_Ts(t, typeof e == "boolean" ? e : !1),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.branch = function(t, e) {
   return this._runTask(
-    ys(dist_m(arguments)),
-    u(arguments)
+    dist_ws(m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.branchLocal = function(t) {
-  return this._runTask(dist_ws(), u(arguments));
+  return this._runTask(dist_bs(), dist_u(arguments));
 };
 dist_f.prototype.raw = function(t) {
   const e = !Array.isArray(t), n = [].slice.call(e ? arguments : t, 0);
   for (let s = 0; s < n.length && e; s++)
-    if (!dist_ot(n[s])) {
+    if (!dist_it(n[s])) {
       n.splice(s, n.length - s);
       break;
     }
-  n.push(...dist_m(arguments, 0, !0));
-  var r = u(arguments);
+  n.push(...m(arguments, 0, !0));
+  var r = dist_u(arguments);
   return n.length ? this._runTask(d(n, this._trimmed), r) : this._runTask(
-    b("Raw: must supply one or more command to execute"),
+    dist_b("Raw: must supply one or more command to execute"),
     r
   );
 };
 dist_f.prototype.submoduleAdd = function(t, e, n) {
-  return this._runTask(dist_Us(t, e), u(arguments));
+  return this._runTask(dist_Fs(t, e), dist_u(arguments));
 };
 dist_f.prototype.submoduleUpdate = function(t, e) {
   return this._runTask(
-    dist_Gs(dist_m(arguments, !0)),
-    u(arguments)
+    dist_zs(m(arguments, !0)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.submoduleInit = function(t, e) {
   return this._runTask(
-    dist_Fs(dist_m(arguments, !0)),
-    u(arguments)
+    dist_Gs(m(arguments, !0)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.subModule = function(t, e) {
   return this._runTask(
-    simple_git_dist_Q(dist_m(arguments)),
-    u(arguments)
+    simple_git_dist_Q(m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.listRemote = function() {
   return this._runTask(
-    dist_Ls(dist_m(arguments)),
-    u(arguments)
+    dist_js(m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.addRemote = function(t, e, n) {
   return this._runTask(
-    dist_Ms(t, e, dist_m(arguments)),
-    u(arguments)
+    dist_Ds(t, e, m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.removeRemote = function(t, e) {
-  return this._runTask(dist_Bs(t), u(arguments));
+  return this._runTask(dist_Is(t), dist_u(arguments));
 };
 dist_f.prototype.getRemotes = function(t, e) {
-  return this._runTask(dist_Ds(t === !0), u(arguments));
+  return this._runTask(dist_Ls(t === !0), dist_u(arguments));
 };
 dist_f.prototype.remote = function(t, e) {
   return this._runTask(
-    dist_js(dist_m(arguments)),
-    u(arguments)
+    dist_Bs(m(arguments)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.tag = function(t, e) {
-  const n = dist_m(arguments);
-  return n[0] !== "tag" && n.unshift("tag"), this._runTask(d(n), u(arguments));
+  const n = m(arguments);
+  return n[0] !== "tag" && n.unshift("tag"), this._runTask(d(n), dist_u(arguments));
 };
 dist_f.prototype.updateServerInfo = function(t) {
   return this._runTask(
     d(["update-server-info"]),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.pushTags = function(t, e) {
-  const n = Kr(
+  const n = Wr(
     { remote: dist_y(t, p) },
-    dist_m(arguments)
+    m(arguments)
   );
-  return this._runTask(n, u(arguments));
+  return this._runTask(n, dist_u(arguments));
 };
 dist_f.prototype.rm = function(t) {
   return this._runTask(
     d(["rm", "-f", ...dist_(t)]),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.rmKeepLocal = function(t) {
   return this._runTask(
     d(["rm", "--cached", ...dist_(t)]),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.catFile = function(t, e) {
@@ -67309,10 +67346,10 @@ dist_f.prototype.binaryCatFile = function() {
   return this._catFile("buffer", arguments);
 };
 dist_f.prototype._catFile = function(t, e) {
-  var n = u(e), r = ["cat-file"], s = e[0];
+  var n = dist_u(e), r = ["cat-file"], s = e[0];
   if (typeof s == "string")
     return this._runTask(
-      b("Git.catFile: options must be supplied as an array of strings"),
+      dist_b("Git.catFile: options must be supplied as an array of strings"),
       n
     );
   Array.isArray(s) && r.push.apply(r, s);
@@ -67320,35 +67357,35 @@ dist_f.prototype._catFile = function(t, e) {
   return this._runTask(o, n);
 };
 dist_f.prototype.diff = function(t, e) {
-  const n = p(t) ? b(
+  const n = p(t) ? dist_b(
     "git.diff: supplying options as a single string is no longer supported, switch to an array of strings"
-  ) : d(["diff", ...dist_m(arguments)]);
-  return this._runTask(n, u(arguments));
+  ) : d(["diff", ...m(arguments)]);
+  return this._runTask(n, dist_u(arguments));
 };
 dist_f.prototype.diffSummary = function() {
   return this._runTask(
-    kr(dist_m(arguments, 1)),
-    u(arguments)
+    _r(m(arguments, 1)),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.applyPatch = function(t) {
-  const e = simple_git_dist_z(t) ? dist_as(dist_(t), dist_m([].slice.call(arguments, 1))) : b(
+  const e = simple_git_dist_z(t) ? dist_us(dist_(t), m([].slice.call(arguments, 1))) : dist_b(
     "git.applyPatch requires one or more string patches as the first argument"
   );
-  return this._runTask(e, u(arguments));
+  return this._runTask(e, dist_u(arguments));
 };
 dist_f.prototype.revparse = function() {
-  const t = ["rev-parse", ...dist_m(arguments, !0)];
+  const t = ["rev-parse", ...m(arguments, !0)];
   return this._runTask(
     d(t, !0),
-    u(arguments)
+    dist_u(arguments)
   );
 };
 dist_f.prototype.clean = function(t, e, n) {
-  const r = yn(t), s = r && t.join("") || dist_y(t, p) || "", o = dist_m([].slice.call(arguments, r ? 1 : 0));
+  const r = dist_wn(t), s = r && t.join("") || dist_y(t, p) || "", o = m([].slice.call(arguments, r ? 1 : 0));
   return this._runTask(
-    dist_dn(s, o),
-    u(arguments)
+    dist_gn(s, o),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.exec = function(t) {
@@ -67363,17 +67400,17 @@ dist_f.prototype.exec = function(t) {
 };
 dist_f.prototype.checkIgnore = function(t, e) {
   return this._runTask(
-    dist_ks(dist_(dist_y(t, simple_git_dist_z, []))),
-    u(arguments)
+    dist_s(dist_(dist_y(t, simple_git_dist_z, []))),
+    dist_u(arguments)
   );
 };
 dist_f.prototype.checkIsRepo = function(t, e) {
   return this._runTask(
-    dist_tn(dist_y(t, p)),
-    u(arguments)
+    en(dist_y(t, p)),
+    dist_u(arguments)
   );
 };
-function dist_Qs(t) {
+function dist_Xs(t) {
   return t ? [{
     type: "spawn.before",
     action(r, s) {
@@ -67389,8 +67426,8 @@ function dist_Qs(t) {
     }
   }] : void 0;
 }
-const dist_Xs = simple_git_dist_$("", "plugin:allowEnvironment");
-function dist_Js(t, e = !1) {
+const dist_Js = simple_git_dist_$("", "plugin:allowEnvironment");
+function dist_Zs(t, e = !1) {
   const n = new Set(t.map((r) => r.toLowerCase().trim()));
   return {
     type: "spawn.options",
@@ -67400,14 +67437,14 @@ function dist_Js(t, e = !1) {
       );
       for (const a of Object.keys(o)) {
         const c = a.toLowerCase().trim();
-        if (!(!dist_Ue(c) || n.has(c))) {
+        if (!(!dist_Se(c) || n.has(c))) {
           if (i.has(c))
             throw new x(
               void 0,
               "allowEnvironment",
               `Use of "${a}" is blocked by the environment guard - add it to the allowEnvironment option to permit it`
             );
-          dist_Xs("removing ambient guarded environment variable %s", a), delete o[a];
+          dist_Js("removing ambient guarded environment variable %s", a), delete o[a];
         }
       }
       return {
@@ -67420,14 +67457,14 @@ function dist_Js(t, e = !1) {
     }
   };
 }
-const dist_Zs = simple_git_dist_$("", "plugin:unsafe"), simple_git_dist_ke = /* @__PURE__ */ new Set(["git_config_parameters"]), dist_Pt = /* @__PURE__ */ new Set();
-function to({
+const to = simple_git_dist_$("", "plugin:unsafe"), simple_git_dist_ke = /* @__PURE__ */ new Set(["git_config_parameters"]), dist_Pt = /* @__PURE__ */ new Set();
+function eo({
   unsafe: t = {},
   allowConfig: e = [],
   allowEnvironment: n = [],
   strict: r
 }) {
-  const s = dist_he(dist_Mt(e)), o = new Set(dist_Mt(n, (h) => h.toLowerCase())), i = t.recommended === !0 || r;
+  const s = dist_xe(dist_Mt(e)), o = new Set(dist_Mt(n, (h) => h.toLowerCase())), i = t.recommended === !0 || r;
   function a(h) {
     return h.level !== "recommended" || i;
   }
@@ -67437,24 +67474,24 @@ function to({
   return {
     type: "spawn.args",
     action(h, { env: w }) {
-      const T = dist_Ae(...h), k = dist_Le(w ?? {}, process.env), R = /* @__PURE__ */ new Set();
+      const T = dist_Ge(...h), k = dist_De(w ?? {}, process.env), R = /* @__PURE__ */ new Set();
       for (const v of [...T.vulnerabilities, ...k.vulnerabilities]) {
         if (!c(v)) {
           if (!a(v))
             continue;
-          throw new x(void 0, "unsafe", eo(v));
+          throw new x(void 0, "unsafe", no(v));
         }
         v.configKey !== void 0 && R.add(v.configKey);
       }
       for (const { key: v } of [...T.config.write, ...k.config.write])
-        if (!(R.has(v) || dist_Fe(v) || s(v))) {
+        if (!(R.has(v) || dist_Me(v) || s(v))) {
           if (r)
             throw new x(
               void 0,
               "allowConfig",
               `Configuring "${v}" is not permitted without adding it to the allowConfig option`
             );
-          no(v);
+          ro(v);
         }
       return h;
     }
@@ -67463,16 +67500,16 @@ function to({
 function dist_Mt(t, e = (n) => n) {
   return dist_(t ?? []).flatMap((n) => e(String(n ?? "").trim()) || []);
 }
-function eo({ message: t, configKey: e, envKey: n }) {
+function no({ message: t, configKey: e, envKey: n }) {
   return e !== void 0 ? `${t} or adding "${e}" to the allowConfig option` : n !== void 0 && !simple_git_dist_ke.has(n) ? `${t} or adding "${n.toUpperCase()}" to the allowEnvironment option` : t;
 }
-function no(t) {
-  dist_Zs("config key %s is not in the allowConfig list", t), !dist_Pt.has(t) && (dist_Pt.add(t), process.emitWarning(
+function ro(t) {
+  to("config key %s is not in the allowConfig list", t), !dist_Pt.has(t) && (dist_Pt.add(t), process.emitWarning(
     `simple-git: configuration key "${t}" is not in the list of known-safe keys. Add it to the allowConfig option to keep using it, it will be blocked by default in the next major version.`,
     { code: "SIMPLE_GIT_UNLISTED_CONFIG" }
   ));
 }
-function ro(t) {
+function so(t) {
   const e = simple_git_dist_F(t, "-c");
   return {
     type: "spawn.args",
@@ -67482,7 +67519,7 @@ function ro(t) {
   };
 }
 const dist_Dt = (0,promise_deferred_dist/* deferred */.yX)().promise;
-function so({
+function oo({
   onClose: t = !0,
   onExit: e = 50
 } = {}) {
@@ -67529,25 +67566,25 @@ function so({
     }
   };
 }
-const simple_git_dist_e = simple_git_dist_$("", "plugin:binary"), oo = "Invalid value supplied for custom binary, requires a single string or an array containing either one or two strings", io = "Invalid value supplied for custom binary, restricted characters must be removed or supply the unsafe.allowUnsafeCustomBinary option", ao = /^([a-z]:)?([a-z0-9/.\\_~-]+)$/i, uo = /^([a-z]:)?([a-z0-9._~-]+( [a-z0-9._~-]+)*)?([/\\][a-z0-9._~-]+( [a-z0-9._~-]+)*)+$/i;
-function co(t, e) {
-  return !t || !(ao.test(t) || e === 0 && uo.test(t));
+const simple_git_dist_e = simple_git_dist_$("", "plugin:binary"), io = "Invalid value supplied for custom binary, requires a single string or an array containing either one or two strings", ao = "Invalid value supplied for custom binary, restricted characters must be removed or supply the unsafe.allowUnsafeCustomBinary option", uo = /^([a-z]:)?([a-z0-9/.\\_~-]+)$/i, co = /^([a-z]:)?([a-z0-9._~-]+( [a-z0-9._~-]+)*)?([/\\][a-z0-9._~-]+( [a-z0-9._~-]+)*)+$/i;
+function fo(t, e) {
+  return !t || !(uo.test(t) || e === 0 && co.test(t));
 }
 function dist_Lt(t, e) {
   if (t.length < 1 || t.length > 2)
-    throw new x(void 0, "binary", oo);
-  if (t.some(co))
+    throw new x(void 0, "binary", io);
+  if (t.some(fo))
     if (e)
       simple_git_dist_e("permitted unsafe binary %o", t);
     else
-      throw new x(void 0, "binary", io);
+      throw new x(void 0, "binary", ao);
   const [r, s] = t;
   return {
     binary: r,
     prefix: s
   };
 }
-function fo(t, e = ["git"], n = !1) {
+function lo(t, e = ["git"], n = !1) {
   let r = dist_Lt(dist_(e), n);
   t.on("binary", (s) => {
     r = dist_Lt(dist_(s), n), simple_git_dist_e.info("reconfiguring %o", r);
@@ -67563,7 +67600,7 @@ const simple_git_dist_ve = {
     solution: void 0
   }
 };
-function lo(t) {
+function ho(t) {
   if (!t)
     return "UNKNOWN";
   for (const [e, { text: n }] of Object.entries(simple_git_dist_ve))
@@ -67571,23 +67608,23 @@ function lo(t) {
       return e;
   return "UNKNOWN";
 }
-class ho extends simple_git_dist_A {
+class mo extends dist_A {
   constructor(e = "") {
-    const n = lo(e);
+    const n = ho(e);
     super(void 0, simple_git_dist_ve[n].solution?.replace("{message}", e) ?? e), this.reason = n;
   }
 }
-function mo(t) {
+function po(t) {
   return !!(t.exitCode && t.stdErr.length);
 }
-function po(t) {
+function go(t) {
   return Buffer.concat([...t.stdOut, ...t.stdErr]);
 }
-function go(t = !1, e = mo, n = po) {
+function yo(t = !1, e = po, n = go) {
   return (r, s) => !t && r || !e(s) ? r : n(s);
 }
-function yo(t, e) {
-  return t === 128 && e.startsWith("fatal:") ? new ho(e) : new simple_git_dist_A(void 0, e);
+function wo(t, e) {
+  return t === 128 && e.startsWith("fatal:") ? new mo(e) : new dist_A(void 0, e);
 }
 function dist_jt(t) {
   return {
@@ -67599,7 +67636,7 @@ function dist_jt(t) {
         exitCode: n.exitCode
       });
       return Buffer.isBuffer(r) ? {
-        error: yo(n.exitCode, r.toString("utf-8"))
+        error: wo(n.exitCode, r.toString("utf-8"))
       } : {
         error: r
       };
@@ -67607,7 +67644,7 @@ function dist_jt(t) {
   };
 }
 const dist_rt = simple_git_dist_$("", "plugin:input");
-function wo(t) {
+function bo(t) {
   return {
     type: "spawn.after",
     action(e, { commands: n, input: r, spawned: { stdin: s } }) {
@@ -67616,13 +67653,13 @@ function wo(t) {
       const o = t?.([...n]) ?? r;
       if (!o)
         return dist_rt("generated zero length content, not writing to stdin");
-      dist_rt("writing %s bytes to stdin", dist_Ke(o)), s.on("error", (i) => {
+      dist_rt("writing %s bytes to stdin", simple_git_dist_We(o)), s.on("error", (i) => {
         i.code !== "EPIPE" && dist_rt("[ERROR] stdin error %o", i);
       }), s.end(o);
     }
   };
 }
-class bo {
+class To {
   constructor() {
     this.plugins = /* @__PURE__ */ new Set(), this.events = new external_node_events_.EventEmitter();
   }
@@ -67633,14 +67670,14 @@ class bo {
     this.events.emit(e, n);
   }
   append(e, n) {
-    const r = dist_C(this.plugins, { type: e, action: n });
+    const r = simple_git_dist_O(this.plugins, { type: e, action: n });
     return () => this.plugins.delete(r);
   }
   add(e) {
     const n = [];
     return dist_(e).forEach(
       (r) => {
-        r && this.plugins.add(dist_C(n, r));
+        r && this.plugins.add(simple_git_dist_O(n, r));
       }
     ), () => {
       n.forEach((r) => {
@@ -67656,12 +67693,12 @@ class bo {
     return s;
   }
 }
-function To(t) {
+function ko(t) {
   const e = "--progress", n = ["checkout", "clone", "fetch", "pull", "push"];
   return [{
     type: "spawn.args",
     action(o, i) {
-      return n.includes(i.method) ? dist_qe(o, e) : o;
+      return n.includes(i.method) ? simple_git_dist_Ke(o, e) : o;
     }
   }, {
     type: "spawn.after",
@@ -67670,7 +67707,7 @@ function To(t) {
         const c = /^([\s\S]+?):\s*(\d+)% \((\d+)\/(\d+)\)/.exec(a.toString("utf8"));
         c && t({
           method: i.method,
-          stage: ko(c[1]),
+          stage: _o(c[1]),
           progress: dist_g(c[2]),
           processed: dist_g(c[3]),
           total: dist_g(c[4])
@@ -67679,11 +67716,11 @@ function To(t) {
     }
   }];
 }
-function ko(t) {
+function _o(t) {
   return String(t.toLowerCase().split(" ", 1)) || "unknown";
 }
-function _o(t) {
-  const e = dist_We(t, ["uid", "gid"]);
+function vo(t) {
+  const e = dist_He(t, ["uid", "gid"]);
   return {
     type: "spawn.options",
     action(n) {
@@ -67691,7 +67728,7 @@ function _o(t) {
     }
   };
 }
-function vo() {
+function Eo() {
   return {
     type: "spawn.args",
     action(t) {
@@ -67714,11 +67751,22 @@ function vo() {
         }
         e.push(o);
       }
+      if (n && So(t) && Te(...t))
+        throw new x(
+          void 0,
+          "unsafe",
+          `pathspec values starting with "-" can't be used with "git ${e.find((s) => !s.startsWith("-"))}", it passes the arguments after "--" to "git fetch" where they would be read as options`
+        );
       return n ? [...e, "--", ...n.map(String)] : e;
     }
   };
 }
-function Eo({
+function So(t) {
+  return t.some(
+    (e) => dist_r(e) && dist_o(e).some((n) => n.startsWith("-"))
+  );
+}
+function Ro({
   block: t,
   stdErr: e = !0,
   stdOut: n = !0
@@ -67741,25 +67789,25 @@ function Eo({
       }
     };
 }
-const Po = (t, e) => {
-  const n = new bo(), r = dist_Xe(
+const Do = (t, e) => {
+  const n = new To(), r = dist_Je(
     t && (typeof t == "string" ? { baseDir: t } : t) || {},
     e
   );
   if (!dist_It(r.baseDir))
-    throw new dist_Be(
+    throw new simple_git_dist_Ie(
       r,
       "Cannot use simple-git on a directory that does not exist"
     );
-  return Array.isArray(r.config) && n.add(ro(r.config)), n.add(
-    to({
+  return Array.isArray(r.config) && n.add(so(r.config)), n.add(
+    eo({
       unsafe: r.unsafe,
       allowConfig: r.allowConfig,
       allowEnvironment: r.allowEnvironment,
       strict: r.strict === !0
     })
-  ), n.add(so(r.completion)), r.abort && n.add(dist_Qs(r.abort)), r.progress && n.add(To(r.progress)), r.timeout && n.add(Eo(r.timeout)), r.spawnOptions && n.add(_o(r.spawnOptions)), n.add(vo()), n.add(wo(r.input)), n.add(dist_jt(go(!0))), r.errors && n.add(dist_jt(r.errors)), fo(n, r.binary, r.unsafe?.allowUnsafeCustomBinary), n.add(
-    dist_Js(r.allowEnvironment ?? [], r.unsafe?.allowAbbreviatedOptions)
+  ), n.add(oo(r.completion)), r.abort && n.add(dist_Xs(r.abort)), r.progress && n.add(ko(r.progress)), r.timeout && n.add(Ro(r.timeout)), r.spawnOptions && n.add(vo(r.spawnOptions)), n.add(Eo()), n.add(bo(r.input)), n.add(dist_jt(yo(!0))), r.errors && n.add(dist_jt(r.errors)), lo(n, r.binary, r.unsafe?.allowUnsafeCustomBinary), n.add(
+    dist_Zs(r.allowEnvironment ?? [], r.unsafe?.allowAbbreviatedOptions)
   ), new dist_f(r, n);
 };
 
@@ -68479,7 +68527,7 @@ async function run() {
             return;
         }
         info(`Using ${templateRepo.full_name} as a template repository`);
-        const git = Po(workspacePath, {
+        const git = Do(workspacePath, {
             allowEnvironment: Object.keys(DEFAULT_GIT_ENV),
         })
             .env(DEFAULT_GIT_ENV);
@@ -68628,7 +68676,7 @@ async function run() {
         });
         function hashFilesToSync() {
             const hashBuilder = external_crypto_.createHash('sha512');
-            hashBuilder.update('!!!HASH:83479b217ee750f6c60982588aca05a5273758b0ec382d2ed234f287c46fe635d0b105218c154341acafa289bdab2e48fd77655270d758019095bddd0718c91b!!!\n', 'utf8');
+            hashBuilder.update('!!!HASH:1161ae86b191835aff08760b49f48cacae455c61e818783ca304659e92109c773de75110e54ccd71920f908786589670c816ee96e0800bc92da642d4f3f582c9!!!\n', 'utf8');
             for (const fileToSync of filesToSync) {
                 const fileToSyncFullPath = external_path_.join(workspacePath, fileToSync);
                 const fileToSyncStats = external_fs_.lstatSync(fileToSyncFullPath, { throwIfNoEntry: false });
