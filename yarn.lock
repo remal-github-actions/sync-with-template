@@ -1449,10 +1449,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@octokit/openapi-types@npm:29.0.1":
-  version: 29.0.1
-  resolution: "@octokit/openapi-types@npm:29.0.1"
-  checksum: 10c0/1f1550a7877bb23584396a976d3f3b71c8496a86c135072050ff7ddfc0cd816804373ccc233bafab3a31a0178114e2599846cf54416f32f310712fc05699c5f7
+"@octokit/openapi-types@npm:30.0.0":
+  version: 30.0.0
+  resolution: "@octokit/openapi-types@npm:30.0.0"
+  checksum: 10c0/c823b7905ee71830b489d26ec1dafacdf26d13a1464ed3c4f043e401158a0a77271578b61087da4579542ca190a024826bac6374b971b0d883594fd6717e2145
   languageName: node
   linkType: hard
 
@@ -8066,7 +8066,7 @@ __metadata:
     "@actions/io": "npm:3.0.2"
     "@eslint-community/eslint-plugin-eslint-comments": "npm:4.8.1"
     "@eslint/js": "npm:10.0.1"
-    "@octokit/openapi-types": "npm:29.0.1"
+    "@octokit/openapi-types": "npm:30.0.0"
     "@octokit/plugin-retry": "npm:8.1.1"
     "@octokit/plugin-throttling": "npm:11.0.5"
     "@octokit/rest": "npm:22.0.1"
