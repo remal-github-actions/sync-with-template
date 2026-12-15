@@ -1757,12 +1757,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@simple-git/argv-parser@npm:3.1.2":
-  version: 3.1.2
-  resolution: "@simple-git/argv-parser@npm:3.1.2"
+"@simple-git/argv-parser@npm:3.1.3":
+  version: 3.1.3
+  resolution: "@simple-git/argv-parser@npm:3.1.3"
   dependencies:
     "@simple-git/args-pathspec": "npm:^1.0.4"
-  checksum: 10c0/c9948dec462cc205f17d1ed91992e0da92758d9f776751e323701d47b5cc10b5cb698a461ea3e4adc371f239b6cd1a04860f28d86f1c77a9e92238ea1807d30c
+  checksum: 10c0/581e5de031a331957c58e0526ecf62337afe55177e7d32a5c1e8ac2aae3ec5e56fbed556f17370c6b20aa679cd1df20fea112a98d8f2a6c2a2b3e9bb20ecc531
   languageName: node
   linkType: hard
 
@@ -7744,16 +7744,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"simple-git@npm:4.2.2":
-  version: 4.2.2
-  resolution: "simple-git@npm:4.2.2"
+"simple-git@npm:4.3.0":
+  version: 4.3.0
+  resolution: "simple-git@npm:4.3.0"
   dependencies:
     "@kwsites/file-exists": "npm:^1.1.1"
     "@kwsites/promise-deferred": "npm:^1.1.1"
     "@simple-git/args-pathspec": "npm:1.0.4"
-    "@simple-git/argv-parser": "npm:3.1.2"
+    "@simple-git/argv-parser": "npm:3.1.3"
     debug: "npm:^4.4.0"
-  checksum: 10c0/9334a71d471502715bd40fd34c4eef37a570cd1743ec4b8f3827098cb5c10ef1bac6bcbe6a4c8effe5deb6b19d59311f2305e206119f2a137f994dc641370cdb
+  checksum: 10c0/d2bac8e8499ee464bd649ef8311a56081f1ac7172618d99e4b46e7d2650adee99121da3abfd4364bff04282646d828da71affe80805f3f94c39bdbfc635aab62
   languageName: node
   linkType: hard
 
@@ -8097,7 +8097,7 @@ __metadata:
     picomatch: "npm:4.0.7"
     rimraf: "npm:6.1.4"
     semver: "npm:7.8.6"
-    simple-git: "npm:4.2.2"
+    simple-git: "npm:4.3.0"
     tmp: "npm:0.2.7"
     ts-jest: "npm:29.4.15"
     typescript: "npm:6.0.3"
