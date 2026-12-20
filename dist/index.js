@@ -12,17 +12,14 @@ import { spawn as __WEBPACK_EXTERNAL_MODULE_child_process_spawn__ } from "child_
 import "assert";
 import { setTimeout as __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__ } from "timers";
 import { fileURLToPath as __WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__ } from "node:url";
-import { channel as __WEBPACK_EXTERNAL_MODULE_node_diagnostics_channel_14156706_channel__, tracingChannel as __WEBPACK_EXTERNAL_MODULE_node_diagnostics_channel_14156706_tracingChannel__ } from "node:diagnostics_channel";
 import { normalize as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_normalize__, posix as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_posix__, win32 as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__ } from "node:path";
 import * as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__ from "node:fs";
 import { lstat as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_lstat__, readdir as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readdir__, readlink as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readlink__, realpath as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_realpath__ } from "node:fs/promises";
-import { EventEmitter as __WEBPACK_EXTERNAL_MODULE_node_events_819cca76_EventEmitter__ } from "node:events";
-import { default as __WEBPACK_EXTERNAL_MODULE_node_stream_62980834_default__ } from "node:stream";
-import { StringDecoder as __WEBPACK_EXTERNAL_MODULE_node_string_decoder_f6835728_StringDecoder__ } from "node:string_decoder";
 import { inspect as __WEBPACK_EXTERNAL_MODULE_util_inspect__ } from "util";
 import { default as __WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1_default__ } from "fs/promises";
 import { setTimeout as __WEBPACK_EXTERNAL_MODULE_timers_promises_a333bee8_setTimeout__ } from "timers/promises";
 import { spawn as __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_spawn__ } from "node:child_process";
+import { EventEmitter as __WEBPACK_EXTERNAL_MODULE_node_events_819cca76_EventEmitter__ } from "node:events";
 import { URL as __WEBPACK_EXTERNAL_MODULE_url_URL__ } from "url";
 /******/ var __webpack_modules__ = ({
 
@@ -63036,25 +63033,21 @@ var json5_lib = __nccwpck_require__(4841);
 var picomatch = __nccwpck_require__(4006);
 ;// external "node:url"
 
-;// external "node:diagnostics_channel"
-
 ;// external "node:path"
 
 ;// external "node:fs"
 const external_node_fs_namespaceObject = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__;
 ;// external "node:fs/promises"
 
-;// external "node:events"
-
-;// external "node:stream"
-
-;// external "node:string_decoder"
-
 ;// ./node_modules/rimraf/node_modules/glob/dist/esm/index.min.js
-var re=(r,t,e)=>{let s=r instanceof RegExp?We(r,e):r,i=t instanceof RegExp?We(t,e):t,n=s!==null&&i!=null&&js(s,i,e);return n&&{start:n[0],end:n[1],pre:e.slice(0,n[0]),body:e.slice(n[0]+s.length,n[1]),post:e.slice(n[1]+i.length)}},We=(r,t)=>{let e=t.match(r);return e?e[0]:null},js=(r,t,e)=>{let s,i,n,o,h,a=e.indexOf(r),l=e.indexOf(t,a+1),c=a;if(a>=0&&l>0){if(r===t)return[a,l];for(s=[],n=e.length;c>=0&&!h;){if(c===a)s.push(c),a=e.indexOf(r,c+1);else if(s.length===1){let f=s.pop();f!==void 0&&(h=[f,l])}else i=s.pop(),i!==void 0&&i<n&&(n=i,o=l),l=e.indexOf(t,c+1);c=a<l&&a>=0?a:l}s.length&&o!==void 0&&(h=[n,o])}return h};var $e="\0SLASH"+Math.random()+"\0",Ie="\0OPEN"+Math.random()+"\0",le="\0CLOSE"+Math.random()+"\0",Be="\0COMMA"+Math.random()+"\0",Ue="\0PERIOD"+Math.random()+"\0",Ws=new RegExp($e,"g"),$s=new RegExp(Ie,"g"),Is=new RegExp(le,"g"),Bs=new RegExp(Be,"g"),Us=new RegExp(Ue,"g"),Gs=/\\\\/g,Hs=/\\{/g,qs=/\\}/g,Ks=/\\,/g,Xs=/\\\./g,Vs=1e5,Ys=4e6,Js=1e3,Zs=1e3;function oe(r){return isNaN(r)?r.charCodeAt(0):parseInt(r,10)}function Qs(r){return r.replace(Gs,$e).replace(Hs,Ie).replace(qs,le).replace(Ks,Be).replace(Xs,Ue)}function ti(r){return r.replace(Ws,"\\").replace($s,"{").replace(Is,"}").replace(Bs,",").replace(Us,".")}function he(r,t){for(let e=0;e<t.length;e++)r.push(t[e])}function ei(r){let t=[],e="";for(;;){let s=re("{","}",r);if(!s){let a=r.split(",");return a[0]=e+a[0],he(t,a),t}let{pre:i,body:n,post:o}=s,h=i.split(",");if(h[0]=e+h[0],h[h.length-1]+="{"+n+"}",!o.length)return he(t,h),t;e=h.pop(),he(t,h),r=o}}function Ge(r,t={}){if(!r)return[];let{max:e=Vs,maxLength:s=Ys,maxDepth:i=Js,maxRewrites:n=Zs}=t;return r.slice(0,2)==="{}"&&(r="\\{\\}"+r.slice(2)),ae(Qs(r),e,s,i,0,n,!0).map(ti)}function si(r){return"{"+r+"}"}function ii(r){return/^-?0\d/.test(r)}function ni(r,t){return r<=t}function ri(r,t){return r>=t}function ct(r,t,e,s,i,n){let o=[],h=0;for(let a=0;a<r.length;a++)for(let l=0;l<e.length;l++){if(o.length>=s)return o;let c=r[a]+t+e[l];if(!(n&&!c)){if(h+c.length>i)return o;o.push(c),h+=c.length}}return o}function oi(r,t,e,s){let i=r.split(/\.\./),n=[];if(i[0]===void 0||i[1]===void 0)return n;let o=oe(i[0]),h=oe(i[1]),a=Math.max(i[0].length,i[1].length),l=i.length===3&&i[2]!==void 0?Math.max(Math.abs(oe(i[2])),1):1,c=ni;h<o&&(l*=-1,c=ri);let u=i.some(ii),p=0;for(let g=o;c(g,h)&&n.length<e;g+=l){let d;if(t)d=String.fromCharCode(g),d==="\\"&&(d="");else if(d=String(g),u){let w=a-d.length;if(w>0){let m=new Array(w+1).join("0");g<0?d="-"+m+d.slice(1):d=m+d}}if(p+d.length>s)break;n.push(d),p+=d.length}return n}function ae(r,t,e,s,i,n,o){if(i>s)return[r];let h=[""],a=0,l=!1,c=!0;for(;;){let f=re("{","}",r);if(!f)return ct(h,r,[""],t,e,l);let u=f.pre;if(/\$$/.test(u)){if(h=ct(h,u+"{"+f.body+"}",[""],t,e,l&&!f.post.length),c=!1,!f.post.length)break;r=f.post;continue}let p=/^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(f.body),g=/^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(f.body),d=p||g,w=f.body.indexOf(",")>=0;if(!d&&!w){if(a<n&&f.post.match(/,(?!,).*\}/)){a++,r=f.pre+"{"+f.body+le+f.post,o=!0;continue}return ct(h,u+"{"+f.body+"}"+f.post,[""],t,e,l)}c&&(l=o&&!d,c=!1);let m;if(d)m=oi(f.body,g,t,e);else{let b=ei(f.body);if(b.length===1&&b[0]!==void 0&&(b=ae(b[0],t,e,s,i+1,n,!1).map(si),b.length===1)){if(h=ct(h,u+b[0],[""],t,e,l&&!f.post.length),!f.post.length)break;r=f.post;continue}let x=l&&!f.post.length&&!u;for(let y=0;x&&y<h.length;y++)h[y]&&(x=!1);m=[];let S=0;t:for(let y=0;y<b.length;y++){let q=ae(b[y],t,e,s,i+1,n,!1);for(let W=0;W<q.length;W++){let B=q[W];if(!(x&&!B)){if(m.length>=t||S+B.length>e)break t;m.push(B),S+=B.length}}}}if(h=ct(h,u,m,t,e,l&&!f.post.length),!f.post.length)break;r=f.post}return h}var fe=(r,t)=>r===t?{t:"lit",ch:String(r)}:{t:"class",re:new RegExp(`^[${r}-${t}]$`)},ce=(r,t)=>t.map(e=>[fe(r,r),...e]),ft=(r,t)=>{if(!r)return[[]];let e=+r[0],s=+t[0],i=r.slice(1),n=t.slice(1);if(e===s)return ce(e,ft(i,n));let o="0".repeat(i.length),h="9".repeat(i.length),a=[];i!==o&&a.push(...ce(e++,ft(i,h)));let l=n===h?[]:ce(s--,ft(o,n));return e<=s&&a.push([fe(e,s),...Array.from(i,()=>fe(0,9))]),a.push(...l),a},He=(r,t,e)=>{if(e)return ft(String(r).padStart(e,"0"),String(t).padStart(e,"0"));let s=[];for(let i=String(r).length;i<=String(t).length;i++){let n=Math.max(r,i===1?0:10**(i-1)),o=Math.min(t,10**i-1);s.push(...ft(String(n),String(o)))}return s},qe=(r,t)=>{let e=Number(r),s=Number(t);if(!Number.isSafeInteger(e)||!Number.isSafeInteger(s))return;e>s&&([e,s]=[s,e]);let n=/^-?0\d/.test(r)||/^-?0\d/.test(t)?Math.max(r.length,t.length):0,o=[];if(e<0){let h=He(Math.max(-s,1),-e,n&&n-1);o.push(...h.map(a=>[{t:"lit",ch:"-"},...a]))}return s>=0&&o.push(...He(Math.max(e,0),s,n)),o};var hi={"[:alnum:]":["\\p{L}\\p{Nl}\\p{Nd}"],"[:alpha:]":["\\p{L}\\p{Nl}"],"[:ascii:]":["\\x00-\\x7f"],"[:blank:]":["\\p{Zs}\\t"],"[:cntrl:]":["\\p{Cc}"],"[:digit:]":["\\p{Nd}"],"[:graph:]":["\\p{Z}\\p{C}",!0],"[:lower:]":["\\p{Ll}"],"[:print:]":["\\p{C}",!0],"[:punct:]":["\\p{P}\\p{S}"],"[:space:]":["\\p{Z}\\t\\r\\n\\v\\f"],"[:upper:]":["\\p{Lu}"],"[:word:]":["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}"],"[:xdigit:]":["A-Fa-f0-9"]},ut=r=>r.replace(/[[\]\\-]/g,"\\$&"),ue=/$./,Ke=(r,t,e=!1,s)=>{let i=m=>{let b=s?m.normalize(s):m;return[...b].length===1?b:m},n=t;if(r.charAt(n)!=="[")throw new Error("not in a brace expression");let o=[],h=[],a=n+1,l=!1,c=!1,f=!1,u=n,p="";t:for(;a<r.length;){let m=String.fromCodePoint(r.codePointAt(a));if((m==="!"||m==="^")&&a===n+1){f=!0,a++;continue}if(m==="]"&&l&&!c){u=a+1;break}if(l=!0,m==="\\"&&!c){c=!0,a++;continue}if(m==="["&&!c){for(let[x,[S,y]]of Object.entries(hi))if(r.startsWith(x,a)){if(p)return[ue,r.length-n];a+=x.length,y?h.push(S):o.push(S);continue t}}c=!1;let b=i(m);if(p){b.codePointAt(0)>p.codePointAt(0)?o.push(ut(p)+"-"+ut(b)):b===p&&o.push(ut(b)),p="",a+=m.length;continue}if(r.startsWith("-]",a+m.length)){o.push(ut(b+"-")),a+=m.length+1;continue}if(r.startsWith("-",a+m.length)){p=b,a+=m.length+1;continue}o.push(ut(b)),a+=m.length}if(u<a)return[ue,0];if(!o.length&&!h.length)return[ue,r.length-n];let g="["+(f?"^":"")+o.join("")+"]",d="["+(f?"":"^")+h.join("")+"]",w="^"+(o.length&&h.length?"("+g+"|"+d+")":o.length?g:d);return[new RegExp(w,e?"iu":"u"),u-n]};var de={t:"match",id:0},ai="!?+*@",Z=r=>({t:"lit",ch:r}),li=r=>r.replace(/[\\^$.*+?()[\]{}|/]/g,"\\$&"),Je=r=>new RegExp(`^${li(r)}$`,"iu"),Dt=new Map,Ze=r=>{let t=Dt.get(r);return t||(t=Je(r),Dt.size>=1e3&&Dt.clear(),Dt.set(r,t)),t},ge=(r,t)=>{if(t===r.ch)return!0;if(!r.re)return!1;let e=t.charCodeAt(0);if(e>=128)return r.re.test(t);let s=r.ascii??=new Uint8Array(128);return s[e]||=r.re.test(t)?1:2,s[e]===1},ci=(r,t,e,s,i)=>{let n=[];for(let o=0;o<r.length;){let h=String.fromCodePoint(r.codePointAt(o));if(i){let a=h==="\\"&&r.startsWith(i,o+1)?1:0;if(a||h===i){let l=o+a+i.length,c=r.indexOf(i,l),f=/^(-?\d+)\.\.(-?\d+)$/.exec(r.slice(l,c)),u=c!==-1&&f&&qe(f[1],f[2]);if(u){n.push({t:"ext",type:"@",alts:u}),o=c+i.length;continue}}}if(h==="\\"){let a=r.codePointAt(o+1),l=a===void 0?h:String.fromCodePoint(a);n.push(Z(l)),o+=1+l.length;continue}if(h==="["){let[a,l]=Ke(r,o,t,s);if(l){n.push({t:"class",re:a}),o+=l;continue}}if(!e&&ai.includes(h)&&r[o+1]==="("){n.push({t:"open",type:h}),o+=2;continue}n.push(!e&&h==="|"?{t:"bar"}:!e&&h===")"?{t:"close"}:h==="*"?{t:"star"}:h==="?"?{t:"any"}:Z(h)),o+=h.length}return n},fi=r=>{let t=new Map,e=[];return r.forEach((s,i)=>{s.t==="open"?e.push(i):s.t==="close"&&e.length&&t.set(e.pop(),i)}),t},Qe=(r,t,e,s,i)=>{let n=[],o=[n];for(let h=e;h<s;h++){let a=r[h],l=t.get(h);if(a.t==="open"&&l!==void 0){let c=Qe(r,t,h+1,l,!1);n.push({t:"ext",type:a.type,alts:c}),h=l}else a.t==="bar"&&!i?o.push(n=[]):a.t==="open"?n.push(Z(a.type),Z("(")):a.t==="bar"?n.push(Z("|")):a.t==="close"?n.push(Z(")")):n.push(a)}return o},ts=(r,t)=>{let e=[],s="",i=()=>{for(let n of s.normalize(t))e.push(Z(n));s=""};for(let n of r){if(n.t==="lit"){s+=n.ch;continue}i(),e.push(n.t==="ext"?{...n,alts:n.alts.map(o=>ts(o,t))}:n)}return i(),e},ui=(r,t)=>{let e=1,s=h=>({t:"split",id:e++,out:h}),i=(h,a)=>h.reduceRight((l,c)=>n(c,l),a),n=(h,a)=>{switch(h.t){case"lit":let u=t?Ze(h.ch):void 0;return{t:"lit",id:e++,ch:h.ch,re:u,next:a};case"any":case"star":return{t:h.t,id:e++,next:a};case"class":return{t:"class",id:e++,re:h.re,next:a}}let l=u=>h.alts.map(p=>i(p,u));switch(h.type){case"@":return s(l(a));case"?":return s([a,...l(a)]);case"!":return{t:"neg",id:e++,sub:s(l(de)),next:a}}let c=s([]),f=s(l(c));return c.out.push(a,f),h.type==="*"?c:f};return[i(r,de),e]},di=r=>{let t=[],e=new Set,s=n=>n.t==="match"?"match":String(n.id),i=(n,o)=>{if(n.t==="match"||e.has(n))return;e.add(n);let h=a=>t.push(`${o}${n.id}: ${a}`);switch(n.t){case"split":h(`split -> ${n.out.map(s).join(", ")}`);for(let a of n.out)i(a,o);return;case"neg":return h(`!(${s(n.sub)}) -> ${s(n.next)}`),i(n.sub,o+"  "),i(n.next,o);case"lit":h(`${JSON.stringify(n.ch)} -> ${s(n.next)}`);break;case"class":h(`${n.re} -> ${s(n.next)}`);break;default:h(`${n.t==="any"?"?":"*"} -> ${s(n.next)}`)}i(n.next,o)};return i(r,""),[`start -> ${s(r)}`,...t].join(`
-`)},pe=class{gen;threads=[];match=!1;runs=[];ids=[];constructor(t){this.gen=t}get dead(){return!this.threads.length&&!this.match&&!this.runs.length}},es=(r,t)=>r.ids.length!==t.ids.length||r.runs.length!==t.runs.length||r.ids.some((e,s)=>e!==t.ids[s])?!1:r.runs.every(e=>t.runs.some(s=>s.neg===e.neg&&es(s.state,e.state))),Xe=r=>({has:new Float64Array(r),seen:new Float64Array(r),gen:0}),dt=class{dots;dotStart;#t;constructor(t,e,s){this.dots=t,this.dotStart=e,this.#t=s}state(){return new pe(++this.#t.gen)}done(t){return t.ids=t.threads.map(e=>e.id).sort((e,s)=>e-s),t.match&&t.ids.unshift(de.id),t}#n(t,e){let{seen:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,!0)}#i(t,e){let{has:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,t.threads.push(e),!0)}restricted(t,e){return e&&(this.dots||this.dotStart&&t===0)}add(t,e,s,i){switch(e.t){case"split":if(!this.#n(t,e))return;for(let o of e.out)this.add(t,o,s,i);return;case"neg":if(!this.#n(t,e))return;let n=this.state();return this.add(n,e.sub,s,!1),this.done(n),this.addRun(t,{t:"run",neg:e,state:n},s,i);case"star":if(this.restricted(s,i))return;this.#i(t,e)&&this.add(t,e.next,s,i);return;case"match":t.match=!0;return;default:this.#i(t,e)}}addRun(t,e,s,i){for(let n of t.runs)if(n.neg===e.neg&&es(n.state,e.state))return;t.runs.push(e),e.state.match||this.add(t,e.neg.next,s,i)}step(t,e,s,i){let n=this.state();for(let o of t.threads)switch(o.t){case"lit":ge(o,e)&&this.add(n,o.next,s+1,i);break;case"any":this.restricted(s,i)||this.add(n,o.next,s+1,i);break;case"class":!this.restricted(s,i)&&o.re.test(e)&&this.add(n,o.next,s+1,i);break;case"star":this.restricted(s,i)||this.add(n,o,s+1,i)}if(!this.restricted(s,i))for(let o of t.runs){if(o.state.dead){this.addRun(n,o,s+1,i);continue}let h=this.step(o.state,e,s,!1);this.addRun(n,{t:"run",neg:o.neg,state:h},s+1,i)}return this.done(n)}},ss=r=>{let t=r.ids.join();if(!r.runs.length)return t;let e=r.runs.map(s=>`${s.neg.id}(${ss(s.state)})`);return`${t}|${e.sort().join("|")}`},pi=1<<18,me=class{#t;#n=new Map;#i=0;#o;#r;#d;#u;constructor(t,e){this.#t=t,this.#d=new dt(!1,!1,e),this.#u=new dt(!1,!0,e)}#f(t){return{state:t,match:t.match,dead:t.dead,next:new Map}}#h(t){let e=ss(t),s=this.#n.get(e);if(s)return s;this.#i>pi&&this.#m();let i=this.#f(t);return this.#n.set(e,i),this.#i+=e.length+1,i}#m(){this.#n.clear(),this.#i=0,this.#o=void 0,this.#r=void 0}start(t){if(t){if(this.#r)return this.#r;let s=this.#u.state();return this.#u.add(s,this.#t,0,!0),this.#r=this.#f(this.#u.done(s))}if(this.#o)return this.#o;let e=this.#d.state();return this.#d.add(e,this.#t,0,!0),this.#o=this.#h(this.#d.done(e))}next(t,e){let s=e.charCodeAt(0),i=s<128?void 0:t.next.get(e);if(i)return i;let n=t===this.#r?this.#h(this.#u.step(t.state,e,0,!0)):this.#h(this.#d.step(t.state,e,1,!0));return s<128?(t.ascii||(t.ascii=new Array(128),this.#i+=128),t.ascii[s]=n):t.next.set(e,n),this.#i++,n}},mi=r=>{let t=[];for(let e=r;e.t!=="match";e=e.next){if(e.t==="split"||e.t==="neg")return;t.push(e)}return t},gi=(r,t,e,s)=>{let i=0,n=e,o=-1,h=0;for(;n<s;){let a=r[i];if(a?.t==="star"){o=i++,h=n;continue}let l=t[n];if(a&&(a.t==="any"||a.t==="lit"&&ge(a,l)||a.t==="class"&&a.re.test(l))){i++,n++;continue}if(o===-1)return!1;i=o+1,n=++h}for(;r[i]?.t==="star";)i++;return i===r.length},is=r=>{let t=0,e=0;for(let s of r){let[i,n]=wi(s);t+=i,e+=n}return[t,e]},wi=r=>{if(r.t==="star")return[0,1/0];if(r.t!=="ext")return[1,1];if(r.type==="!")return[0,1/0];let t=r.alts.map(is),e=Math.min(...t.map(n=>n[0])),s=Math.max(...t.map(n=>n[1])),i=s===0?0:1/0;return r.type==="@"?[e,s]:r.type==="?"?[0,s]:r.type==="*"?[0,i]:[e,i]},Ve=(r,t,e)=>{for(let s=0;s<r.length;s++)if(!ge(r[s],t[e+s]))return!1;return!0},bi=/[/\ud800-\udfff]/,yi=/[\ud800-\udfff]/,Nt=r=>yi.test(r)?[...r]:r,Ye=r=>{if(r.includes("/"))throw new Error("can only match a single path portion, got: "+r)},pt=class{pattern;options;#t;#n;#i;#o;#r;#d=!1;#u;#f;#h=!1;#m=0;#l=1/0;#a=[];#s=[];#b;#E;#y=!1;#g;#w;constructor(t,e={}){if(t.includes("/"))throw new Error("can only match a single path portion, got pattern: "+t);this.pattern=t,this.options=e;let{nocase:s=!1,noext:i=!1,normalize:n}=e;this.#w=n===!0?"NFC":n||void 0;let o=/^[?*+@]\(\)$/.test(t),h=ci(t,s,i||o,this.#w,e.rangeMark),[a]=Qe(h,fi(h),0,h.length,!0);this.#w&&(a=ts(a,this.#w));let[l,c]=ui(a,s);if(this.#t=l,this.#n=c,a.every(f=>f.t==="lit"))this.#r=a.map(f=>f.ch).join(""),this.#d=s;else{let f=g=>g.t!=="lit"?void 0:s?{ch:g.ch,re:Ze(g.ch)}:{ch:g.ch};for(let g of a){let d=f(g);if(!d)break;this.#a.push(d)}for(let g=a.length-1;g>=0;g--){let d=f(a[g]);if(!d)break;this.#s.unshift(d)}this.#y=!!(this.#a.length||this.#s.length),s||(this.#b=this.#a.map(g=>g.ch).join(""),this.#E=this.#s.map(g=>g.ch).join("")),this.#f=mi(this.#t)?.slice(this.#a.length,-this.#s.length||void 0),this.#h=!!this.#f?.every(g=>g.t==="star"||g.t==="any");let[u,p]=is(a);this.#m=u,this.#l=p}}test(t){return this.#w?(Ye(t),this.#p(t.normalize(this.#w))):bi.test(t)?(Ye(t),this.#p(t,[...t])):this.#p(t,t)}testUnchecked(t){return this.#p(this.#w?t.normalize(this.#w):t)}#p(t,e){if(this.#r!==void 0)return this.#d?(this.#u??=Je(this.#r)).test(t):t===this.#r;let s=this.#m,i=this.#l;if(e===void 0){let c=t.length,f=c+1>>1;if(c<s||f>i)return!1;(f<s||c>i)&&(e=Nt(t))}if(e!==void 0&&(e.length<s||e.length>i))return!1;let n=this.#a.length;if(this.#y)if(this.#b!==void 0&&this.#E!==void 0){if(!t.startsWith(this.#b)||!t.endsWith(this.#E))return!1}else{e??=Nt(t);let c=e.length-this.#s.length;if(!Ve(this.#a,e,0)||!Ve(this.#s,e,c))return!1}let o=!this.options.dot&&t.startsWith(".");if(this.#f){if(t==="."||t===".."||o&&!n)return!1;if(this.#h)return!0;e??=Nt(t);let c=e.length-this.#s.length;return gi(this.#f,e,n,c)}if(e??=Nt(t),t==="."||t===".."){this.#i??=Xe(this.#n);let c=this.#o??=new dt(!0,!1,this.#i),f=c.state();c.add(f,this.#t,0,!0);let u=c.done(f);for(let p=0;p<e.length;p++)u=c.step(u,e[p],p,!0);return u.match}this.#i??=Xe(this.#n);let h=this.#g??=new me(this.#t,this.#i),a=h.start(o),l=e===t;for(let c=0;c<e.length;c++){if(a.dead)return!1;let f=l?t.charCodeAt(c):e[c].charCodeAt(0);a=a.ascii?.[f]??h.next(a,e[c])}return a.match}toString(){return di(this.#t)}};var mt=r=>{if(typeof r!="string")throw new TypeError("invalid pattern");if(r.length>65536)throw new TypeError("pattern is too long")};var K=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!1}={})=>e?t?r.replace(/[?*()[\]{}]/g,"[$&]"):r.replace(/[?*()[\]\\{}]/g,"\\$&"):t?r.replace(/[?*()[\]]/g,"[$&]"):r.replace(/[?*()[\]\\]/g,"\\$&");var st=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!0}={})=>e?t?r.replace(/\[([^/\\])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\])\]/g,"$1$2").replace(/\\([^/])/g,"$1"):t?r.replace(/\[([^/\\{}])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\{}])\]/g,"$1$2").replace(/\\([^/{}])/g,"$1");var T=(r,t,e={})=>(mt(t),!e.nocomment&&t.charAt(0)==="#"?!1:xi(t,e).match(r)),it=new Map,Si=256,xi=(r,t)=>{let e=r+"\0"+JSON.stringify(t),s=it.get(e);return s?it.delete(e):(s=new D(r,{...t}),it.size>=Si&&it.delete(it.keys().next().value)),it.set(e,s),s},ls=typeof process=="object"&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:"posix",ns={win32:{sep:"\\"},posix:{sep:"/"}},vi=ls==="win32"?ns.win32.sep:ns.posix.sep;T.sep=vi;var v=Symbol("globstar **");T.GLOBSTAR=v;var Ei=(r,t={})=>e=>T(e,r,t);T.filter=Ei;var U=(r,t={})=>Object.assign({},r,t),ki=r=>{if(!r||typeof r!="object"||!Object.keys(r).length)return T;let t=T;return Object.assign((s,i,n={})=>t(s,i,U(r,n)),{Minimatch:class extends t.Minimatch{constructor(i,n={}){super(i,U(r,n))}static defaults(i){return t.defaults(U(r,i)).Minimatch}},unescape:(s,i={})=>t.unescape(s,U(r,i)),escape:(s,i={})=>t.escape(s,U(r,i)),filter:(s,i={})=>t.filter(s,U(r,i)),defaults:s=>t.defaults(U(r,s)),braceExpand:(s,i={})=>t.braceExpand(s,U(r,i)),match:(s,i,n={})=>t.match(s,i,U(r,n)),sep:t.sep,GLOBSTAR:v})};T.defaults=ki;var xe=(r,t={})=>(mt(r),t.nobrace||!/\{(?:(?!\{).)*\}/.test(r)?[r]:Ge(r,{max:t.braceExpandMax}));T.braceExpand=xe;var Ci=100,Ai=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,Mi=(r,t,e={})=>{let s=new D(t,e);return r=r.filter(i=>s.match(i)),s.options.nonull&&!r.length&&r.push(t),r};T.match=Mi;var rs=/[?*]|[+@!]\(.*?\)|\[|\]/,cs=(r,t)=>{let e=t+1;(r.charAt(e)==="!"||r.charAt(e)==="^")&&e++;let s=!1;for(;e<r.length;e++){let i=r.charAt(e);if(i==="]"&&s)return e;s=!0,i==="\\"&&e++}return-1},Ri=(r,t)=>{if(!t&&(r==="+()"||r==="@()"))return r;let e="";for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")e+=r.charAt(++s)||i;else{if(i==="*"||i==="?")return;if(i==="["){let n=cs(r,s);if(n===-1){e+=i;continue}let o=r.slice(s+1,n);if(o.startsWith("\\")&&(o=o.slice(1)),[...o].length!==1||"!^".includes(r.charAt(s+1)))return;e+=o,s=n}else{if(!t&&"+@!".includes(i)&&r.charAt(s+1)==="("&&r.includes(")",s+2))return;e+=i}}}return e},Oi=r=>{if(/^[?*+@]\(\)$/.test(r)||r.includes("[:"))return!1;let t=0;for(let e=0;e<r.length;e++){let s=r.charAt(e);if(s==="\\"){if(++e===r.length)return!1}else if(s==="["){let i=cs(r,e);i!==-1&&(e=i)}else if("+@!?*".includes(s)&&r.charAt(e+1)==="(")t++,e++;else if(s===")"){if(!t--)return!1}else if(s==="|"&&!t)return!1}return!t},we,index_min_os,X=(r,t)=>typeof r=="string"?t===r:t!==""&&r.testUnchecked(t),hs=(r,t,e,s,i)=>X(r,t)?e:s!==void 0&&X(r,s)?i:-1,ve=r=>r==="."||r==="..",be=r=>typeof r=="string"&&/^[a-z]:$/i.test(r),zt=r=>typeof r=="string"&&/^unc$/i.test(r),ye=r=>{if(r[0]!==""||r[1]!=="")return-1;let t=r[2]!=="?"?2:zt(r[3])?4:-1,e=r[t],s=r[t+1];return t!==-1&&e!==void 0&&e!==""&&e!==v&&s!==void 0&&s!==""&&s!==v?t:-1},Pt=(r,t)=>!ve(r)&&(t||!r.startsWith(".")),gt=(r,t,e,s,i)=>{for(let n=t;n<e;){if(r.charCodeAt(n)===46){if(!s)return!0;let h=r.charCodeAt(n+1)===46?n+2:n+1;if(h>=e||Lt(r.charCodeAt(h),i))return!0}let o=Ee(r,n,i);if(o===-1)return!1;for(n=o+1;n<e&&Lt(r.charCodeAt(n),i);)n++}return!1},Lt=(r,t)=>t==="/"?r===47:t==="\\"?r===92:r===47||r===92,Ee=(r,t,e)=>{if(e!=="both")return r.indexOf(e,t);let s=r.indexOf("/",t),i=r.indexOf("\\",t);return s===-1?i:i===-1?s:Math.min(s,i)},as=(r,t,e)=>e!=="both"?r.lastIndexOf(e,t):Math.max(r.lastIndexOf("/",t),r.lastIndexOf("\\",t)),Se={},D=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#t;#n;#i;#o;#r=[];#d=[];#u=[];#f=new Map;#h=!1;#m;#l=new WeakMap;constructor(t,e={}){mt(t),e=e||{},this.options=e,this.maxGlobstarRecursion=e.maxGlobstarRecursion??200,this.pattern=t,this.platform=e.platform||ls,this.isWindows=this.platform==="win32";let s="allowWindowsEscape";this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e[s]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,"/")),this.preserveMultipleSlashes=!!e.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!e.nonegate,this.comment=!1,this.empty=!1,this.partial=!!e.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=e.windowsNoMagicRoot!==void 0?e.windowsNoMagicRoot:!!(this.isWindows&&this.nocase),this.globSet=[],this.globParts=[],this.set=[],this.#t=!this.preserveMultipleSlashes,this.#i=(e.optimizationLevel??1)>=2;let i=e.normalize;this.#o=i===!0?"NFC":i||void 0,this.make();let n=this.set.map(o=>this.#s(o));this.#u=this.set.map((o,h)=>this.#t&&o.length-1>n[h]),this.#r=this.set.map((o,h)=>{let a=this.#u[h]?o.length-1:o.length,l=o.slice(n[h]+1,a).filter(c=>typeof c=="string"&&!!c);return[...new Set(l)]}),this.#n=this.#r.some(o=>o.length),this.#d=this.set.map((o,h)=>{let[a,l,c]=o;if(this.#u[h]&&o.length===2&&a===v&&l!==v)return"tail";if(this.#u[h]&&e.matchBase&&o.length===1&&a!==v&&a!=="")return"base";if(!(!this.#t||n[h]!==-1)){if(o.length===3&&a===v&&c===v&&l!==v&&l!==""&&this.maxGlobstarRecursion>0)return"mid";if(o.length===2&&l===v&&a!==v&&a!=="")return"head"}})}#a(t){return this.#o?t.normalize(this.#o):t}#s(t){if(!this.isWindows)return-1;if(be(t[0]))return 0;if(t[0]===""&&t[1]===""&&t[2]==="?"&&be(t[3]))return 3;let s=ye(t);return s===-1?-1:s+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return!0;for(let t of this.set)for(let e of t)if(typeof e!="string")return!0;return!1}make(){let t=this.pattern,e=this.options;if(!e.nocomment&&t.charAt(0)==="#"){this.comment=!0;return}if(!t){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#M())];let s=this.globSet.map(n=>this.#e(n));this.globParts=this.preprocess(s),this.#h=!0;let i=this.globParts.map((n,o,h)=>{if(this.isWindows&&this.windowsNoMagicRoot){let a=n[2]==="?"&&zt(n[3])?6:4,l=n[0]===""&&n[1]===""&&(n[2]==="?"||!rs.test(n[2]))&&n.slice(3,a).every(f=>!rs.test(f)),c=/^[a-z]:/i.test(n[0]);if(l)return[...n.slice(0,a).map(f=>this.#a(f)),...n.slice(a).map(f=>this.parse(f))];if(c)return[this.#a(n[0]),...n.slice(1).map(f=>this.parse(f))]}return n.map(a=>this.parse(a))});if(this.set=i.filter(n=>n.indexOf(!1)===-1),this.isWindows)for(let n=0;n<this.set.length;n++){let o=this.set[n];o[0]===""&&o[1]===""&&this.globParts[n][2]==="?"&&(be(o[3])||zt(this.globParts[n][3]))&&(zt(this.globParts[n][3])&&(o[3]="UNC"),o[2]="?")}e.noext||this.mergeRows(),this.#h=!1,this.set.forEach((n,o)=>{for(let h=0;h<n.length;h++)n[h]===Se&&(n[h]=this.parse(this.globParts[o][h]))})}mergeRows(){let t=!0;for(;t;){t=!1;let e=Math.max(0,...this.set.map(s=>s.length));for(let s=0;s<e;s++){let i=new Map;this.set.forEach((o,h)=>{if(!(o[s]instanceof pt||o[s]===Se)||!Oi(this.globParts[h][s]))return;let a=[...this.globParts[h]];a[s]="";let l=`${o.length}/${a.join("/")}`,c=i.get(l);c?c.push(h):i.set(l,[h])});let n=new Set;for(let o of i.values()){if(o.length<2)continue;let[h,...a]=o,c=`@(${o.map(f=>this.globParts[f][s]).join("|")})`;this.globParts[h][s]=c,this.set[h][s]=this.parse(c);for(let f of a)n.add(f)}n.size&&(t=!0,this.set=this.set.filter((o,h)=>!n.has(h)),this.globParts=this.globParts.filter((o,h)=>!n.has(h)))}}}preprocess(t){if(this.options.noglobstar)for(let s of t)for(let i=0;i<s.length;i++)s[i]==="**"&&(s[i]="*");let{optimizationLevel:e=1}=this.options;return e>=2?(t=this.firstPhasePreProcess(t),t=this.secondPhasePreProcess(t)):e>=1?t=this.levelOneOptimize(t):t=this.adjascentGlobstarOptimize(t),t}adjascentGlobstarOptimize(t){return t.map(e=>{let s=-1;for(;(s=e.indexOf("**",s+1))!==-1;){let i=s;for(;e[i+1]==="**";)i++;i!==s&&e.splice(s,i-s)}return e})}levelOneOptimize(t){return t.map(e=>{let s=this.#s(e)+1;return e=e.reduce((i,n)=>{let o=i[i.length-1];return n==="**"&&o==="**"?i:n===".."&&i.length>s&&o&&o!==".."&&o!=="."&&o!=="**"?(i.pop(),i):(i.push(n),i)},[]),e.length===0?[""]:e})}#b(t){let e=!this.isWindows||!t.includes("\\")?"/":t.includes("/")?"both":"\\",s=this.#t?0:-1,i="",n=0,o,h=0,a=!!this.options.dot;t:for(let l=0;l<this.set.length;l++){let c=this.set[l],f=c[c.length-1],u=s!==-1&&this.#u[l]&&f!==v;if(u&&s===0){let d=as(t,t.length,e);if(n=d+1,i=t.slice(n),i===""&&d>=0){let m=d;for(;m>0&&Lt(t.charCodeAt(m-1),e);)m--;h=m===0?0:as(t,m-1,e)+1,o=t.slice(h,m)}let w=this.#i&&(ve(i)||i===""&&o!==void 0&&ve(o));s=w?-1:1,u=!w}let p=-1;if(u&&typeof f=="string"&&(p=hs(f,i,n,o,h),p===-1))continue;if(this.#n){for(let d of this.#r[l])if(!t.includes(d))continue t}if(u&&typeof f=="object"&&(p=hs(f,i,n,o,h),p===-1))continue;let g=this.#d[l];if(g==="base"&&u)return"yes";if(g==="tail"&&u){if(this.#i&&gt(t,0,p,!0,e))return"maybe";if(!gt(t,0,p,a,e))return"yes";continue}if(g==="mid"||g==="head"){let d=this.#y(t,c,g==="head",a,e);if(d!=="no")return d;continue}return"maybe"}return"no"}#E(t,e,s){let i=!!this.options.dot,n=t.length;if(s==="head"){if(n<2||!X(e[0],t[0]))return!1;for(let h=1;h<n;h++)if(!Pt(t[h],i))return!1;return!0}let o=e[1];if(s==="tail"){let h=n-1;if(!X(o,t[h])&&(t[h]!==""||n===1||!X(o,t[--h])))return!1;for(let a=0;a<h;a++)if(!Pt(t[a],i))return!1;return!0}for(let h=0;h<n;h++){if(X(o,t[h])&&h+1<n){let a=h+1;for(;a<n&&Pt(t[a],i);)a++;if(a===n)return!0}if(!Pt(t[h],i))return!1}return!1}#y(t,e,s,i,n){if(this.#i&&gt(t,0,t.length,!0,n))return"maybe";let o=e[s?0:1],h=0;for(let a=Ee(t,h,n);a!==-1;a=Ee(t,h,n)){let l=a+1;for(;l<t.length&&Lt(t.charCodeAt(l),n);)l++;if((typeof o=="string"?a-h===o.length&&t.startsWith(o,h):a>h&&o.testUnchecked(t.slice(h,a)))&&!gt(t,l,t.length,i,n))return"yes";if(s||gt(t,h,l,i,n))return"no";h=l}return"no"}#g(t){let e=we;return e?.f===t&&e.isWindows===this.isWindows&&e.preserveMultipleSlashes===this.preserveMultipleSlashes&&e.normalize===this.#o?e:void 0}#w(t){let{isWindows:e,preserveMultipleSlashes:s}=this,i=this.#e(e?t.split("\\").join("/"):t),n=this.#o;return n&&(i=i.map(o=>o.normalize(n))),we={f:t,isWindows:e,preserveMultipleSlashes:s,normalize:n,parts:i},we}#p(t){let e=[...t],s=!1;do{if(s=!1,!this.preserveMultipleSlashes){for(let o=1;o<e.length-1;o++){let h=e[o];o===1&&h===""&&e[0]===""||(h==="."||h==="")&&(s=!0,e.splice(o,1),o--)}e[0]==="."&&e.length===2&&(e[1]==="."||e[1]==="")&&(s=!0,e.pop())}let i=this.#s(e)+1,n=i;for(;(n=e.indexOf("..",n+1))!==-1;){let o=e[n-1];o&&o!=="."&&o!==".."&&o!=="**"&&(s=!0,e.splice(n-1,2),n=Math.max(n-2,i))}}while(s);return e.length===0?[""]:e}firstPhasePreProcess(t){let{braceExpandMax:e=1e5}=this.options,s=0,i=1e6,n=!1;do{n=!1;for(let o of t){let h=-1;for(;(h=o.indexOf("**",h+1))!==-1;){let c=h;for(;o[c+1]==="**";)c++;c>h&&o.splice(h+1,c-h);let f=o[h+1],u=o[h+2],p=o[h+3];if(f!==".."||!u||u==="."||u===".."||!p||p==="."||p==="..")continue;let g=o.length-1;if(t.length>=e||s+g>i)throw new RangeError("optimizationLevel 2: too many patterns from '**/..'");n=!0,o.splice(h,1);let d=o.slice(0);d[h]="**",s+=g,t.push(d),h--}if(!this.preserveMultipleSlashes){for(let c=1;c<o.length-1;c++){let f=o[c];c===1&&f===""&&o[0]===""||(f==="."||f==="")&&(n=!0,o.splice(c,1),c--)}o[0]==="."&&o.length===2&&(o[1]==="."||o[1]==="")&&(n=!0,o.pop())}let a=this.#s(o)+1,l=a;for(;(l=o.indexOf("..",l+1))!==-1;){let c=o[l-1];if(c&&c!=="."&&c!==".."&&c!=="**"){n=!0;let u=l===1&&o[l+1]==="**"?["."]:[];o.splice(l-1,2,...u),o.length===0&&o.push(""),l=Math.max(l-2,a)}}}}while(n);return t}secondPhasePreProcess(t){let e=new Set,s=t.filter(o=>{let h=o.join("/");return e.has(h)?!1:(e.add(h),!0)}),i=new Map;for(let o of s){let h=[];for(let a=0;a<o.length;a++)o[a]==="*"&&h.push(a);h.length&&i.set(h.join(","),h)}if(!i.size||s.length*i.size>1e5)return s;let{dot:n}=this.options;return s.filter(o=>{for(let h of i.values()){if(h[h.length-1]>=o.length)continue;let a=[...o],l=!0,c=!1;for(let f of h){let u=o[f];if(u!=="*"){if(!u||u==="**"||!n&&u.startsWith(".")){l=!1;break}a[f]="*",c=!0}}if(l&&c&&e.has(a.join("/")))return!1}return!0})}parseNegate(){if(this.nonegate)return;let t=this.pattern,e=!1,s=0;for(let i=0;i<t.length&&t.charAt(i)==="!";i++)e=!e,s++;s&&(this.pattern=t.slice(s)),this.negate=e}#k(t,e,s,i){let n=0,o=0,h=this.isWindows?ye(e):-1,a=h===-1?-1:ye(s);if(a!==-1){let l=s[a],c=s[a+1];typeof l!="string"||typeof c!="string"?(n=h,o=a):e[h].toLowerCase()===l.toLowerCase()&&e[h+1].toLowerCase()===c.toLowerCase()&&(n=h+2,o=a+2)}else if(this.isWindows){let l=typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0]),c=!l&&t[0]===""&&t[1]===""&&t[2]==="?"&&/^[a-z]:$/i.test(t[3]),f=typeof s[0]=="string"&&/^[a-z]:$/i.test(s[0]),u=!f&&s[0]===""&&s[1]===""&&s[2]==="?"&&typeof s[3]=="string"&&/^[a-z]:$/i.test(s[3]),p=c?3:l?0:void 0,g=u?3:f?0:void 0;if(typeof p=="number"&&typeof g=="number"){let[d,w]=[t[p],s[g]];d.toLowerCase()===w.toLowerCase()&&(o=g+1,n=p+1)}}return t=e,s.includes(v)?this.#C(t,s,i,n,o):this.#S(t,s,i,n,o)}#C(t,e,s,i,n){let{head:o,body:h,tail:a,segments:l}=this.#x(e,s,n);if(o.length){let f=i+o.length;if(!this.#S(t,o,s,i,0,f))return!1;i+=o.length,n+=o.length}let c=0;if(a.length){if(a.length+i>t.length)return!1;let f=t.length-a.length;if(this.#S(t,a,s,f,0))c=a.length;else{if(t[t.length-1]!==""||i+a.length===t.length||(f--,!this.#S(t,a,s,f,0)))return!1;c=a.length+1}}if(!h.length){let f=!!c;for(let u=i;u<t.length-c;u++){let p=String(t[u]);if(f=!0,p==="."||p===".."||!this.options.dot&&p.startsWith("."))return!1}return s||f}return!!this.#v(t,l,t.length-c,i,0,s,0,!!c,new Set)}#x(t,e,s){let i=this.#l.get(t);i||(i=[],this.#l.set(t,i));let n=s*2+(e?1:0),o=i[n];if(o)return o;let h=t.indexOf(v,s),a=t.lastIndexOf(v),l=t.slice(s,h),c=t.slice(h+1,e?void 0:a),f=e?[]:t.slice(a+1),u=[[[],0]],p=u[0],g=0,d=[0];for(let m of c)m===v?(d.push(g),p=[[],0],u.push(p)):(p[0].push(m),g++);u.forEach((m,b)=>{m[1]=g-d[b]});let w={head:l,body:c,tail:f,segments:u};return i[n]=w,w}#v(t,e,s,i,n,o,h,a,l){let c=e[n];if(!c){if(o)return i>=s||i===s-1&&t[i]==="";for(let g=i;g<s;g++){a=!0;let d=t[g];if(d==="."||d===".."||!this.options.dot&&d.startsWith("."))return!1}return a}let[f,u]=c,p=o?s:s-u;for(;i<=p;){let g=n*(t.length+1)+i;if(l.has(g))return!1;if(l.add(g),this.#S(t,f,o,i,0,i+f.length)&&h<this.maxGlobstarRecursion){let m=this.#v(t,e,s,i+f.length,n+1,o,h+1,a,l);if(m!==!1)return m}if(i===p)break;let w=t[i];if(w==="."||w===".."||!this.options.dot&&w.startsWith("."))return!1;i++}return o||null}#S(t,e,s,i,n,o=t.length){let h,a,l,c;for(h=i,a=n,c=Math.min(o,t.length),l=e.length;h<c&&a<l;h++,a++){let f=e[a],u=t[h];if(f===!1||f===v||!X(f,u))return!1}if(h===c&&a===l)return!0;if(h===c)return s;if(a===l)return h===c-1&&t[h]==="";throw new Error("wtf?")}braceExpand(){return xe(this.pattern,this.options)}#M(){let{pattern:t}=this;if(this.options.nobrace)return this.braceExpand();let e=57344;for(;t.includes(String.fromCharCode(e));)if(++e>63743)return this.braceExpand();let s=String.fromCharCode(e),i=!1,n=t.replace(Ai,(h,a,l)=>{let c=Number(a),f=Number(l);return!Number.isSafeInteger(c)||!Number.isSafeInteger(f)||Math.abs(c-f)+1<Ci?h:(i=!0,`${s}${a}..${l}${s}`)});if(!i)return this.braceExpand();let o=xe(n,this.options);for(let h of o)for(let a of h.split("/")){let l=a.indexOf("[");if(l!==-1&&l<a.lastIndexOf(s))return this.braceExpand()}return this.#m=s,o}parse(t){mt(t);let e=this.options;if(t==="**")return v;if(t==="")return"";let{nocase:s,nocaseMagicOnly:i,noext:n=!1,dot:o,normalize:h}=e,a=this.#m,l=a&&t.includes(a)?void 0:Ri(t,n);if(l!==void 0&&!(s&&!i&&t.toUpperCase()!==t.toLowerCase()))return this.#a(l);if(this.#h)return Se;let c=this.#f.get(t);return c||(c=new pt(t,{nocase:s,noext:n,dot:o,normalize:h,...a&&{rangeMark:a}}),this.#f.set(t,c)),c}#e(t){return this.preserveMultipleSlashes?t.split("/"):this.isWindows&&/^\/\/[^/]+/.test(t)?["",...t.split(/\/+/)]:t.split(/\/+/)}match(t,e=this.partial){if(this.comment)return!1;if(this.empty)return t==="";if(t==="/"&&e)return!0;let s=this.options,i=this.#g(t);if(!i){if(!e&&!this.#o&&(this.#t||this.#n)&&index_min_os!==t){index_min_os=t;let l=this.#b(t);if(l==="no")return s.flipNegate?!1:this.negate;if(l==="yes")return s.flipNegate?!0:!this.negate}i=this.#w(t)}let n=i.parts,o=this.#i?i.resolved??=this.#p(n):n,h=this.set,a=n[n.length-1];if(!a)for(let l=n.length-2;!a&&l>=0;l--)a=n[l];for(let l=0;l<h.length;l++){let c=h[l],f=e?void 0:this.#d[l];if(f==="base"?X(c[0],a):f?this.#E(o,c,f):s.matchBase&&c.length===1?this.#k([a],[a],c,e):this.#k(n,o,c,e))return s.flipNegate?!0:!this.negate}return s.flipNegate?!1:this.negate}static defaults(t){return T.defaults(t).Minimatch}};T.Minimatch=D;T.escape=K;T.unescape=st;var M=__WEBPACK_EXTERNAL_MODULE_node_diagnostics_channel_14156706_channel__("lru-cache:metrics"),wt=__WEBPACK_EXTERNAL_MODULE_node_diagnostics_channel_14156706_tracingChannel__("lru-cache"),_i=typeof performance=="object"&&performance&&typeof performance.now=="function"?performance:Date,ke=()=>M.hasSubscribers||wt.hasSubscribers,us=new Set,index_min_fs=typeof process=="object"&&process?process:{},Di=(r,t,e,s)=>{typeof index_min_fs.emitWarning=="function"?index_min_fs.emitWarning(r,t,e,s):console.error(`[${e}] ${t}: ${r}`)},Ni=r=>!us.has(r),V=r=>!!r&&r===Math.floor(r)&&r>0&&isFinite(r),ds=r=>V(r)?r<=Math.pow(2,8)?Uint8Array:r<=Math.pow(2,16)?Uint16Array:r<=Math.pow(2,32)?Uint32Array:r<=Number.MAX_SAFE_INTEGER?jt:null:null,jt=class extends Array{constructor(r){super(r),this.fill(0)}},Pi=class bt{heap;length;static#t=!1;static create(t){let e=ds(t);if(!e)return[];bt.#t=!0;let s=new bt(t,e);return bt.#t=!1,s}constructor(t,e){if(!bt.#t)throw new TypeError("instantiate Stack using Stack.create(n)");this.heap=new e(t),this.length=0}push(t){this.heap[this.length++]=t}pop(){return this.heap[--this.length]}},yt=class ps{#t;#n;#i;#o;#r;#d;#u;#f;get perf(){return this.#f}ttl;ttlResolution;ttlAutopurge;updateAgeOnGet;updateAgeOnHas;allowStale;noDisposeOnSet;noUpdateTTL;maxEntrySize;sizeCalculation;noDeleteOnFetchRejection;noDeleteOnStaleGet;allowStaleOnFetchAbort;allowStaleOnFetchRejection;ignoreFetchAbort;backgroundFetchSize;#h;#m;#l;#a;#s;#b;#E;#y;#g;#w;#p;#k;#C;#x;#v;#S;#M;#e;#T;static unsafeExposeInternals(t){return{starts:t.#C,ttls:t.#x,autopurgeTimers:t.#v,sizes:t.#k,keyMap:t.#l,keyList:t.#a,valList:t.#s,next:t.#b,prev:t.#E,get head(){return t.#y},get tail(){return t.#g},free:t.#w,isBackgroundFetch:e=>t.#c(e),backgroundFetch:(e,s,i,n)=>t.#L(e,s,i,n),moveToTail:e=>t.#X(e),indexes:e=>t.#O(e),rindexes:e=>t.#F(e),isStale:e=>t.#A(e)}}get max(){return this.#t}get maxSize(){return this.#n}get calculatedSize(){return this.#m}get size(){return this.#h}get fetchMethod(){return this.#d}get memoMethod(){return this.#u}get dispose(){return this.#i}get onInsert(){return this.#o}get disposeAfter(){return this.#r}constructor(t){let{max:e=0,ttl:s,ttlResolution:i=1,ttlAutopurge:n,updateAgeOnGet:o,updateAgeOnHas:h,allowStale:a,dispose:l,onInsert:c,disposeAfter:f,noDisposeOnSet:u,noUpdateTTL:p,maxSize:g=0,maxEntrySize:d=0,sizeCalculation:w,fetchMethod:m,memoMethod:b,noDeleteOnFetchRejection:x,noDeleteOnStaleGet:S,allowStaleOnFetchRejection:y,allowStaleOnFetchAbort:q,ignoreFetchAbort:W,backgroundFetchSize:B=1,perf:et}=t;if(this.backgroundFetchSize=B,et!==void 0&&typeof et?.now!="function")throw new TypeError("perf option must have a now() method if specified");if(this.#f=et??_i,e!==0&&!V(e))throw new TypeError("max option must be a nonnegative integer");let ie=e?ds(e):Array;if(!ie)throw new Error("invalid max value: "+e);if(this.#t=e,this.#n=g,this.maxEntrySize=d||this.#n,this.sizeCalculation=w,this.sizeCalculation){if(!this.#n&&!this.maxEntrySize)throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");if(typeof this.sizeCalculation!="function")throw new TypeError("sizeCalculation set to non-function")}if(b!==void 0&&typeof b!="function")throw new TypeError("memoMethod must be a function if defined");if(this.#u=b,m!==void 0&&typeof m!="function")throw new TypeError("fetchMethod must be a function if specified");if(this.#d=m,this.#M=!!m,this.#l=new Map,this.#a=Array.from({length:e}).fill(void 0),this.#s=Array.from({length:e}).fill(void 0),this.#b=new ie(e),this.#E=new ie(e),this.#y=0,this.#g=0,this.#w=Pi.create(e),this.#h=0,this.#m=0,typeof l=="function"&&(this.#i=l),typeof c=="function"&&(this.#o=c),typeof f=="function"?(this.#r=f,this.#p=[]):(this.#r=void 0,this.#p=void 0),this.#S=!!this.#i,this.#T=!!this.#o,this.#e=!!this.#r,this.noDisposeOnSet=!!u,this.noUpdateTTL=!!p,this.noDeleteOnFetchRejection=!!x,this.allowStaleOnFetchRejection=!!y,this.allowStaleOnFetchAbort=!!q,this.ignoreFetchAbort=!!W,this.maxEntrySize!==0){if(this.#n!==0&&!V(this.#n))throw new TypeError("maxSize must be a positive integer if specified");if(!V(this.maxEntrySize))throw new TypeError("maxEntrySize must be a positive integer if specified");this.#G()}if(this.allowStale=!!a,this.noDeleteOnStaleGet=!!S,this.updateAgeOnGet=!!o,this.updateAgeOnHas=!!h,this.ttlResolution=V(i)||i===0?i:1,this.ttlAutopurge=!!n,this.ttl=s||0,this.ttl){if(!V(this.ttl))throw new TypeError("ttl must be a positive integer if specified");this.#_()}if(this.#t===0&&this.ttl===0&&this.#n===0)throw new TypeError("At least one of max, maxSize, or ttl is required");if(!this.ttlAutopurge&&!this.#t&&!this.#n){let ne="LRU_CACHE_UNBOUNDED";Ni(ne)&&(us.add(ne),Di("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.","UnboundedCacheWarning",ne,ps))}}getRemainingTTL(t){return this.#l.has(t)?1/0:0}#_(){let t=new jt(this.#t),e=new jt(this.#t);this.#x=t,this.#C=e;let s=this.ttlAutopurge?Array.from({length:this.#t}):void 0;this.#v=s,this.#W=(a,l,c=this.#f.now())=>{e[a]=l!==0?c:0,t[a]=l,i(a,l)},this.#R=a=>{e[a]=t[a]!==0?this.#f.now():0,i(a,t[a])};let i=this.ttlAutopurge?(a,l)=>{if(s?.[a]&&(clearTimeout(s[a]),s[a]=void 0),l&&l!==0&&s){let c=setTimeout(()=>{this.#A(a)?(this.#j(this.#a[a],"expire"),s[a]=void 0):i(a,h(a))},l+1);c.unref&&c.unref(),s[a]=c}}:()=>{};this.#D=(a,l)=>{if(t[l]){let c=t[l],f=e[l];if(!c||!f)return;a.ttl=c,a.start=f,a.now=n||o();let u=a.now-f;a.remainingTTL=c-u}};let n=0,o=()=>{let a=this.#f.now();if(this.ttlResolution>0){n=a;let l=setTimeout(()=>n=0,this.ttlResolution);l.unref&&l.unref()}return a};this.getRemainingTTL=a=>{let l=this.#l.get(a);return l===void 0?0:h(l)};let h=a=>{let l=t[a],c=e[a];if(!l||!c)return 1/0;let f=(n||o())-c;return l-f};this.#A=a=>{let l=e[a],c=t[a];return!!c&&!!l&&(n||o())-l>c}}#R=()=>{};#D=()=>{};#W=()=>{};#A=()=>!1;#G(){let t=new jt(this.#t);this.#m=0,this.#k=t,this.#P=e=>{this.#m-=t[e],t[e]=0},this.#$=(e,s,i,n)=>{if(!V(i)){if(this.#c(s))return this.backgroundFetchSize;if(n){if(typeof n!="function")throw new TypeError("sizeCalculation must be a function");if(i=n(s,e),!V(i))throw new TypeError("sizeCalculation return invalid (expect positive integer)")}else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.")}return i},this.#N=(e,s,i)=>{if(t[e]=s,this.#n){let n=this.#n-t[e];for(;this.#m>n;)this.#U(!0)}this.#m+=t[e],i&&(i.entrySize=s,i.totalCalculatedSize=this.#m)}}#P=t=>{};#N=(t,e,s)=>{};#$=(t,e,s,i)=>{if(s||i)throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");return 0};*#O({allowStale:t=this.allowStale}={}){if(this.#h)for(let e=this.#g;this.#I(e)&&((t||!this.#A(e))&&(yield e),e!==this.#y);)e=this.#E[e]}*#F({allowStale:t=this.allowStale}={}){if(this.#h)for(let e=this.#y;this.#I(e)&&((t||!this.#A(e))&&(yield e),e!==this.#g);)e=this.#b[e]}#I(t){return t!==void 0&&this.#l.get(this.#a[t])===t}*entries(){for(let t of this.#O())this.#s[t]!==void 0&&this.#a[t]!==void 0&&!this.#c(this.#s[t])&&(yield[this.#a[t],this.#s[t]])}*rentries(){for(let t of this.#F())this.#s[t]!==void 0&&this.#a[t]!==void 0&&!this.#c(this.#s[t])&&(yield[this.#a[t],this.#s[t]])}*keys(){for(let t of this.#O()){let e=this.#a[t];e!==void 0&&!this.#c(this.#s[t])&&(yield e)}}*rkeys(){for(let t of this.#F()){let e=this.#a[t];e!==void 0&&!this.#c(this.#s[t])&&(yield e)}}*values(){for(let t of this.#O())this.#s[t]!==void 0&&!this.#c(this.#s[t])&&(yield this.#s[t])}*rvalues(){for(let t of this.#F())this.#s[t]!==void 0&&!this.#c(this.#s[t])&&(yield this.#s[t])}[Symbol.iterator](){return this.entries()}[Symbol.toStringTag]="LRUCache";find(t,e={}){for(let s of this.#O()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;if(n!==void 0&&t(n,this.#a[s],this))return this.#K(this.#a[s],e)}}forEach(t,e=this){for(let s of this.#O()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#a[s],this)}}rforEach(t,e=this){for(let s of this.#F()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#a[s],this)}}purgeStale(){let t=!1;for(let e of this.#F({allowStale:!0}))this.#A(e)&&(this.#j(this.#a[e],"expire"),t=!0);return t}info(t){let e=this.#l.get(t);if(e===void 0)return;let s=this.#s[e],i=this.#c(s)?s.__staleWhileFetching:s;if(i===void 0)return;let n={value:i};if(this.#x&&this.#C){let o=this.#x[e],h=this.#C[e];if(o&&h){let a=o-(this.#f.now()-h);n.ttl=a,n.start=Date.now()}}return this.#k&&(n.size=this.#k[e]),n}dump(){let t=[];for(let e of this.#O({allowStale:!0})){let s=this.#a[e],i=this.#s[e],n=this.#c(i)?i.__staleWhileFetching:i;if(n===void 0||s===void 0)continue;let o={value:n};if(this.#x&&this.#C){o.ttl=this.#x[e];let h=this.#f.now()-this.#C[e];o.start=Math.floor(Date.now()-h)}this.#k&&(o.size=this.#k[e]),t.unshift([s,o])}return t}load(t){this.clear();for(let[e,s]of t){if(s.start){let i=Date.now()-s.start;s.start=this.#f.now()-i}this.#z(e,s.value,s)}}set(t,e,s={}){let{status:i=M.hasSubscribers?{}:void 0}=s;s.status=i,i&&(i.op="set",i.key=t,e!==void 0&&(i.value=e),i.cache=this);let n=this.#z(t,e,s);return i&&M.hasSubscribers&&M.publish(i),n}#z(t,e,s,i){let{ttl:n=this.ttl,start:o,noDisposeOnSet:h=this.noDisposeOnSet,sizeCalculation:a=this.sizeCalculation,status:l}=s,c=this.#c(e);if(e===void 0)return l&&(l.set="deleted"),this.delete(t),this;let{noUpdateTTL:f=this.noUpdateTTL}=s;l&&!c&&(l.value=e);let u=this.#$(t,e,s.size||0,a,l);if(this.maxEntrySize&&u>this.maxEntrySize)return this.#j(t,"set"),l&&(l.set="miss",l.maxEntrySizeExceeded=!0),this;let p=this.#h===0?void 0:this.#l.get(t);if(p===void 0)p=this.#h===0?this.#g:this.#w.length!==0?this.#w.pop():this.#h===this.#t?this.#U(!1):this.#h,this.#a[p]=t,this.#s[p]=e,this.#l.set(t,p),this.#b[this.#g]=p,this.#E[p]=this.#g,this.#g=p,this.#h++,this.#N(p,u,l),l&&(l.set="add"),f=!1,this.#T&&!c&&this.#o?.(e,t,"add");else{this.#X(p);let g=this.#s[p];if(e!==g){if(!h)if(this.#c(g)){g!==i&&g.__abortController.abort(new Error("replaced"));let{__staleWhileFetching:d}=g;d!==void 0&&d!==e&&(this.#S&&this.#i?.(d,t,"set"),this.#e&&this.#p?.push([d,t,"set"]))}else this.#S&&this.#i?.(g,t,"set"),this.#e&&this.#p?.push([g,t,"set"]);if(this.#P(p),this.#N(p,u,l),this.#s[p]=e,!c){let d=g&&this.#c(g)?g.__staleWhileFetching:g,w=d===void 0?"add":e!==d?"replace":"update";l&&(l.set=w,d!==void 0&&(l.oldValue=d)),this.#T&&this.onInsert?.(e,t,w)}}else c||(l&&(l.set="update"),this.#T&&this.onInsert?.(e,t,"update"))}if(n!==0&&!this.#x&&this.#_(),this.#x&&(f||this.#W(p,n,o),l&&this.#D(l,p)),!h&&this.#e&&this.#p){let g=this.#p,d;for(;d=g?.shift();)this.#r?.(...d)}return this}pop(){try{for(;this.#h;){let t=this.#s[this.#y];if(this.#U(!0),this.#c(t)){if(t.__staleWhileFetching)return t.__staleWhileFetching}else if(t!==void 0)return t}}finally{if(this.#e&&this.#p){let t=this.#p,e;for(;e=t?.shift();)this.#r?.(...e)}}}#U(t){let e=this.#y,s=this.#a[e],i=this.#s[e],n=this.#c(i);n&&i.__abortController.abort(new Error("evicted"));let o=n?i.__staleWhileFetching:i;return(this.#S||this.#e)&&o!==void 0&&(this.#S&&this.#i?.(o,s,"evict"),this.#e&&this.#p?.push([o,s,"evict"])),this.#P(e),this.#v?.[e]&&(clearTimeout(this.#v[e]),this.#v[e]=void 0),t&&(this.#a[e]=void 0,this.#s[e]=void 0,this.#w.push(e)),this.#h===1?(this.#y=this.#g=0,this.#w.length=0):this.#y=this.#b[e],this.#l.delete(s),this.#h--,e}has(t,e={}){let{status:s=M.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="has",s.key=t,s.cache=this);let i=this.#V(t,e);return M.hasSubscribers&&M.publish(s),i}#V(t,e={}){let{updateAgeOnHas:s=this.updateAgeOnHas,status:i}=e,n=this.#l.get(t);if(n!==void 0){let o=this.#s[n];if(this.#c(o)&&o.__staleWhileFetching===void 0)return!1;if(this.#A(n))i&&(i.has="stale",this.#D(i,n));else return s&&this.#R(n),i&&(i.has="hit",this.#D(i,n)),!0}else i&&(i.has="miss");return!1}peek(t,e={}){let{status:s=ke()?{}:void 0}=e;s&&(s.op="peek",s.key=t,s.cache=this),e.status=s;let i=this.#H(t,e);return M.hasSubscribers&&M.publish(s),i}#H(t,e){let{status:s,allowStale:i=this.allowStale}=e,n=this.#l.get(t);if(n===void 0||!i&&this.#A(n)){s&&(s.peek=n===void 0?"miss":"stale");return}let o=this.#s[n],h=this.#c(o)?o.__staleWhileFetching:o;return s&&(h!==void 0?(s.peek="hit",s.value=h):s.peek="miss"),h}#L(t,e,s,i){let n=e===void 0?void 0:this.#s[e];if(this.#c(n))return n;let o=new AbortController,{signal:h}=s;h?.addEventListener("abort",()=>o.abort(h.reason),{signal:o.signal});let a={signal:o.signal,options:s,context:i},l=(d,w=!1)=>{let{aborted:m}=o.signal,b=s.ignoreFetchAbort&&d!==void 0,x=s.ignoreFetchAbort||!!(s.allowStaleOnFetchAbort&&d!==void 0);if(s.status&&(m&&!w?(s.status.fetchAborted=!0,s.status.fetchError=o.signal.reason,b&&(s.status.fetchAbortIgnored=!0)):s.status.fetchResolved=!0),m&&!b&&!w)return f(o.signal.reason,x);let S=p,y=this.#s[e];return(y===p||y===void 0&&b&&w)&&(d===void 0?S.__staleWhileFetching!==void 0?this.#s[e]=S.__staleWhileFetching:this.#j(t,"fetch"):(s.status&&(s.status.fetchUpdated=!0),this.#z(t,d,a.options,S))),d},c=d=>(s.status&&(s.status.fetchRejected=!0,s.status.fetchError=d),f(d,!1)),f=(d,w)=>{let{aborted:m}=o.signal,b=m&&s.allowStaleOnFetchAbort,x=b||s.allowStaleOnFetchRejection,S=x||s.noDeleteOnFetchRejection,y=p;if(this.#s[e]===p&&(!S||!w&&y.__staleWhileFetching===void 0?this.#j(t,"fetch"):b||(this.#s[e]=y.__staleWhileFetching)),x)return s.status&&y.__staleWhileFetching!==void 0&&(s.status.returnedStale=!0),y.__staleWhileFetching;if(y.__returned===y)throw d},u=(d,w)=>{let m=this.#d?.(t,n,a);o.signal.addEventListener("abort",()=>{(!s.ignoreFetchAbort||s.allowStaleOnFetchAbort)&&(d(void 0),s.allowStaleOnFetchAbort&&(d=b=>l(b,!0)))}),m&&m instanceof Promise?m.then(b=>d(b===void 0?void 0:b),w):m!==void 0&&d(m)};s.status&&(s.status.fetchDispatched=!0);let p=new Promise(u).then(l,c),g=Object.assign(p,{__abortController:o,__staleWhileFetching:n,__returned:void 0});return e===void 0?(this.#z(t,g,{...a.options,status:void 0}),e=this.#l.get(t)):this.#s[e]=g,g}#c(t){if(!this.#M)return!1;let e=t;return!!e&&e instanceof Promise&&e.hasOwnProperty("__staleWhileFetching")&&e.__abortController instanceof AbortController}fetch(t,e={}){let s=wt.hasSubscribers,{status:i=ke()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#q(t,e);return i&&s&&(i.trace=!0,wt.tracePromise(()=>n,i).catch(()=>{})),n}async#q(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,ttl:o=this.ttl,noDisposeOnSet:h=this.noDisposeOnSet,size:a=0,sizeCalculation:l=this.sizeCalculation,noUpdateTTL:c=this.noUpdateTTL,noDeleteOnFetchRejection:f=this.noDeleteOnFetchRejection,allowStaleOnFetchRejection:u=this.allowStaleOnFetchRejection,ignoreFetchAbort:p=this.ignoreFetchAbort,allowStaleOnFetchAbort:g=this.allowStaleOnFetchAbort,context:d,forceRefresh:w=!1,status:m,signal:b}=e;if(m&&(m.op="fetch",m.key=t,w&&(m.forceRefresh=!0),m.cache=this),!this.#M)return m&&(m.fetch="get"),this.#K(t,{allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,status:m});let x={allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,ttl:o,noDisposeOnSet:h,size:a,sizeCalculation:l,noUpdateTTL:c,noDeleteOnFetchRejection:f,allowStaleOnFetchRejection:u,allowStaleOnFetchAbort:g,ignoreFetchAbort:p,status:m,signal:b},S=this.#l.get(t);if(S===void 0){m&&(m.fetch="miss");let y=this.#L(t,S,x,d);return y.__returned=y}else{let y=this.#s[S];if(this.#c(y)){let et=s&&y.__staleWhileFetching!==void 0;return m&&(m.fetch="inflight",et&&(m.returnedStale=!0)),et?y.__staleWhileFetching:y.__returned=y}let q=this.#A(S);if(!w&&!q)return m&&(m.fetch="hit"),this.#X(S),i&&this.#R(S),m&&this.#D(m,S),y;let W=this.#L(t,S,x,d),B=W.__staleWhileFetching!==void 0&&s;return m&&(m.fetch=q?"stale":"refresh",B&&q&&(m.returnedStale=!0)),B?W.__staleWhileFetching:W.__returned=W}}forceFetch(t,e={}){let s=wt.hasSubscribers,{status:i=ke()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#B(t,e);return i&&s&&(i.trace=!0,wt.tracePromise(()=>n,i).catch(()=>{})),n}async#B(t,e={}){let s=await this.#q(t,e);if(s===void 0)throw new Error("fetch() returned undefined");return s}memo(t,e={}){let{status:s=M.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="memo",s.key=t,e.context&&(s.context=e.context),s.cache=this);let i=this.#Z(t,e);return s&&(s.value=i),M.hasSubscribers&&M.publish(s),i}#Z(t,e={}){let s=this.#u;if(!s)throw new Error("no memoMethod provided to constructor");let{context:i,status:n,forceRefresh:o,...h}=e;n&&o&&(n.forceRefresh=!0);let a=this.#K(t,h),l=o||a===void 0;if(n&&(n.memo=l?"miss":"hit",l||(n.value=a)),!l)return a;let c=s(t,a,{options:h,context:i});return n&&(n.value=c),this.#z(t,c,h),c}get(t,e={}){let{status:s=M.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="get",s.key=t,s.cache=this);let i=this.#K(t,e);return s&&(i!==void 0&&(s.value=i),M.hasSubscribers&&M.publish(s)),i}#K(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,status:o}=e,h=this.#l.get(t);if(h===void 0){o&&(o.get="miss");return}let a=this.#s[h],l=this.#c(a);return o&&this.#D(o,h),this.#A(h)?l?(o&&(o.get="stale-fetching"),s&&a.__staleWhileFetching!==void 0?(o&&(o.returnedStale=!0),a.__staleWhileFetching):void 0):(n||this.#j(t,"expire"),o&&(o.get="stale"),s?(o&&(o.returnedStale=!0),a):void 0):(o&&(o.get=l?"fetching":"hit"),this.#X(h),i&&this.#R(h),l?a.__staleWhileFetching:a)}#Y(t,e){this.#E[e]=t,this.#b[t]=e}#X(t){t!==this.#g&&(t===this.#y?this.#y=this.#b[t]:this.#Y(this.#E[t],this.#b[t]),this.#Y(this.#g,t),this.#g=t)}delete(t){return this.#j(t,"delete")}#j(t,e){M.hasSubscribers&&M.publish({op:"delete",delete:e,key:t,cache:this});let s=!1;if(this.#h!==0){let i=this.#l.get(t);if(i!==void 0)if(this.#v?.[i]&&(clearTimeout(this.#v[i]),this.#v[i]=void 0),s=!0,this.#h===1)this.#J(e);else{this.#P(i);let n=this.#s[i];if(this.#c(n)?n.__abortController.abort(new Error("deleted")):(this.#S||this.#e)&&(this.#S&&this.#i?.(n,t,e),this.#e&&this.#p?.push([n,t,e])),this.#l.delete(t),this.#a[i]=void 0,this.#s[i]=void 0,i===this.#g)this.#g=this.#E[i];else if(i===this.#y)this.#y=this.#b[i];else{let o=this.#E[i];this.#b[o]=this.#b[i];let h=this.#b[i];this.#E[h]=this.#E[i]}this.#h--,this.#w.push(i)}}if(this.#e&&this.#p?.length){let i=this.#p,n;for(;n=i?.shift();)this.#r?.(...n)}return s}clear(){return this.#J("delete")}#J(t){for(let e of this.#F({allowStale:!0})){let s=this.#s[e];if(this.#c(s))s.__abortController.abort(new Error("deleted"));else{let i=this.#a[e];this.#S&&this.#i?.(s,i,t),this.#e&&this.#p?.push([s,i,t])}}if(this.#l.clear(),this.#s.fill(void 0),this.#a.fill(void 0),this.#x&&this.#C){this.#x.fill(0),this.#C.fill(0);for(let e of this.#v??[])e!==void 0&&clearTimeout(e);this.#v?.fill(void 0)}if(this.#k&&this.#k.fill(0),this.#y=0,this.#g=0,this.#w.length=0,this.#m=0,this.#h=0,this.#e&&this.#p){let e=this.#p,s;for(;s=e?.shift();)this.#r?.(...s)}}};var ms=typeof process=="object"&&process?process:{stdout:null,stderr:null},Li=r=>!!r&&typeof r=="object"&&(r instanceof J||r instanceof __WEBPACK_EXTERNAL_MODULE_node_stream_62980834_default__||ji(r)||Wi(r)),ji=r=>!!r&&typeof r=="object"&&r instanceof __WEBPACK_EXTERNAL_MODULE_node_events_819cca76_EventEmitter__&&typeof r.pipe=="function"&&r.pipe!==__WEBPACK_EXTERNAL_MODULE_node_stream_62980834_default__.Writable.prototype.pipe,Wi=r=>!!r&&typeof r=="object"&&r instanceof __WEBPACK_EXTERNAL_MODULE_node_events_819cca76_EventEmitter__&&typeof r.write=="function"&&typeof r.end=="function",G=Symbol("EOF"),H=Symbol("maybeEmitEnd"),Y=Symbol("emittedEnd"),Wt=Symbol("emittingEnd"),St=Symbol("emittedError"),$t=Symbol("closed"),gs=Symbol("read"),It=Symbol("flush"),ws=Symbol("flushChunk"),z=Symbol("encoding"),nt=Symbol("decoder"),k=Symbol("flowing"),xt=Symbol("paused"),rt=Symbol("resume"),C=Symbol("buffer"),F=Symbol("pipes"),A=Symbol("bufferLength"),Ce=Symbol("bufferPush"),Bt=Symbol("bufferShift"),R=Symbol("objectMode"),E=Symbol("destroyed"),Ae=Symbol("error"),Me=Symbol("emitData"),bs=Symbol("emitEnd"),Re=Symbol("emitEnd2"),$=Symbol("async"),Oe=Symbol("abort"),Ut=Symbol("aborted"),vt=Symbol("signal"),Q=Symbol("dataListeners"),_=Symbol("discarded"),Et=r=>Promise.resolve().then(r),$i=r=>r(),Ii=r=>r==="end"||r==="finish"||r==="prefinish",Bi=r=>r instanceof ArrayBuffer||!!r&&typeof r=="object"&&r.constructor&&r.constructor.name==="ArrayBuffer"&&r.byteLength>=0,Ui=r=>!Buffer.isBuffer(r)&&ArrayBuffer.isView(r),Gt=class{src;dest;opts;ondrain;constructor(t,e,s){this.src=t,this.dest=e,this.opts=s,this.ondrain=()=>t[rt](),this.dest.on("drain",this.ondrain)}unpipe(){this.dest.removeListener("drain",this.ondrain)}proxyErrors(t){}end(){this.unpipe(),this.opts.end&&this.dest.end()}},Fe=class extends Gt{unpipe(){this.src.removeListener("error",this.proxyErrors),super.unpipe()}constructor(t,e,s){super(t,e,s),this.proxyErrors=i=>this.dest.emit("error",i),t.on("error",this.proxyErrors)}},Gi=r=>!!r.objectMode,Hi=r=>!r.objectMode&&!!r.encoding&&r.encoding!=="buffer",J=class extends __WEBPACK_EXTERNAL_MODULE_node_events_819cca76_EventEmitter__{[k]=!1;[xt]=!1;[F]=[];[C]=[];[R];[z];[$];[nt];[G]=!1;[Y]=!1;[Wt]=!1;[$t]=!1;[St]=null;[A]=0;[E]=!1;[vt];[Ut]=!1;[Q]=0;[_]=!1;writable=!0;readable=!0;constructor(...t){let e=t[0]||{};if(super(),e.objectMode&&typeof e.encoding=="string")throw new TypeError("Encoding and objectMode may not be used together");Gi(e)?(this[R]=!0,this[z]=null):Hi(e)?(this[z]=e.encoding,this[R]=!1):(this[R]=!1,this[z]=null),this[$]=!!e.async,this[nt]=this[z]?new __WEBPACK_EXTERNAL_MODULE_node_string_decoder_f6835728_StringDecoder__(this[z]):null,e&&e.debugExposeBuffer===!0&&Object.defineProperty(this,"buffer",{get:()=>this[C]}),e&&e.debugExposePipes===!0&&Object.defineProperty(this,"pipes",{get:()=>this[F]});let{signal:s}=e;s&&(this[vt]=s,s.aborted?this[Oe]():s.addEventListener("abort",()=>this[Oe]()))}get bufferLength(){return this[A]}get encoding(){return this[z]}set encoding(t){throw new Error("Encoding must be set at instantiation time")}setEncoding(t){throw new Error("Encoding must be set at instantiation time")}get objectMode(){return this[R]}set objectMode(t){throw new Error("objectMode must be set at instantiation time")}get async(){return this[$]}set async(t){this[$]=this[$]||!!t}[Oe](){this[Ut]=!0,this.emit("abort",this[vt]?.reason),this.destroy(this[vt]?.reason)}get aborted(){return this[Ut]}set aborted(t){}write(t,e,s){if(this[Ut])return!1;if(this[G])throw new Error("write after end");if(this[E])return this.emit("error",Object.assign(new Error("Cannot call write after a stream was destroyed"),{code:"ERR_STREAM_DESTROYED"})),!0;typeof e=="function"&&(s=e,e="utf8"),e||(e="utf8");let i=this[$]?Et:$i;if(!this[R]&&!Buffer.isBuffer(t)){if(Ui(t))t=Buffer.from(t.buffer,t.byteOffset,t.byteLength);else if(Bi(t))t=Buffer.from(t);else if(typeof t!="string")throw new Error("Non-contiguous data written to non-objectMode stream")}return this[R]?(this[k]&&this[A]!==0&&this[It](!0),this[k]?this.emit("data",t):this[Ce](t),this[A]!==0&&this.emit("readable"),s&&i(s),this[k]):t.length?(typeof t=="string"&&!(e===this[z]&&!this[nt]?.lastNeed)&&(t=Buffer.from(t,e)),Buffer.isBuffer(t)&&this[z]&&(t=this[nt].write(t)),this[k]&&this[A]!==0&&this[It](!0),this[k]?this.emit("data",t):this[Ce](t),this[A]!==0&&this.emit("readable"),s&&i(s),this[k]):(this[A]!==0&&this.emit("readable"),s&&i(s),this[k])}read(t){if(this[E])return null;if(this[_]=!1,this[A]===0||t===0||t&&t>this[A])return this[H](),null;this[R]&&(t=null),this[C].length>1&&!this[R]&&(this[C]=[this[z]?this[C].join(""):Buffer.concat(this[C],this[A])]);let e=this[gs](t||null,this[C][0]);return this[H](),e}[gs](t,e){if(this[R])this[Bt]();else{let s=e;t===s.length||t===null?this[Bt]():typeof s=="string"?(this[C][0]=s.slice(t),e=s.slice(0,t),this[A]-=t):(this[C][0]=s.subarray(t),e=s.subarray(0,t),this[A]-=t)}return this.emit("data",e),!this[C].length&&!this[G]&&this.emit("drain"),e}end(t,e,s){return typeof t=="function"&&(s=t,t=void 0),typeof e=="function"&&(s=e,e="utf8"),t!==void 0&&this.write(t,e),s&&this.once("end",s),this[G]=!0,this.writable=!1,(this[k]||!this[xt])&&this[H](),this}[rt](){this[E]||(!this[Q]&&!this[F].length&&(this[_]=!0),this[xt]=!1,this[k]=!0,this.emit("resume"),this[C].length?this[It]():this[G]?this[H]():this.emit("drain"))}resume(){return this[rt]()}pause(){this[k]=!1,this[xt]=!0,this[_]=!1}get destroyed(){return this[E]}get flowing(){return this[k]}get paused(){return this[xt]}[Ce](t){this[R]?this[A]+=1:this[A]+=t.length,this[C].push(t)}[Bt](){return this[R]?this[A]-=1:this[A]-=this[C][0].length,this[C].shift()}[It](t=!1){do;while(this[ws](this[Bt]())&&this[C].length);!t&&!this[C].length&&!this[G]&&this.emit("drain")}[ws](t){return this.emit("data",t),this[k]}pipe(t,e){if(this[E])return t;this[_]=!1;let s=this[Y];return e=e||{},t===ms.stdout||t===ms.stderr?e.end=!1:e.end=e.end!==!1,e.proxyErrors=!!e.proxyErrors,s?e.end&&t.end():(this[F].push(e.proxyErrors?new Fe(this,t,e):new Gt(this,t,e)),this[$]?Et(()=>this[rt]()):this[rt]()),t}unpipe(t){let e=this[F].find(s=>s.dest===t);e&&(this[F].length===1?(this[k]&&this[Q]===0&&(this[k]=!1),this[F]=[]):this[F].splice(this[F].indexOf(e),1),e.unpipe())}addListener(t,e){return this.on(t,e)}on(t,e){let s=super.on(t,e);if(t==="data")this[_]=!1,this[Q]++,!this[F].length&&!this[k]&&this[rt]();else if(t==="readable"&&this[A]!==0)super.emit("readable");else if(Ii(t)&&this[Y])super.emit(t),this.removeAllListeners(t);else if(t==="error"&&this[St]){let i=e;this[$]?Et(()=>i.call(this,this[St])):i.call(this,this[St])}return s}removeListener(t,e){return this.off(t,e)}off(t,e){let s=super.off(t,e);return t==="data"&&(this[Q]=this.listeners("data").length,this[Q]===0&&!this[_]&&!this[F].length&&(this[k]=!1)),s}removeAllListeners(t){let e=super.removeAllListeners(t);return(t==="data"||t===void 0)&&(this[Q]=0,!this[_]&&!this[F].length&&(this[k]=!1)),e}get emittedEnd(){return this[Y]}[H](){!this[Wt]&&!this[Y]&&!this[E]&&this[C].length===0&&this[G]&&(this[Wt]=!0,this.emit("end"),this.emit("prefinish"),this.emit("finish"),this[$t]&&this.emit("close"),this[Wt]=!1)}emit(t,...e){let s=e[0];if(t!=="error"&&t!=="close"&&t!==E&&this[E])return!1;if(t==="data")return!this[R]&&!s?!1:this[$]?(Et(()=>this[Me](s)),!0):this[Me](s);if(t==="end")return this[bs]();if(t==="close"){if(this[$t]=!0,!this[Y]&&!this[E])return!1;let n=super.emit("close");return this.removeAllListeners("close"),n}else if(t==="error"){this[St]=s,super.emit(Ae,s);let n=!this[vt]||this.listeners("error").length?super.emit("error",s):!1;return this[H](),n}else if(t==="resume"){let n=super.emit("resume");return this[H](),n}else if(t==="finish"||t==="prefinish"){let n=super.emit(t);return this.removeAllListeners(t),n}let i=super.emit(t,...e);return this[H](),i}[Me](t){for(let s of this[F])s.dest.write(t)===!1&&this.pause();let e=this[_]?!1:super.emit("data",t);return this[H](),e}[bs](){return this[Y]?!1:(this[Y]=!0,this.readable=!1,this[$]?(Et(()=>this[Re]()),!0):this[Re]())}[Re](){if(this[nt]){let e=this[nt].end();if(e){for(let s of this[F])s.dest.write(e);this[_]||super.emit("data",e)}}for(let e of this[F])e.end();let t=super.emit("end");return this.removeAllListeners("end"),t}async collect(){let t=Object.assign([],{dataLength:0});this[R]||(t.dataLength=0);let e=this.promise();return this.on("data",s=>{t.push(s),this[R]||(t.dataLength+=s.length)}),await e,t}async concat(){if(this[R])throw new Error("cannot concat in objectMode");let t=await this.collect();return this[z]?t.join(""):Buffer.concat(t,t.dataLength)}async promise(){return new Promise((t,e)=>{this.on(E,()=>e(new Error("stream destroyed"))),this.on("error",s=>e(s)),this.on("end",()=>t())})}[Symbol.asyncIterator](){this[_]=!1;let t=!1,e=async()=>(this.pause(),t=!0,{value:void 0,done:!0});return{next:()=>{if(t)return e();let i=this.read();if(i!==null)return Promise.resolve({done:!1,value:i});if(this[G])return e();let n,o,h=f=>{this.off("data",a),this.off("end",l),this.off(E,c),e(),o(f)},a=f=>{this.off("error",h),this.off("end",l),this.off(E,c),this.pause(),n({value:f,done:!!this[G]})},l=()=>{this.off("error",h),this.off("data",a),this.off(E,c),e(),n({done:!0,value:void 0})},c=()=>h(new Error("stream destroyed"));return new Promise((f,u)=>{o=u,n=f,this.once(E,c),this.once("error",h),this.once("end",l),this.once("data",a)})},throw:e,return:e,[Symbol.asyncIterator](){return this},[Symbol.asyncDispose]:async()=>{}}}[Symbol.iterator](){this[_]=!1;let t=!1,e=()=>(this.pause(),this.off(Ae,e),this.off(E,e),this.off("end",e),t=!0,{done:!0,value:void 0}),s=()=>{if(t)return e();let i=this.read();return i===null?e():{done:!1,value:i}};return this.once("end",e),this.once(Ae,e),this.once(E,e),{next:s,throw:e,return:e,[Symbol.iterator](){return this},[Symbol.dispose]:()=>{}}}destroy(t){if(this[E])return t?this.emit("error",t):this.emit(E),this;this[E]=!0,this[_]=!0,this[C].length=0,this[A]=0;let e=this;return typeof e.close=="function"&&!this[$t]&&e.close(),t?this.emit("error",t):this.emit(E),this}static get isStream(){return Li}};var tn=__WEBPACK_EXTERNAL_MODULE_fs_realpathSync__.native,Ct={lstatSync:__WEBPACK_EXTERNAL_MODULE_fs_lstatSync__,readdir:__WEBPACK_EXTERNAL_MODULE_fs_readdir__,readdirSync:__WEBPACK_EXTERNAL_MODULE_fs_readdirSync__,readlinkSync:__WEBPACK_EXTERNAL_MODULE_fs_readlinkSync__,realpathSync:tn,promises:{lstat:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_lstat__,readdir:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readdir__,readlink:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readlink__,realpath:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_realpath__}},Cs=r=>!r||r===Ct||r===external_node_fs_namespaceObject?Ct:{...Ct,...r,promises:{...Ct.promises,...r.promises}},on=/^\\\\\?\\([a-z]:)\\?$/i,hn=/^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i,an=/^\\\\[^\\?]+\\[^\\]+$/,Ss=r=>r.replace(/\//g,"\\").replace(on,"$1\\").replace(hn,"\\\\$1\\").replace(an,"$&\\"),ln=/^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i,cn=/^[\\/]{2}\?[\\/](?=[a-z]:)/i,fn=/^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i,un=/[\\/]/,P=0,As=1,Ms=2,I=4,Rs=6,Os=8,tt=10,Fs=12,N=15,kt=~N,_e=16,xs=32,At=64,L=128,Ht=256,Kt=512,vs=At|L|Kt,dn=1023,De=r=>r.isFile()?Os:r.isDirectory()?I:r.isSymbolicLink()?tt:r.isCharacterDevice()?Ms:r.isBlockDevice()?Rs:r.isSocket()?Fs:r.isFIFO()?As:P,Es=new yt({max:2**12}),Mt=r=>{let t=Es.get(r);if(t)return t;let e=r.normalize("NFKD");return Es.set(r,e),e},ks=new yt({max:2**12}),qt=r=>{let t=ks.get(r);if(t)return t;let e=Mt(r.toLowerCase());return ks.set(r,e),e},Xt=class extends yt{constructor(){super({max:256})}},Pe=class extends yt{constructor(t=16*1024){super({maxSize:t,sizeCalculation:e=>e.length+1})}},Ts=Symbol("PathScurry setAsCwd"),O=class{name;root;roots;parent;nocase;isCWD=!1;#t;#n;get dev(){return this.#n}#i;get mode(){return this.#i}#o;get nlink(){return this.#o}#r;get uid(){return this.#r}#d;get gid(){return this.#d}#u;get rdev(){return this.#u}#f;get blksize(){return this.#f}#h;get ino(){return this.#h}#m;get size(){return this.#m}#l;get blocks(){return this.#l}#a;get atimeMs(){return this.#a}#s;get mtimeMs(){return this.#s}#b;get ctimeMs(){return this.#b}#E;get birthtimeMs(){return this.#E}#y;get atime(){return this.#y}#g;get mtime(){return this.#g}#w;get ctime(){return this.#w}#p;get birthtime(){return this.#p}#k;#C;#x;#v;#S;#M;#e;#T;#_;#R;get parentPath(){return(this.parent||this).fullpath()}get path(){return this.parentPath}constructor(t,e=P,s,i,n,o,h){this.name=t,this.#k=n?qt(t):Mt(t),this.#e=e&dn,this.nocase=n,this.roots=i,this.root=s||this,this.#T=o,this.#x=h.fullpath,this.#S=h.relative,this.#M=h.relativePosix,this.parent=h.parent,this.parent?this.#t=this.parent.#t:this.#t=Cs(h.fs)}get fs(){return this.#t}depth(){return this.#C!==void 0?this.#C:this.parent?this.#C=this.parent.depth()+1:this.#C=0}childrenCache(){return this.#T}resolve(t){if(!t)return this;let e=this.getRootString(t),i=t.substring(e.length).split(this.splitSep);return e?this.getRoot(e).#D(i):this.#D(i)}#D(t){let e=this;for(let s of t)e=e.child(s);return e}children(){let t=this.#T.get(this);if(t)return t;let e=Object.assign([],{provisional:0});return this.#T.set(this,e),this.#e&=~_e,e}child(t,e){if(t===""||t===".")return this;if(t==="..")return this.parent||this;let s=this.children(),i=this.nocase?qt(t):Mt(t);for(let a of s)if(a.#k===i)return a;let n=this.parent?this.sep:"",o=this.#x?this.#x+n+t:void 0,h=this.newChild(t,P,{...e,parent:this,fullpath:o});return this.canReaddir()||(h.#e|=L),s.push(h),h}relative(){if(this.isCWD)return"";if(this.#S!==void 0)return this.#S;let t=this.name,e=this.parent;if(!e)return this.#S=this.name;let s=e.relative();return s+(!s||!e.parent?"":this.sep)+t}relativePosix(){if(this.sep==="/")return this.relative();if(this.isCWD)return"";if(this.#M!==void 0)return this.#M;let t=this.name,e=this.parent;if(!e)return this.#M=this.fullpathPosix();let s=e.relativePosix();return s+(!s||!e.parent?"":"/")+t}fullpath(){if(this.#x!==void 0)return this.#x;let t=this.name,e=this.parent;if(!e)return this.#x=this.name;let i=e.fullpath()+(e.parent?this.sep:"")+t;return this.#x=i}fullpathPosix(){if(this.#v!==void 0)return this.#v;if(this.sep==="/")return this.#v=this.fullpath();if(!this.parent){let i=this.fullpath().replace(/\\/g,"/");return/^[a-z]:\//i.test(i)?this.#v=`//?/${i}`:this.#v=i}let t=this.parent,e=t.fullpathPosix(),s=e+(!e||!t.parent?"":"/")+this.name;return this.#v=s}isUnknown(){return(this.#e&N)===P}isType(t){return this[`is${t}`]()}getType(){return this.isUnknown()?"Unknown":this.isDirectory()?"Directory":this.isFile()?"File":this.isSymbolicLink()?"SymbolicLink":this.isFIFO()?"FIFO":this.isCharacterDevice()?"CharacterDevice":this.isBlockDevice()?"BlockDevice":this.isSocket()?"Socket":"Unknown"}isFile(){return(this.#e&N)===Os}isDirectory(){return(this.#e&N)===I}isCharacterDevice(){return(this.#e&N)===Ms}isBlockDevice(){return(this.#e&N)===Rs}isFIFO(){return(this.#e&N)===As}isSocket(){return(this.#e&N)===Fs}isSymbolicLink(){return(this.#e&tt)===tt}lstatCached(){return this.#e&xs?this:void 0}readlinkCached(){return this.#_}realpathCached(){return this.#R}readdirCached(){let t=this.children();return t.slice(0,t.provisional)}canReadlink(){if(this.#_)return!0;if(!this.parent)return!1;let t=this.#e&N;return!(t!==P&&t!==tt||this.#e&Ht||this.#e&L)}calledReaddir(){return!!(this.#e&_e)}isENOENT(){return!!(this.#e&L)}isNamed(t){return this.nocase?this.#k===qt(t):this.#k===Mt(t)}async readlink(){let t=this.#_;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=await this.#t.promises.readlink(this.fullpath()),s=(await this.parent.realpath())?.resolve(e);if(s)return this.#_=s}catch(e){this.#F(e.code);return}}readlinkSync(){let t=this.#_;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=this.#t.readlinkSync(this.fullpath()),s=this.parent.realpathSync()?.resolve(e);if(s)return this.#_=s}catch(e){this.#F(e.code);return}}#W(t){this.#e|=_e;for(let e=t.provisional;e<t.length;e++){let s=t[e];s&&s.#A()}}#A(){this.#e&L||(this.#e=(this.#e|L)&kt,this.#G())}#G(){let t=this.children();t.provisional=0;for(let e of t)e.#A()}#P(){this.#e|=Kt,this.#N()}#N(){if(this.#e&At)return;let t=this.#e;(t&N)===I&&(t&=kt),this.#e=t|At,this.#G()}#$(t=""){t==="ENOTDIR"||t==="EPERM"?this.#N():t==="ENOENT"?this.#A():this.children().provisional=0}#O(t=""){t==="ENOTDIR"?this.parent.#N():t==="ENOENT"&&this.#A()}#F(t=""){let e=this.#e;e|=Ht,t==="ENOENT"&&(e|=L),(t==="EINVAL"||t==="UNKNOWN")&&(e&=kt),this.#e=e,t==="ENOTDIR"&&this.parent&&this.parent.#N()}#I(t,e){return this.#U(t,e)||this.#z(t,e)}#z(t,e){let s=De(t),i=this.newChild(t.name,s,{parent:this}),n=i.#e&N;return n!==I&&n!==tt&&n!==P&&(i.#e|=At),e.unshift(i),e.provisional++,i}#U(t,e){for(let s=e.provisional;s<e.length;s++){let i=e[s];if((this.nocase?qt(t.name):Mt(t.name))===i.#k)return this.#V(t,i,s,e)}}#V(t,e,s,i){let n=e.name;return e.#e=e.#e&kt|De(t),n!==t.name&&(e.name=t.name),s!==i.provisional&&(s===i.length-1?i.pop():i.splice(s,1),i.unshift(e)),i.provisional++,e}async lstat(){if((this.#e&L)===0)try{return this.#H(await this.#t.promises.lstat(this.fullpath())),this}catch(t){this.#O(t.code)}}lstatSync(){if((this.#e&L)===0)try{return this.#H(this.#t.lstatSync(this.fullpath())),this}catch(t){this.#O(t.code)}}#H(t){let{atime:e,atimeMs:s,birthtime:i,birthtimeMs:n,blksize:o,blocks:h,ctime:a,ctimeMs:l,dev:c,gid:f,ino:u,mode:p,mtime:g,mtimeMs:d,nlink:w,rdev:m,size:b,uid:x}=t;this.#y=e,this.#a=s,this.#p=i,this.#E=n,this.#f=o,this.#l=h,this.#w=a,this.#b=l,this.#n=c,this.#d=f,this.#h=u,this.#i=p,this.#g=g,this.#s=d,this.#o=w,this.#u=m,this.#m=b,this.#r=x;let S=De(t);this.#e=this.#e&kt|S|xs,S!==P&&S!==I&&S!==tt&&(this.#e|=At)}#L=[];#c=!1;#q(t){this.#c=!1;let e=this.#L.slice();this.#L.length=0,e.forEach(s=>s(null,t))}readdirCB(t,e=!1){if(!this.canReaddir()){e?t(null,[]):queueMicrotask(()=>t(null,[]));return}let s=this.children();if(this.calledReaddir()){let n=s.slice(0,s.provisional);e?t(null,n):queueMicrotask(()=>t(null,n));return}if(this.#L.push(t),this.#c)return;this.#c=!0;let i=this.fullpath();this.#t.readdir(i,{withFileTypes:!0},(n,o)=>{if(n)this.#$(n.code),s.provisional=0;else{for(let h of o)this.#I(h,s);this.#W(s)}this.#q(s.slice(0,s.provisional))})}#B;async readdir(){if(!this.canReaddir())return[];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();if(this.#B)await this.#B;else{let s=()=>{};this.#B=new Promise(i=>s=i);try{for(let i of await this.#t.promises.readdir(e,{withFileTypes:!0}))this.#I(i,t);this.#W(t)}catch(i){this.#$(i.code),t.provisional=0}this.#B=void 0,s()}return t.slice(0,t.provisional)}readdirSync(){if(!this.canReaddir())return[];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();try{for(let s of this.#t.readdirSync(e,{withFileTypes:!0}))this.#I(s,t);this.#W(t)}catch(s){this.#$(s.code),t.provisional=0}return t.slice(0,t.provisional)}canReaddir(){if(this.#e&vs)return!1;let t=N&this.#e;return t===P||t===I||t===tt}shouldWalk(t,e){return(this.#e&I)===I&&!(this.#e&vs)&&!t.has(this)&&(!e||e(this))}async realpath(){if(this.#R)return this.#R;if(!((Kt|Ht|L)&this.#e))try{let t=await this.#t.promises.realpath(this.fullpath());return this.#R=this.resolve(t)}catch{this.#P()}}realpathSync(){if(this.#R)return this.#R;if(!((Kt|Ht|L)&this.#e))try{let t=this.#t.realpathSync(this.fullpath());return this.#R=this.resolve(t)}catch{this.#P()}}[Ts](t){if(t===this)return;t.isCWD=!1,this.isCWD=!0;let e=new Set([]),s=[],i=this;for(;i&&i.parent;)e.add(i),i.#S=s.join(this.sep),i.#M=s.join("/"),i=i.parent,s.push("..");for(i=t;i&&i.parent&&!e.has(i);)i.#S=void 0,i.#M=void 0,i=i.parent}},Vt=class r extends O{sep="\\";splitSep=un;constructor(t,e=P,s,i,n,o,h){super(t,e,s,i,n,o,h)}newChild(t,e=P,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}getRootString(t){return ln.exec(t)?.[0]??__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.parse(t).root}getRoot(t){if(t=Ss(t.toUpperCase()),t===this.root.name||/^[\\/]$/.test(t))return this.root;for(let[e,s]of Object.entries(this.roots))if(this.sameRoot(t,e))return this.roots[t]=s;return this.roots[t]=new ot(t,{nocase:this.nocase,fs:this.fs}).root}sameRoot(t,e=this.root.name){return Ss(t.toUpperCase())===e}},Yt=class r extends O{splitSep="/";sep="/";constructor(t,e=P,s,i,n,o,h){super(t,e,s,i,n,o,h)}getRootString(t){return t.startsWith("/")?"/":""}getRoot(t){return this.root}newChild(t,e=P,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}},Jt=class{root;rootPath;roots;cwd;#t;#n;#i;nocase;#o;constructor(t=process.cwd(),e,s,{nocase:i,childrenCacheSize:n=16*1024,fs:o=Ct}={}){this.#o=Cs(o),(t instanceof URL||t.startsWith("file://"))&&(t=__WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__(t));let h=e.resolve(t);this.roots=Object.create(null),this.rootPath=this.parseRootPath(h),this.#t=new Xt,this.#n=new Xt,this.#i=new Pe(n);let a=h.substring(this.rootPath.length).split(s);if(a.length===1&&!a[0]&&a.pop(),i===void 0)throw new TypeError("must provide nocase setting to PathScurryBase ctor");this.nocase=i,this.root=this.newRoot(this.#o),this.roots[this.rootPath]=this.root;let l=this.root,c=a.length-1,f=e.sep,u=this.rootPath,p=!1;for(let g of a){let d=c--;l=l.child(g,{relative:new Array(d).fill("..").join(f),relativePosix:new Array(d).fill("..").join("/"),fullpath:u+=(p?"":f)+g}),p=!0}this.cwd=l}depth(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.depth()}childrenCache(){return this.#i}resolve(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#t.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpath();return this.#t.set(e,i),i}resolvePosix(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#n.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpathPosix();return this.#n.set(e,i),i}relative(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relative()}relativePosix(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relativePosix()}basename(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.name}dirname(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),(t.parent||t).fullpath()}async readdir(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s}=e;if(t.canReaddir()){let i=await t.readdir();return s?i:i.map(n=>n.name)}else return[]}readdirSync(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s=!0}=e;return t.canReaddir()?s?t.readdirSync():t.readdirSync().map(i=>i.name):[]}async lstat(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstat()}lstatSync(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstatSync()}async readlink(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t.withFileTypes,t=this.cwd);let s=await t.readlink();return e?s:s?.fullpath()}readlinkSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t.withFileTypes,t=this.cwd);let s=t.readlinkSync();return e?s:s?.fullpath()}async realpath(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t.withFileTypes,t=this.cwd);let s=await t.realpath();return e?s:s?.fullpath()}realpathSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t.withFileTypes,t=this.cwd);let s=t.realpathSync();return e?s:s?.fullpath()}async walk(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set,l=(f,u)=>{a.add(f),f.readdirCB((p,g)=>{if(p)return u(p);let d=g.length;if(!d)return u();let w=()=>{--d===0&&u()};for(let m of g)(!n||n(m))&&h.push(s?m:m.fullpath()),i&&m.isSymbolicLink()?m.realpath().then(b=>b?.isUnknown()?b.lstat():b).then(b=>b?.shouldWalk(a,o)?l(b,w):w()):m.shouldWalk(a,o)?l(m,w):w()},!0)},c=t;return new Promise((f,u)=>{l(c,p=>{if(p)return u(p);f(h)})})}walkSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set([t]);for(let l of a){let c=l.readdirSync();for(let f of c){(!n||n(f))&&h.push(s?f:f.fullpath());let u=f;if(f.isSymbolicLink()){if(!(i&&(u=f.realpathSync())))continue;u.isUnknown()&&u.lstatSync()}u.shouldWalk(a,o)&&a.add(u)}}return h}[Symbol.asyncIterator](){return this.iterate()}iterate(t=this.cwd,e={}){return typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd),this.stream(t,e)[Symbol.asyncIterator]()}[Symbol.iterator](){return this.iterateSync()}*iterateSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e;(!n||n(t))&&(yield s?t:t.fullpath());let h=new Set([t]);for(let a of h){let l=a.readdirSync();for(let c of l){(!n||n(c))&&(yield s?c:c.fullpath());let f=c;if(c.isSymbolicLink()){if(!(i&&(f=c.realpathSync())))continue;f.isUnknown()&&f.lstatSync()}f.shouldWalk(h,o)&&h.add(f)}}}stream(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new J({objectMode:!0});(!n||n(t))&&h.write(s?t:t.fullpath());let a=new Set,l=[t],c=0,f=()=>{let u=!1;for(;!u;){let p=l.shift();if(!p){c===0&&h.end();return}c++,a.add(p);let g=(w,m,b=!1)=>{if(w)return h.emit("error",w);if(i&&!b){let x=[];for(let S of m)S.isSymbolicLink()&&x.push(S.realpath().then(y=>y?.isUnknown()?y.lstat():y));if(x.length){Promise.all(x).then(()=>g(null,m,!0));return}}for(let x of m)x&&(!n||n(x))&&(h.write(s?x:x.fullpath())||(u=!0));c--;for(let x of m){let S=x.realpathCached()||x;S.shouldWalk(a,o)&&l.push(S)}u&&!h.flowing?h.once("drain",f):d||f()},d=!0;p.readdirCB(g,!0),d=!1}};return f(),h}streamSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof O||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new J({objectMode:!0}),a=new Set;(!n||n(t))&&h.write(s?t:t.fullpath());let l=[t],c=0,f=()=>{let u=!1;for(;!u;){let p=l.shift();if(!p){c===0&&h.end();return}c++,a.add(p);let g=p.readdirSync();for(let d of g)(!n||n(d))&&(h.write(s?d:d.fullpath())||(u=!0));c--;for(let d of g){let w=d;if(d.isSymbolicLink()){if(!(i&&(w=d.realpathSync())))continue;w.isUnknown()&&w.lstatSync()}w.shouldWalk(a,o)&&l.push(w)}}u&&!h.flowing&&h.once("drain",f)};return f(),h}chdir(t=this.cwd){let e=this.cwd;this.cwd=typeof t=="string"?this.cwd.resolve(t):t,this.cwd[Ts](e)}},ot=class extends Jt{sep="\\";constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;typeof t=="string"&&!t.startsWith("file://")&&(t=t.replace(cn,"").replace(fn,"\\")),super(t,__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__,"\\",{...e,nocase:s}),this.nocase=s;for(let i=this.cwd;i;i=i.parent)i.nocase=this.nocase}parseRootPath(t){return __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.parse(t).root.toUpperCase()}newRoot(t){return new Vt(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")||t.startsWith("\\")||/^[a-z]:(\/|\\)/i.test(t)}},ht=class extends Jt{sep="/";constructor(t=process.cwd(),e={}){let{nocase:s=!1}=e;super(t,__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_posix__,"/",{...e,nocase:s}),this.nocase=s}parseRootPath(t){return"/"}newRoot(t){return new Yt(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")}},Rt=class extends ht{constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;super(t,{...e,nocase:s})}},rr=process.platform==="win32"?Vt:Yt,_s=process.platform==="win32"?ot:process.platform==="darwin"?Rt:ht;var pn=r=>r.length>=1,mn=r=>r.length>=1,gn=Symbol.for("nodejs.util.inspect.custom"),at=class r{#t;#n;#i;length;#o;#r;#d;#u;#f;#h;#m=!0;constructor(t,e,s,i){if(!pn(t))throw new TypeError("empty pattern list");if(!mn(e))throw new TypeError("empty glob list");if(e.length!==t.length)throw new TypeError("mismatched pattern list and glob list lengths");if(this.length=t.length,s<0||s>=this.length)throw new TypeError("index out of range");if(this.#t=t,this.#n=e,this.#i=s,this.#o=i,this.#i===0){if(this.isUNC()){let n=this.#l()?6:4,o=this.#t.slice(0,n),h=this.#n.slice(0,n),a=this.#t.slice(n),l=this.#n.slice(n);a[0]===""&&(a.shift(),l.shift());let c=[...o,""].join("/"),f=[...h,""].join("/");this.#t=[c,...a],this.#n=[f,...l],this.length=this.#t.length}else if(this.isDrive()||this.isAbsolute()){let[n,...o]=this.#t,[h,...a]=this.#n;o[0]===""&&(o.shift(),a.shift());let l=`${n}/`,c=`${h}/`;this.#t=[l,...o],this.#n=[c,...a],this.length=this.#t.length}}}[gn](){return`Pattern <${this.#n.slice(this.#i).join("/")}>`}pattern(){return this.#t[this.#i]}isString(){return typeof this.#t[this.#i]=="string"}isGlobstar(){return this.#t[this.#i]===v}isMatcher(){return typeof this.#t[this.#i]=="object"}globString(){return this.#d=this.#d||(this.#i===0?this.isAbsolute()?this.#n[0]+this.#n.slice(1).join("/"):this.#n.join("/"):this.#n.slice(this.#i).join("/"))}hasMore(){return this.length>this.#i+1}rest(){return this.#r!==void 0?this.#r:this.hasMore()?(this.#r=new r(this.#t,this.#n,this.#i+1,this.#o),this.#r.#h=this.#h,this.#r.#f=this.#f,this.#r.#u=this.#u,this.#r):this.#r=null}#l(){let t=this.#t;return t[2]==="?"&&typeof t[3]=="string"&&/^unc$/i.test(t[3])}isUNC(){let t=this.#t,e=this.#l()?4:2;return this.#f!==void 0?this.#f:this.#f=this.#o==="win32"&&this.#i===0&&t[0]===""&&t[1]===""&&typeof t[e]=="string"&&!!t[e]&&typeof t[e+1]=="string"&&!!t[e+1]}isDrive(){let t=this.#t;return this.#u!==void 0?this.#u:this.#u=this.#o==="win32"&&this.#i===0&&this.length>1&&typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0])}isAbsolute(){let t=this.#t;return this.#h!==void 0?this.#h:this.#h=t[0]===""&&t.length>1||this.isDrive()||this.isUNC()}root(){let t=this.#t[0];return typeof t=="string"&&this.isAbsolute()&&this.#i===0?t:""}checkFollowGlobstar(){return!(this.#i===0||!this.isGlobstar()||!this.#m)}markFollowGlobstar(){return this.#i===0||!this.isGlobstar()||!this.#m?!1:(this.#m=!1,!0)}};var wn=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",lt=class{relative;relativeChildren;absolute;absoluteChildren;platform;mmopts;slashRoot;constructor(t,{nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,platform:h=wn,root:a,windowsPathsNoEscape:l,allowWindowsEscape:c},f){this.relative=[],this.absolute=[],this.relativeChildren=[],this.absoluteChildren=[],this.platform=h,l=!!l||c===!1,this.mmopts={dot:!0,nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,optimizationLevel:2,platform:h,nocomment:!0,nonegate:!0,windowsPathsNoEscape:l};let u=f?.resolve(a??"/").fullpath()??"/";this.slashRoot=K(u.replace(/\\/g,"/").replace(/\/$/,""),{windowsPathsNoEscape:l});for(let p of t)this.add(p)}add(t){let e=new D(t,this.mmopts);for(let s=0;s<e.set.length;s++){let i=e.set[s],n=e.globParts[s];if(!i||!n)throw new Error("invalid pattern object");for(;i[0]==="."&&n[0]===".";)i.shift(),n.shift();let o=new at(i,n,0,this.platform),h=o.root()==="/"?`${this.slashRoot}/${o.rest()?.globString()??""}`:o.globString(),a=new D(h,this.mmopts),l=n[n.length-1]==="**",c=o.isAbsolute();c?this.absolute.push(a):this.relative.push(a),l&&(c?this.absoluteChildren.push(a):this.relativeChildren.push(a))}}ignored(t){let e=t.fullpath(),s=`${e}/`,i=t.relative()||".",n=`${i}/`;for(let o of this.relative)if(o.match(i)||o.match(n))return!0;for(let o of this.absolute)if(o.match(e)||o.match(s))return!0;return!1}childrenIgnored(t){let e=`${t.fullpath()}/`,s=`${t.relative()||"."}/`;for(let i of this.relativeChildren)if(i.match(s))return!0;for(let i of this.absoluteChildren)if(i.match(e))return!0;return!1}};var ze=class r{parent;store;constructor(t){this.parent=t}copy(){return new r(this)}#t(t){let e=this.store?.get(t);return e||!this.parent?e:this.parent.#t(t)}hasWalked(t,e){return!!this.#t(t.fullpath())?.has(e.globString())}storeWalked(t,e){let s=t.fullpath(),i=this.#t(s);i?i.add(e.globString()):(this.store??=new Map).set(s,new Set([e.globString()]))}},Ot=class r{static ABSOLUTE=2;static IF_DIR=1;store=new Map;add(t,e,s){let i=(e?r.ABSOLUTE:0)|(s?r.IF_DIR:0),n=this.store.get(t);this.store.set(t,n===void 0?i:i&n)}},Le=class{store=new Map;add(t,e){if(!t.canReaddir())return;let s=this.store.get(t);s?s.find(i=>i.globString()===e.globString())||s.push(e):this.store.set(t,[e])}get(t){let e=this.store.get(t);if(!e)throw new Error("attempting to walk unknown path");return e}entries(){return this.keys().map(t=>[t,this.store.get(t)])}keys(){return[...this.store.keys()].filter(t=>t.canReaddir())}},Ft=class r{hasWalkedCache;matches=new Ot;subwalks=new Le;patterns;follow;dot;opts;constructor(t,e){this.opts=t,this.follow=!!t.follow,this.dot=!!t.dot,this.hasWalkedCache=e?e.copy():new ze}processPatterns(t,e){this.patterns=e;let s=e.map(i=>[t,i]);for(let[i,n]of s){this.hasWalkedCache.storeWalked(i,n);let o=n.root(),h=n.isAbsolute()&&this.opts.absolute!==!1;if(o){i=i.resolve(o==="/"&&this.opts.root!==void 0?this.opts.root:o);let f=n.rest();if(f)n=f;else{this.matches.add(i,!0,!1);continue}}if(i.isENOENT())continue;let a,l,c=!1;for(;typeof(a=n.pattern())=="string"&&(l=n.rest());)i=i.resolve(a),n=l,c=!0;if(a=n.pattern(),l=n.rest(),c){if(this.hasWalkedCache.hasWalked(i,n))continue;this.hasWalkedCache.storeWalked(i,n)}if(typeof a=="string"){let f=a===".."||a===""||a===".";this.matches.add(i.resolve(a),h,f);continue}else if(a===v){(!i.isSymbolicLink()||this.follow||n.checkFollowGlobstar())&&this.subwalks.add(i,n);let f=l?.pattern(),u=l?.rest();if(!l||(f===""||f===".")&&!u)this.matches.add(i,h,f===""||f===".");else if(f===".."){let p=i.parent||i;u?this.hasWalkedCache.hasWalked(p,u)||this.subwalks.add(p,u):this.matches.add(p,h,!0)}}else typeof a=="object"&&this.subwalks.add(i,n)}return this}subwalkTargets(){return this.subwalks.keys()}child(){return new r(this.opts,this.hasWalkedCache)}filterEntries(t,e){let s=this.subwalks.get(t),i=this.child();for(let n of e)for(let o of s){let h=o.isAbsolute(),a=o.pattern(),l=o.rest();a===v?i.testGlobstar(n,o,l,h):typeof a=="object"?i.testMatcher(n,a,l,h):i.testString(n,a,l,h)}return i}testGlobstar(t,e,s,i){if((this.dot||!t.name.startsWith("."))&&(e.hasMore()||this.matches.add(t,i,!1),t.canReaddir()&&(this.follow||!t.isSymbolicLink()?this.subwalks.add(t,e):t.isSymbolicLink()&&(s&&e.checkFollowGlobstar()?this.subwalks.add(t,s):e.markFollowGlobstar()&&this.subwalks.add(t,e)))),s){let n=s.pattern();if(typeof n=="string"&&n!==".."&&n!==""&&n!==".")this.testString(t,n,s.rest(),i);else if(n===".."){let o=t.parent||t;this.subwalks.add(o,s)}else typeof n=="object"&&this.testMatcher(t,n,s.rest(),i)}}testMatcher(t,e,s,i){e.testUnchecked(t.name)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1))}testString(t,e,s,i){t.isNamed(e)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1))}};var{ABSOLUTE:Zt,IF_DIR:Qt}=Ot,bn=(r,t,e)=>typeof r=="string"?new lt([r],t,e):Array.isArray(r)?new lt(r,t,e):r,te=class{path;patterns;opts;seen=new Set;paused=!1;aborted=!1;#t=[];#n;#i;signal;maxDepth;includeChildMatches;constructor(t,e,s){if(this.patterns=t,this.path=e,this.opts=s,this.#i=!s.posix&&s.platform==="win32"?"\\":"/",this.includeChildMatches=s.includeChildMatches!==!1,(s.ignore||!this.includeChildMatches)&&(this.#n=bn(s.ignore??[],s,e),!this.includeChildMatches&&typeof this.#n.add!="function")){let i="cannot ignore child matches, ignore lacks add() method.";throw new Error(i)}this.maxDepth=s.maxDepth||1/0,s.signal&&(this.signal=s.signal,this.signal.addEventListener("abort",()=>{this.#t.length=0}))}#o(t){return this.seen.has(t)||!!this.#n?.ignored?.(t)}#r(t){return!!this.#n?.childrenIgnored?.(t)}pause(){this.paused=!0}resume(){if(this.signal?.aborted)return;this.paused=!1;let t;for(;!this.paused&&(t=this.#t.shift());)t()}onResume(t){this.paused?this.#t.push(t):t()}async matchCheck(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||await t.realpath(),!s)return;i=s}else i=t;let o=i.isUnknown()||this.opts.stat?await i.lstat():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=await o.realpath();h&&(h.isUnknown()||this.opts.stat)&&await h.lstat()}return this.matchCheckTest(o,e)}matchCheckTest(t,e){return t&&(this.maxDepth===1/0||t.depth()<=this.maxDepth)&&(!e||t.canReaddir())&&(!this.opts.nodir||!t.isDirectory())&&(!this.opts.nodir||!this.opts.follow||!t.isSymbolicLink()||!t.realpathCached()?.isDirectory())&&!this.#o(t)?t:void 0}matchCheckSync(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||t.realpathSync(),!s)return;i=s}else i=t;let o=i.isUnknown()||this.opts.stat?i.lstatSync():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=o.realpathSync();h&&(h?.isUnknown()||this.opts.stat)&&h.lstatSync()}return this.matchCheckTest(o,e)}matchFinish(t,e){this.#o(t)||this.#d(t,e)}#d(t,e){if(!this.includeChildMatches&&this.#n?.add){let n=`${t.relativePosix()}/**`;this.#n.add(n)}let s=this.opts.absolute===void 0?e:this.opts.absolute;this.seen.add(t);let i=this.opts.mark&&t.isDirectory()?this.#i:"";if(this.opts.withFileTypes)this.matchEmit(t);else if(s){let n=this.opts.posix?t.fullpathPosix():t.fullpath();this.matchEmit(n+i)}else{let n=this.opts.posix?t.relativePosix():t.relative(),o=this.opts.dotRelative&&!n.startsWith(`..${this.#i}`)?`.${this.#i}`:"";this.matchEmit(n?o+n+i:`.${i}`)}}async match(t,e,s){let i=await this.matchCheck(t,s);i&&this.matchFinish(i,e)}matchSync(t,e,s){let i=this.matchCheckSync(t,s);i&&this.#d(i,e)}walkCB(t,e,s){if(this.signal?.aborted)return s();this.walkCB2(t,e,new Ft(this.opts),s)}walkCB2(t,e,s,i){if(this.#r(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i()};for(let[h,a]of s.matches.store)this.#o(h)||(n++,this.match(h,!!(a&Zt),!!(a&Qt)).then(()=>o()));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirCached();h.calledReaddir()?this.walkCB3(h,a,s,o):h.readdirCB((l,c)=>this.walkCB3(h,c,s,o),!0)}o()}walkCB3(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i()};for(let[a,l]of n.matches.store)this.#o(a)||(o++,this.match(a,!!(l&Zt),!!(l&Qt)).then(()=>h()));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2(a,l,n.child(),h);h()}walkCBSync(t,e,s){if(this.signal?.aborted)return s();this.walkCB2Sync(t,e,new Ft(this.opts),s)}walkCB2Sync(t,e,s,i){if(this.#r(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2Sync(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i()};for(let[h,a]of s.matches.store)this.#o(h)||this.matchSync(h,!!(a&Zt),!!(a&Qt));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirSync();this.walkCB3Sync(h,a,s,o)}o()}walkCB3Sync(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i()};for(let[a,l]of n.matches.store)this.#o(a)||this.matchSync(a,!!(l&Zt),!!(l&Qt));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2Sync(a,l,n.child(),h);h()}},Tt=class extends te{matches=[];constructor(t,e,s){super(t,e,s)}matchEmit(t){this.matches.push(t)}async walk(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&await this.path.lstat(),await new Promise((t,e)=>{this.walkCB(this.path,this.patterns,()=>{this.signal?.aborted?e(this.signal.reason):t(this.matches)})}),this.matches}walkSync(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>{if(this.signal?.aborted)throw this.signal.reason}),this.matches}},_t=class extends te{results;constructor(t,e,s){super(t,e,s),this.results=new J({signal:this.signal,objectMode:!0}),this.results.on("drain",()=>this.resume()),this.results.on("resume",()=>this.resume())}matchEmit(t){this.results.write(t),this.results.flowing||this.pause()}stream(){let t=this.path;return t.isUnknown()?t.lstat().then(()=>{this.walkCB(t,this.patterns,()=>this.results.end())}):this.walkCB(t,this.patterns,()=>this.results.end()),this.results}streamSync(){return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>this.results.end()),this.results}};var Sn=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",j=class{absolute;cwd;root;dot;dotRelative;follow;ignore;magicalBraces;mark;matchBase;maxDepth;nobrace;nocase;nodir;noext;noglobstar;pattern;platform;realpath;scurry;stat;signal;windowsPathsNoEscape;withFileTypes;includeChildMatches;opts;patterns;constructor(t,e){if(!e)throw new TypeError("glob options required");if(this.withFileTypes=!!e.withFileTypes,this.signal=e.signal,this.follow=!!e.follow,this.dot=!!e.dot,this.dotRelative=!!e.dotRelative,this.nodir=!!e.nodir,this.mark=!!e.mark,e.cwd?(e.cwd instanceof URL||e.cwd.startsWith("file://"))&&(e.cwd=__WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__(e.cwd)):this.cwd="",this.cwd=e.cwd||"",this.root=e.root,this.magicalBraces=!!e.magicalBraces,this.nobrace=!!e.nobrace,this.noext=!!e.noext,this.realpath=!!e.realpath,this.absolute=e.absolute,this.includeChildMatches=e.includeChildMatches!==!1,this.noglobstar=!!e.noglobstar,this.matchBase=!!e.matchBase,this.maxDepth=typeof e.maxDepth=="number"?e.maxDepth:1/0,this.stat=!!e.stat,this.ignore=e.ignore,this.withFileTypes&&this.absolute!==void 0)throw new Error("cannot set absolute and withFileTypes:true");let s=typeof t=="string"?[t]:t;if(this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e.allowWindowsEscape===!1,this.windowsPathsNoEscape&&(s=s.map(l=>l.replace(/\\/g,"/"))),this.matchBase){if(e.noglobstar)throw new TypeError("base matching requires globstar");s=s.map(l=>l.includes("/")?l:`./**/${l}`)}if(this.pattern=s,this.platform=e.platform||Sn,this.opts={...e,platform:this.platform},e.scurry){if(this.scurry=e.scurry,e.nocase!==void 0&&e.nocase!==e.scurry.nocase)throw new Error("nocase option contradicts provided scurry option")}else{let l=e.platform==="win32"?ot:e.platform==="darwin"?Rt:e.platform?ht:_s;this.scurry=new l(this.cwd,{nocase:e.nocase,fs:e.fs})}this.nocase=this.scurry.nocase;let i=this.platform==="darwin"||this.platform==="win32",n={braceExpandMax:1e4,...e,dot:this.dot,matchBase:this.matchBase,nobrace:this.nobrace,nocase:this.nocase,nocaseMagicOnly:i,nocomment:!0,noext:this.noext,nonegate:!0,optimizationLevel:2,platform:this.platform,windowsPathsNoEscape:this.windowsPathsNoEscape},o=this.pattern.map(l=>new D(l,n)),[h,a]=o.reduce((l,c)=>(l[0].push(...c.set),l[1].push(...c.globParts),l),[[],[]]);this.patterns=h.map((l,c)=>{let f=a[c];if(!f)throw new Error("invalid pattern object");return new at(l,f,0,this.platform)})}async walk(){return await new Tt(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walk()}walkSync(){return new Tt(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walkSync()}stream(){return new _t(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).stream()}streamSync(){return new _t(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).streamSync()}iterateSync(){return this.streamSync()[Symbol.iterator]()}[Symbol.iterator](){return this.iterateSync()}iterate(){return this.stream()[Symbol.asyncIterator]()}[Symbol.asyncIterator](){return this.iterate()}};var je=(r,t={})=>{for(let e of Array.isArray(r)?r:[r])if(new D(e,t).hasMagic())return!0;return!1};function ee(r,t={}){return new j(r,t).streamSync()}function Ps(r,t={}){return new j(r,t).stream()}function zs(r,t={}){return new j(r,t).walkSync()}async function Ds(r,t={}){return new j(r,t).walk()}function se(r,t={}){return new j(r,t).iterateSync()}function Ls(r,t={}){return new j(r,t).iterate()}var xn=ee,vn=Object.assign(Ps,{sync:ee}),En=se,kn=Object.assign(Ls,{sync:se}),Cn=Object.assign(zs,{stream:ee,iterate:se}),Ns=Object.assign(Ds,{glob:Ds,globSync:zs,sync:Cn,globStream:Ps,stream:vn,globStreamSync:ee,streamSync:xn,globIterate:Ls,iterate:kn,globIterateSync:se,iterateSync:En,Glob:j,hasMagic:je,escape:K,unescape:st});Ns.glob=Ns;
+const p=(e,t,n)=>{let r=e instanceof RegExp?m(e,n):e,i=t instanceof RegExp?m(t,n):t,a=r!==null&&i!=null&&h(r,i,n);return a&&{start:a[0],end:a[1],pre:n.slice(0,a[0]),body:n.slice(a[0]+r.length,a[1]),post:n.slice(a[1]+i.length)}},m=(e,t)=>{let n=t.match(e);return n?n[0]:null},h=(e,t,n)=>{let r,i,a,o,s,c=n.indexOf(e),l=n.indexOf(t,c+1),u=c;if(c>=0&&l>0){if(e===t)return[c,l];for(r=[],a=n.length;u>=0&&!s;){if(u===c)r.push(u),c=n.indexOf(e,u+1);else if(r.length===1){let e=r.pop();e!==void 0&&(s=[e,l])}else(i=r.pop())!==void 0&&i<a&&(a=i,o=l),l=n.indexOf(t,u+1);u=c<l&&c>=0?c:l}r.length&&o!==void 0&&(s=[a,o])}return s},g=`\0SLASH`+Math.random()+`\0`,_=`\0OPEN`+Math.random()+`\0`,v=`\0CLOSE`+Math.random()+`\0`,y=`\0COMMA`+Math.random()+`\0`,ee=`\0PERIOD`+Math.random()+`\0`,te=new RegExp(g,`g`),ne=new RegExp(_,`g`),re=new RegExp(v,`g`),b=new RegExp(y,`g`),ie=new RegExp(ee,`g`),ae=/\\\\/g,oe=/\\{/g,se=/\\}/g,ce=/\\,/g,le=/\\\./g;function ue(e){return isNaN(e)?e.charCodeAt(0):parseInt(e,10)}function de(e){return e.replace(te,`\\`).replace(ne,`{`).replace(re,`}`).replace(b,`,`).replace(ie,`.`)}function et(e,t){for(let n=0;n<t.length;n++)e.push(t[n])}function tt(e){let t=[],n=``;for(;;){let r=p(`{`,`}`,e);if(!r){let r=e.split(`,`);return r[0]=n+r[0],et(t,r),t}let{pre:i,body:a,post:o}=r,s=i.split(`,`);if(s[0]=n+s[0],s[s.length-1]+=`{`+a+`}`,!o.length)return et(t,s),t;n=s.pop(),et(t,s),e=o}}function nt(e,t={}){if(!e)return[];let{max:n=1e5,maxLength:r=4e6,maxDepth:i=1e3,maxRewrites:a=1e3}=t;return e.slice(0,2)===`{}`&&(e=`\\{\\}`+e.slice(2)),ct(e.replace(ae,g).replace(oe,_).replace(se,v).replace(ce,y).replace(le,ee),n,r,i,0,a,!0).map(de)}function rt(e){return`{`+e+`}`}function it(e){return/^-?0\d/.test(e)}function at(e,t){return e<=t}function ot(e,t){return e>=t}function x(e,t,n,r,i,a){let o=[],s=0;for(let c=0;c<e.length;c++)for(let l=0;l<n.length;l++){if(o.length>=r)return o;let u=e[c]+t+n[l];if(!a||u){if(s+u.length>i)return o;o.push(u),s+=u.length}}return o}function st(e,t,n,r){let i=e.split(/\.\./),a=[];
+/* c8 ignore start */
+if(i[0]===void 0||i[1]===void 0)return a;
+/* c8 ignore stop */
+let o=ue(i[0]),s=ue(i[1]),c=Math.max(i[0].length,i[1].length),l=i.length===3&&i[2]!==void 0?Math.max(Math.abs(ue(i[2])),1):1,u=at;s<o&&(l*=-1,u=ot);let d=i.some(it),f=0;for(let e=o;u(e,s)&&a.length<n;e+=l){let n;if(t)(n=String.fromCharCode(e))===`\\`&&(n=``);else if(n=String(e),d){let t=c-n.length;if(t>0){let r=Array(t+1).join(`0`);n=e<0?`-`+r+n.slice(1):r+n}}if(f+n.length>r)break;a.push(n),f+=n.length}return a}function ct(e,t,n,r,i,a,o){if(i>r)return[e];let s=[``],c=0,l=!1,u=!0;for(;;){let d=p(`{`,`}`,e);if(!d)return x(s,e,[``],t,n,l);let f=d.pre;if(/\$$/.test(f)){if(s=x(s,f+`{`+d.body+`}`,[``],t,n,l&&!d.post.length),u=!1,!d.post.length)break;e=d.post;continue}let m=/^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(d.body),h=/^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(d.body),g=m||h,_=d.body.indexOf(`,`)>=0,y;if(!g&&!_){if(c<a&&d.post.match(/,(?!,).*\}/)){c++,e=d.pre+`{`+d.body+v+d.post,o=!0;continue}return x(s,f+`{`+d.body+`}`+d.post,[``],t,n,l)}if(u&&=(l=o&&!g,!1),g)y=st(d.body,h,t,n);else{let o=tt(d.body);if(o.length===1&&o[0]!==void 0&&(o=ct(o[0],t,n,r,i+1,a,!1).map(rt),o.length===1)){if(s=x(s,f+o[0],[``],t,n,l&&!d.post.length),!d.post.length)break;e=d.post;continue}let c=l&&!d.post.length&&!f;for(let e=0;c&&e<s.length;e++)s[e]&&(c=!1);y=[];let u=0;e:for(let e=0;e<o.length;e++){let s=ct(o[e],t,n,r,i+1,a,!1);for(let e=0;e<s.length;e++){let r=s[e];if(!c||r){if(y.length>=t||u+r.length>n)break e;y.push(r),u+=r.length}}}}if(s=x(s,f,y,t,n,l&&!d.post.length),!d.post.length)break;e=d.post}return s}const S=(e,t)=>e===t?{t:`lit`,ch:String(e)}:{t:`class`,re:RegExp(`^[${e}-${t}]$`)},lt=(e,t)=>t.map(t=>[S(e,e),...t]),C=(e,t)=>{let n=0;for(;n<e.length&&e[n]===t[n];)n++;if(n){let r=Array.from(e.slice(0,n),e=>S(+e,+e));return C(e.slice(n),t.slice(n)).map(e=>[...r,...e])}if(!e)return[[]];let r=+e[0],i=+t[0],a=e.slice(1),o=t.slice(1),s=`0`.repeat(a.length),c=`9`.repeat(a.length),l=[];a!==s&&l.push(...lt(r++,C(a,c)));let u=o===c?[]:lt(i--,C(s,o));return r<=i&&l.push([S(r,i),...Array.from(a,()=>S(0,9))]),l.push(...u),l},ut=(e,t,n)=>{if(n)return C(String(e).padStart(n,`0`),String(t).padStart(n,`0`));let r=[];for(let n=String(e).length;n<=String(t).length;n++){let i=Math.max(e,n===1?0:10**(n-1)),a=Math.min(t,10**n-1);r.push(...C(String(i),String(a)))}return r},dt=(e,t)=>{let n=Number(e),r=Number(t);if(!Number.isSafeInteger(n)||!Number.isSafeInteger(r))return;n>r&&([n,r]=[r,n]);let i=/^-?0\d/.test(e)||/^-?0\d/.test(t)?Math.max(e.length,t.length):0,a=[];if(n<0){let e=ut(Math.max(-r,1),-n,i&&i-1);a.push(...e.map(e=>[{t:`lit`,ch:`-`},...e]))}return r>=0&&a.push(...ut(Math.max(n,0),r,i)),a},en={"[:alnum:]":[`\\p{L}\\p{Nl}\\p{Nd}`],"[:alpha:]":[`\\p{L}\\p{Nl}`],"[:ascii:]":[`\\x00-\\x7f`],"[:blank:]":[`\\p{Zs}\\t`],"[:cntrl:]":[`\\p{Cc}`],"[:digit:]":[`\\p{Nd}`],"[:graph:]":[`\\p{Z}\\p{C}`,!0],"[:lower:]":[`\\p{Ll}`],"[:print:]":[`\\p{C}`,!0],"[:punct:]":[`\\p{P}\\p{S}`],"[:space:]":[`\\p{Z}\\t\\r\\n\\v\\f`],"[:upper:]":[`\\p{Lu}`],"[:word:]":[`\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}`],"[:xdigit:]":[`A-Fa-f0-9`]},w=e=>e.replace(/[[\]\\^-]/g,`\\$&`),tn=/$./,nn=(e,t,n=!1,r)=>{let i=e=>{let t=r?e.normalize(r):e;return[...t].length===1?t:e},a=t;if(e.charAt(a)!==`[`)throw Error(`not in a brace expression`);let o=[],s=[],c=a+1,l=!1,u=!1,d=!1,f=a,p=``;e:for(;c<e.length;){let t=String.fromCodePoint(e.codePointAt(c));if((t===`!`||t===`^`)&&c===a+1){d=!0,c++;continue}if(t===`]`&&l&&!u){f=c+1;break}if(l=!0,t===`\\`&&!u){u=!0,c++;continue}if(t===`[`&&!u){for(let[t,[n,r]]of Object.entries(en))if(e.startsWith(t,c)){if(p)return[tn,e.length-a];c+=t.length,r?s.push(n):o.push(n);continue e}}u=!1;let n=i(t);p?(n.codePointAt(0)>p.codePointAt(0)?o.push(w(p)+`-`+w(n)):n===p&&o.push(w(n)),p=``,c+=t.length):e.startsWith(`-]`,c+t.length)?(o.push(w(n+`-`)),c+=t.length+1):e.startsWith(`-`,c+t.length)?(p=n,c+=t.length+1):(o.push(w(n)),c+=t.length)}if(f<c)return[tn,0];if(!o.length&&!s.length)return[tn,e.length-a];let m=`[`+(d?`^`:``)+o.join(``)+`]`,h=`[`+(d?``:`^`)+s.join(``)+`]`,g=`^`+(o.length&&s.length?`(`+m+`|`+h+`)`:o.length?m:h);return[new RegExp(g,n?`iu`:`u`),f-a]},rn={t:`match`,id:0},T=e=>({t:`lit`,ch:e}),an=e=>e.replace(/[\\^$.*+?()[\]{}|/]/g,`\\$&`),on=e=>RegExp(`^${an(e)}$`,`iu`),E=/* @__PURE__ */ new Map,sn=e=>{let t=E.get(e);return t||(t=on(e),E.size>=1e3&&E.clear(),E.set(e,t)),t},cn=(e,t)=>{if(t===e.ch)return!0;if(!e.re)return!1;let n=t.charCodeAt(0);if(n>=128)return e.re.test(t);let r=e.ascii??=/* @__PURE__ */ new Uint8Array(128);return r[n]||=e.re.test(t)?1:2,r[n]===1},ln=(e,t,n,r,i)=>{let a=[];for(let o=0;o<e.length;){let s=String.fromCodePoint(e.codePointAt(o));if(i){let t=s===`\\`&&e.startsWith(i,o+1)?1:0;if(t||s===i){let n=o+t+i.length,r=e.indexOf(i,n),s=/^(-?\d+)\.\.(-?\d+)$/.exec(e.slice(n,r)),c=r!==-1&&s&&dt(s[1],s[2]);if(c){a.push({t:`ext`,type:`@`,alts:c}),o=r+i.length;continue}}}if(s===`\\`){let t=e.codePointAt(o+1),n=t===void 0?s:String.fromCodePoint(t);a.push(T(n)),o+=1+n.length}else{if(s===`[`){let[n,i]=nn(e,o,t,r);if(i){a.push({t:`class`,re:n}),o+=i;continue}}!n&&`!?+*@`.includes(s)&&e[o+1]===`(`?(a.push({t:`open`,type:s}),o+=2):(a.push(!n&&s===`|`?{t:`bar`}:!n&&s===`)`?{t:`close`}:s===`*`?{t:`star`}:s===`?`?{t:`any`}:T(s)),o+=s.length)}}return a},un=e=>{let t=/* @__PURE__ */ new Map,n=[];return e.forEach((e,r)=>{e.t===`open`?n.push(r):e.t===`close`&&n.length&&t.set(n.pop(),r)}),t},dn=(e,t,n,r,i)=>{let a=[],o=[a];for(let s=n;s<r;s++){let n=e[s],r=t.get(s);if(n.t===`open`&&r!==void 0){let i=dn(e,t,s+1,r,!1);a.push({t:`ext`,type:n.type,alts:i}),s=r}else n.t===`bar`&&!i?o.push(a=[]):n.t===`open`?a.push(T(n.type),T(`(`)):n.t===`bar`?a.push(T(`|`)):n.t===`close`?a.push(T(`)`)):a.push(n)}return o},er=(e,t)=>{let n=[],r=``,i=()=>{for(let e of r.normalize(t))n.push(T(e));r=``};for(let a of e)a.t===`lit`?r+=a.ch:(i(),n.push(a.t===`ext`?{...a,alts:a.alts.map(e=>er(e,t))}:a));return i(),n},index_min_tr=(e,t)=>{let n=1,r=e=>({t:`split`,id:n++,out:e}),i=(e,t)=>e.reduceRight((e,t)=>a(t,e),t),a=(e,a)=>{switch(e.t){case`lit`:let r=t?sn(e.ch):void 0;return{t:`lit`,id:n++,ch:e.ch,re:r,next:a};case`any`:case`star`:return{t:e.t,id:n++,next:a};case`class`:return{t:`class`,id:n++,re:e.re,next:a}}let o=t=>e.alts.map(e=>i(e,t));switch(e.type){case`@`:return r(o(a));case`?`:return r([a,...o(a)]);case`!`:return{t:`neg`,id:n++,sub:r(o(rn)),next:a}}let s=r([]),c=r(o(s));return s.out.push(a,c),e.type===`*`?s:c};return[i(e,rn),n]},nr=e=>{let t=[],n=/* @__PURE__ */ new Set,r=e=>e.t===`match`?`match`:String(e.id),i=(e,a)=>{if(e.t===`match`||n.has(e))return;n.add(e);let o=n=>t.push(`${a}${e.id}: ${n}`);switch(e.t){case`split`:o(`split -> ${e.out.map(r).join(`, `)}`);for(let t of e.out)i(t,a);return;case`neg`:return o(`!(${r(e.sub)}) -> ${r(e.next)}`),i(e.sub,a+`  `),i(e.next,a);case`lit`:o(`${JSON.stringify(e.ch)} -> ${r(e.next)}`);break;case`class`:o(`${e.re} -> ${r(e.next)}`);break;default:o(`${e.t===`any`?`?`:`*`} -> ${r(e.next)}`)}i(e.next,a)};return i(e,``),[`start -> ${r(e)}`,...t].join(`
+`)};var rr=class{gen;threads=[];match=!1;runs=[];ids=[];constructor(e){this.gen=e}get dead(){return!this.threads.length&&!this.match&&!this.runs.length}};let ir=0,ar=0;const D=(e=1)=>{if((ir+=e)>ar)throw RangeError(`pattern is too complex to match`)},or=(e,t)=>(D(),e.ids.length!==t.ids.length||e.runs.length!==t.runs.length||e.ids.some((e,n)=>e!==t.ids[n])?!1:e.runs.every(e=>t.runs.some(t=>t.neg===e.neg&&or(t.state,e.state)))),sr=e=>({has:new Float64Array(e),seen:new Float64Array(e),gen:0});var cr=class{dots;dotStart;#e;constructor(e,t,n){this.dots=e,this.dotStart=t,this.#e=n}state(){return new rr(++this.#e.gen)}done(e){return D(e.threads.length+1),e.ids=e.threads.map(e=>e.id).sort((e,t)=>e-t),e.match&&e.ids.unshift(rn.id),e}#t(e,t){let{seen:n}=this.#e;return n[t.id]!==e.gen&&(n[t.id]=e.gen,!0)}#n(e,t){let{has:n}=this.#e;return n[t.id]!==e.gen&&(n[t.id]=e.gen,e.threads.push(t),!0)}restricted(e,t){return t&&(this.dots||this.dotStart&&e===0)}add(e,t,n,r){switch(D(),t.t){case`split`:if(!this.#t(e,t))return;for(let i of t.out)this.add(e,i,n,r);return;case`neg`:if(!this.#t(e,t))return;let i=this.state();return this.add(i,t.sub,n,!1),this.done(i),this.addRun(e,{t:`run`,neg:t,state:i},n,r);case`star`:if(this.restricted(n,r))return;this.#n(e,t)&&this.add(e,t.next,n,r);return;case`match`:e.match=!0;return;default:this.#n(e,t)}}addRun(e,t,n,r){for(let n of e.runs)if(n.neg===t.neg&&or(n.state,t.state))return;e.runs.push(t),t.state.match||this.add(e,t.neg.next,n,r)}step(e,t,n,r){let i=this.state();for(let a of e.threads)switch(a.t){case`lit`:cn(a,t)&&this.add(i,a.next,n+1,r);break;case`any`:this.restricted(n,r)||this.add(i,a.next,n+1,r);break;case`class`:!this.restricted(n,r)&&a.re.test(t)&&this.add(i,a.next,n+1,r);break;case`star`:this.restricted(n,r)||this.add(i,a,n+1,r)}if(!this.restricted(n,r))for(let a of e.runs){if(a.state.dead){this.addRun(i,a,n+1,r);continue}let e=this.step(a.state,t,n,!1);this.addRun(i,{t:`run`,neg:a.neg,state:e},n+1,r)}return this.done(i)}};const lr=e=>{D(e.ids.length+1);let t=e.ids.join();return e.runs.length?`${t}|${e.runs.map(e=>`${e.neg.id}(${lr(e.state)})`).sort().join(`|`)}`:t};var ur=class{#e;#t=/* @__PURE__ */ new Map;#n=0;#r;#i;#a;#o;constructor(e,t){this.#e=e,this.#a=new cr(!1,!1,t),this.#o=new cr(!1,!0,t)}#s(e){return{state:e,match:e.match,dead:e.dead,next:/* @__PURE__ */ new Map}}#c(e){let t=lr(e),n=this.#t.get(t);if(n)return n;this.#n>262144&&this.#l();let r=this.#s(e);return this.#t.set(t,r),this.#n+=t.length+1,r}#l(){this.#t.clear(),this.#n=0,this.#r=void 0,this.#i=void 0}start(e){if(e){if(this.#i)return this.#i;let e=this.#o.state();return this.#o.add(e,this.#e,0,!0),this.#i=this.#s(this.#o.done(e))}if(this.#r)return this.#r;let t=this.#a.state();return this.#a.add(t,this.#e,0,!0),this.#r=this.#c(this.#a.done(t))}next(e,t){let n=t.charCodeAt(0),r=n<128?void 0:e.next.get(t);if(r)return r;let i=e===this.#i?this.#c(this.#o.step(e.state,t,0,!0)):this.#c(this.#a.step(e.state,t,1,!0));return n<128?(e.ascii||(e.ascii=Array(128),this.#n+=128),e.ascii[n]=i):e.next.set(t,i),this.#n++,i}};const dr=e=>{let t=[];for(let n=e;n.t!==`match`;n=n.next){if(n.t===`split`||n.t===`neg`)return;t.push(n)}return t},ei=(e,t,n,r)=>{let i=e.length-1;for(;i>=0&&e[i].t!==`star`;)i--;let a=0,o=n,s=-1,c=0;for(;o<r;){let n=e[a];if(n?.t===`star`){if(a===i){let t=r-(e.length-++a);if(t<o)return!1;o=t,s=-1;continue}s=a++,c=o;continue}let l=t[o];if(n&&(n.t===`any`||n.t===`lit`&&cn(n,l)||n.t===`class`&&n.re.test(l)))a++,o++;else{if(s===-1)return!1;a=s+1,o=++c}}for(;e[a]?.t===`star`;)a++;return a===e.length},ti=e=>{let t=0,n=0;for(let r of e){let[e,i]=ni(r);t+=e,n+=i}return[t,n]},ni=e=>{if(e.t===`star`)return[0,1/0];if(e.t!==`ext`)return[1,1];if(e.type===`!`)return[0,1/0];let t=e.alts.map(ti),n=Math.min(...t.map(e=>e[0])),r=Math.max(...t.map(e=>e[1])),i=r===0?0:1/0;return e.type===`@`?[n,r]:e.type===`?`?[0,r]:e.type===`*`?[0,i]:[n,i]},ri=(e,t,n)=>{for(let r=0;r<e.length;r++)if(!cn(e[r],t[n+r]))return!1;return!0},ii=/[/\ud800-\udfff]/,ai=/[\ud800-\udfff]/,O=e=>ai.test(e)?[...e]:e,oi=e=>{if(e.includes(`/`))throw Error(`can only match a single path portion, got: `+e)};var si=class{pattern;options;#e;#t;#n;#r;#i;#a=!1;#o;#s;#c=!1;#l=0;#u=1/0;#d=[];#f=[];#p;#m;#h=!1;#g;#_;constructor(e,t={}){if(e.includes(`/`))throw Error(`can only match a single path portion, got pattern: `+e);this.pattern=e,this.options=t;let{nocase:n=!1,noext:r=!1,normalize:i}=t;this.#_=i===!0?`NFC`:i||void 0;let a=/^[?*+@]\(\)$/.test(e),o=ln(e,n,r||a,this.#_,t.rangeMark),[s]=dn(o,un(o),0,o.length,!0);this.#_&&(s=er(s,this.#_));let[c,l]=index_min_tr(s,n);if(this.#e=c,this.#t=l,s.every(e=>e.t===`lit`))this.#i=s.map(e=>e.ch).join(``),this.#a=n;else{let e=e=>e.t===`lit`?n?{ch:e.ch,re:sn(e.ch)}:{ch:e.ch}:void 0;for(let t of s){let n=e(t);if(!n)break;this.#d.push(n)}for(let t=s.length-1;t>=0;t--){let n=e(s[t]);if(!n)break;this.#f.unshift(n)}this.#h=!!(this.#d.length||this.#f.length),n||(this.#p=this.#d.map(e=>e.ch).join(``),this.#m=this.#f.map(e=>e.ch).join(``)),this.#s=dr(this.#e)?.slice(this.#d.length,-this.#f.length||void 0),this.#c=!!this.#s?.every(e=>e.t===`star`||e.t===`any`);let[t,r]=ti(s);this.#l=t,this.#u=r}}test(e){return this.#_?(oi(e),this.#v(e.normalize(this.#_))):ii.test(e)?(oi(e),this.#v(e,[...e])):this.#v(e,e)}testUnchecked(e){return this.#v(this.#_?e.normalize(this.#_):e)}#v(e,t){if(this.#i!==void 0)return this.#a?(this.#o??=on(this.#i)).test(e):e===this.#i;let n=this.#l,r=this.#u;if(t===void 0){let i=e.length,a=i+1>>1;if(i<n||a>r)return!1;(a<n||i>r)&&(t=O(e))}if(t!==void 0&&(t.length<n||t.length>r))return!1;let i=this.#d.length;if(this.#h){if(this.#p!==void 0&&this.#m!==void 0){if(!e.startsWith(this.#p)||!e.endsWith(this.#m))return!1}else{t??=O(e);let n=t.length-this.#f.length;if(!ri(this.#d,t,0)||!ri(this.#f,t,n))return!1}}let a=!this.options.dot&&e.startsWith(`.`);if(this.#s){if(e===`.`||e===`..`||a&&!i)return!1;if(this.#c)return!0;t??=O(e);let n=t.length-this.#f.length;return ei(this.#s,t,i,n)}if(t??=O(e),ir=0,ar=Math.min(16*(t.length+1)*this.#t,4194304),e===`.`||e===`..`){this.#n??=sr(this.#t);let e=this.#r??=new cr(!0,!1,this.#n),n=e.state();e.add(n,this.#e,0,!0);let r=e.done(n);for(let n=0;n<t.length;n++)r=e.step(r,t[n],n,!0);return r.match}this.#n??=sr(this.#t);let o=this.#g??=new ur(this.#e,this.#n),s=o.start(a),c=t===e;for(let n=0;n<t.length;n++){if(s.dead)return!1;let r=c?e.charCodeAt(n):t[n].charCodeAt(0);s=s.ascii?.[r]??o.next(s,t[n])}return s.match}toString(){return nr(this.#e)}};const k=e=>{if(typeof e!=`string`)throw TypeError(`invalid pattern`);if(e.length>65536)throw TypeError(`pattern is too long`)},A=(e,{windowsPathsNoEscape:t=!1,magicalBraces:n=!1}={})=>{let r=n?t?e.replace(/[?*()[\]{}]/g,`[$&]`):e.replace(/[?*()[\]\\{}]/g,`\\$&`):t?e.replace(/[?*()[\]]/g,`[$&]`):e.replace(/[?*()[\]\\]/g,`\\$&`),i=r.charAt(0);return i===`#`?(t?`[#]`:`\\#`)+r.slice(1):i===`!`?(t?`@(!)`:`\\!`)+r.slice(1):r},j=(e,{windowsPathsNoEscape:t=!1,magicalBraces:n=!0}={})=>t&&e.startsWith(`@(!)`)?`!`+j(e.slice(4),{windowsPathsNoEscape:t,magicalBraces:n}):n?t?e.replace(/\[([^/\\])\]/g,`$1`):e.replace(/\\.|\[([^/\\])\]/g,(e,t)=>t??e).replace(/\\([^/])/g,`$1`):t?e.replace(/\[([^/\\{}])\]/g,`$1`):e.replace(/\\.|\[([^/\\{}])\]/g,(e,t)=>t??e).replace(/\\([^/{}])/g,`$1`),ci=1e5,M=e=>Number.isFinite(e)?e:void 0,li=`allowWindowsEscape`,N=(e,t,n)=>(k(t),!n?.nocomment&&t.charAt(0)===`#`?!1:ca(t,n).match(e));let P=/* @__PURE__ */ new Map,ui=/* @__PURE__ */ new Map,di=0,ea=0;const ta=4096,na=e=>{let t=0;for(let n of e.globSet)if((t+=n.length+1)>ta)return t;let n=0;for(let t of e.globParts){for(let e of t)n+=e.length+1;if(n>ta)return n}return e.pattern.length+Math.max(t,n)},ra=e=>e===void 0?0:e?2:1,ia=new Map(Object.keys({nobrace:0,nocomment:0,nonegate:0,noglobstar:0,noext:0,nonull:0,partial:0,dot:0,nocase:0,nocaseMagicOnly:0,magicalBraces:0,matchBase:0,flipNegate:0,preserveMultipleSlashes:0,windowsNoMagicRoot:0}).map((e,t)=>[e,24*3**t])),F=e=>JSON.stringify(oa(e),(e,t)=>typeof t==`string`?`s`+t:typeof t==`number`&&!Number.isFinite(t)?`n`+t:t),aa=e=>{let t=0,n=!1;for(let r in e){let i=e[r];switch(r){case`windowsPathsNoEscape`:i&&(n=!0);break;case li:i===!1&&(n=!0);break;case`platform`:{let n=i||I;if(n===I)break;if(n===`darwin`)t+=3;else if(n===`win32`)t+=6;else if(n===`linux`)t+=9;else return F(e);break}case`optimizationLevel`:if(i===void 0)break;t+=i>=2?1:i>=1?0:2;break;case`braceExpandMax`:if((M(i)??ci)!==ci)return F(e);break;case`maxGlobstarRecursion`:if((M(i)??200)!==200)return F(e);break;case`normalize`:if(i!==void 0)return F(e);break;default:t+=(ia.get(r)??0)*ra(i)}}return n?t+12:t},oa=e=>{let t=Object.create(null);for(let n in e)t[n]=e[n];return t},sa={},ca=(e,t)=>{t||=sa;let n=aa(t),r=P.get(n)?.get(e);if(r)return r;r=ui.get(n)?.get(e)??new U(e,oa(t));let i=na(r);if(i>ta)return r;(di>=256||ea+i>32768)&&(ui=P,P=/* @__PURE__ */ new Map,di=0,ea=0);let a=P.get(n);return a||P.set(n,a=/* @__PURE__ */ new Map),a.set(e,r),di++,ea+=i,r},I=typeof process==`object`&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:`posix`,la={win32:{sep:`\\`},posix:{sep:`/`}};N.sep=I===`win32`?la.win32.sep:la.posix.sep;const L=Symbol(`globstar **`);N.GLOBSTAR=L,N.filter=(e,t)=>{let n;return r=>(n??=ca(e,t)).match(r)};const R=(e,t={})=>Object.assign({},e,t);N.defaults=e=>{if(!e||typeof e!=`object`||!Object.keys(e).length)return N;let t=N;return Object.assign((n,r,i={})=>t(n,r,R(e,i)),{Minimatch:class extends t.Minimatch{constructor(t,n={}){super(t,R(e,n))}static defaults(n){return t.defaults(R(e,n)).Minimatch}},unescape:(n,r={})=>t.unescape(n,R(e,r)),escape:(n,r={})=>t.escape(n,R(e,r)),filter:(n,r={})=>t.filter(n,R(e,r)),defaults:n=>t.defaults(R(e,n)),braceExpand:(n,r={})=>t.braceExpand(n,R(e,r)),match:(n,r,i={})=>t.match(n,r,R(e,i)),sep:t.sep,GLOBSTAR:L})};const ua=(e,t={})=>{if(k(e),t.nobrace||!/\{(?:(?!\{).)*\}/.test(e))return[e];let n=e.replace(/\\\\/g,`\\\\\\\\`);return(t.windowsPathsNoEscape||t[li]===!1)&&(n=n.replace(/\[([{}])\]/g,`[\\$1]`)),nt(n,{max:M(t.braceExpandMax)})};N.braceExpand=ua;const da=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,eo=(e,t)=>{let n=[];for(let r=0;r<e.length;r++){let i=e.charAt(r);if(i===`\\`)r++;else if(i===t){if(n.some(e=>e!==`@`&&e!==`?`))return!0}else e.charAt(r+1)===`(`&&`!?+*@`.includes(i)?(n.push(i),r++):i===`)`&&n.pop()}return!1};N.match=(e,t,n={})=>{let r=new U(t,n);return e=e.filter(e=>r.match(e)),r.options.nonull&&!e.length&&e.push(t),e};const to=/[?*]|[+@!]\(.*?\)|\[|\]/,no=(e,t)=>{let n=t+1;(e.charAt(n)===`!`||e.charAt(n)===`^`)&&n++;let r=!1;for(;n<e.length;n++){let t=e.charAt(n);if(t===`]`&&r)return n;r=!0,t===`\\`&&n++}return-1},ro=(e,t)=>{if(!t&&(e===`+()`||e===`@()`))return e;let n=``;for(let r=0;r<e.length;r++){let i=e.charAt(r);if(i===`\\`)n+=e.charAt(++r)||i;else if(i===`*`||i===`?`)return;else if(i===`[`){let t=no(e,r);if(t===-1){n+=i;continue}let a=e.slice(r+1,t);if(a.startsWith(`\\`)&&(a=a.slice(1)),[...a].length!==1||`!^`.includes(e.charAt(r+1)))return;n+=a,r=t}else if(!t&&`+@!`.includes(i)&&e.charAt(r+1)===`(`&&e.includes(`)`,r+2))return;else n+=i}return n},io=e=>{let t=0;for(let n=0;n<e.length-1;n++){let r=e.charAt(n);r===`\\`?n++:`+@!?*`.includes(r)&&e.charAt(n+1)===`(`&&(t++,n++)}return t},ao=e=>{if(io(e)>256)throw TypeError(`pattern has too many extglobs`)},oo=e=>{if(/^[?*+@]\(\)$/.test(e)||e.includes(`[:`))return!1;let t=0;for(let n=0;n<e.length;n++){let r=e.charAt(n);if(r===`\\`){if(++n===e.length)return!1}else if(r===`[`){let t=no(e,n);if(t===-1)return!1;n=t}else if(`+@!?*`.includes(r)&&e.charAt(n+1)===`(`)t++,n++;else if(r===`)`){if(!t--)return!1}else if(r===`|`&&!t)return!1}return!t};let so,co;const z=(e,t)=>typeof e==`string`?t===e:t!==``&&e.testUnchecked(t),lo=(e,t,n,r,i)=>z(e,t)?n:r!==void 0&&z(e,r)?i:-1,uo=e=>e===`.`||e===`..`,es=e=>typeof e==`string`&&/^[a-z]:$/i.test(e),B=e=>typeof e==`string`&&/^unc$/i.test(e),ts=e=>{if(e[0]!==``||e[1]!==``)return-1;let t=e[2]===`?`?B(e[3])?4:-1:2,n=e[t],r=e[t+1];return t!==-1&&n!==void 0&&n!==``&&n!==L&&r!==void 0&&r!==``&&r!==L?t:-1},ns=(e,t)=>!uo(e)&&(t||!e.startsWith(`.`)),V=(e,t,n,r,i)=>{for(let a=t;a<n;){if(e.charCodeAt(a)===46){if(!r)return!0;let t=e.charCodeAt(a+1)===46?a+2:a+1;if(t>=n||H(e.charCodeAt(t),i))return!0}let t=rs(e,a,i);if(t===-1)return!1;for(a=t+1;a<n&&H(e.charCodeAt(a),i);)a++}return!1},H=(e,t)=>t===`/`?e===47:t===`\\`?e===92:e===47||e===92,rs=(e,t,n)=>{if(n!==`both`)return e.indexOf(n,t);let r=e.indexOf(`/`,t),i=e.indexOf(`\\`,t);return r===-1?i:i===-1?r:Math.min(r,i)},is=(e,t,n)=>n===`both`?Math.max(e.lastIndexOf(`/`,t),e.lastIndexOf(`\\`,t)):e.lastIndexOf(n,t),as={};var U=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#e;#t;#n;#r;#i=[];#a=[];#o=[];#s=/* @__PURE__ */ new Map;#c=!1;#l;#u=/* @__PURE__ */ new WeakMap;constructor(e,t={}){k(e),t||={},this.options=t,this.maxGlobstarRecursion=M(t.maxGlobstarRecursion)??200,this.pattern=e,this.platform=t.platform||I,this.isWindows=this.platform===`win32`,this.windowsPathsNoEscape=!!t.windowsPathsNoEscape||t[li]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,`/`)),this.preserveMultipleSlashes=!!t.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!t.nonegate,this.comment=!1,this.empty=!1,this.partial=!!t.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=t.windowsNoMagicRoot===void 0?!!(this.isWindows&&this.nocase):t.windowsNoMagicRoot,this.globSet=[],this.globParts=[],this.set=[],this.#e=!this.preserveMultipleSlashes,this.#n=(t.optimizationLevel??1)>=2;let n=t.normalize;this.#r=n===!0?`NFC`:n||void 0,this.make();let r=this.set.map(e=>this.#f(e));this.#o=this.set.map((e,t)=>this.#e&&e.length-1>r[t]),this.#i=this.set.map((e,t)=>{let n=this.#o[t]?e.length-1:e.length,i=e.slice(r[t]+1,n).filter(e=>typeof e==`string`&&!!e);return[...new Set(i)]}),this.#t=this.#i.some(e=>e.length),this.#a=this.set.map((e,n)=>{let[i,a,o]=e;if(this.#o[n]&&e.length===2&&i===L&&a!==L)return`tail`;if(this.#o[n]&&t.matchBase&&e.length===1&&i!==L&&i!==``)return`base`;if(this.#e&&r[n]===-1){if(e.length===3&&i===L&&o===L&&a!==L&&a!==``&&this.maxGlobstarRecursion>0)return`mid`;if(e.length===2&&a===L&&i!==L&&i!==``)return`head`}})}#d(e){return this.#r?e.normalize(this.#r):e}#f(e){if(!this.isWindows)return-1;if(es(e[0]))return 0;if(e[0]===``&&e[1]===``&&e[2]===`?`&&es(e[3]))return 3;let t=ts(e);return t===-1?-1:t+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return!0;for(let e of this.set)for(let t of e)if(typeof t!=`string`)return!0;return!1}make(){let e=this.pattern,t=this.options;if(!t.nocomment&&e.charAt(0)===`#`){this.comment=!0;return}if(!e){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#T())];let n=this.globSet.map(e=>this.#E(e));this.globParts=this.preprocess(n),this.#c=!0;let r=this.globParts.map((e,t,n)=>{if(this.isWindows&&this.windowsNoMagicRoot){let t=e[2]===`?`&&B(e[3])?6:4,n=e[0]===``&&e[1]===``&&(e[2]===`?`||!to.test(e[2]))&&e.slice(3,t).every(e=>!to.test(e)),r=/^[a-z]:/i.test(e[0]);if(n)return[...e.slice(0,t).map(e=>this.#d(e)),...e.slice(t).map(e=>this.parse(e))];if(r)return[this.#d(e[0]),...e.slice(1).map(e=>this.parse(e))]}return e.map(e=>this.parse(e))});if(this.set=r.filter(e=>e.indexOf(!1)===-1),this.isWindows)for(let e=0;e<this.set.length;e++){let t=this.set[e];t[0]===``&&t[1]===``&&this.globParts[e][2]===`?`&&(es(t[3])||B(this.globParts[e][3]))&&(B(this.globParts[e][3])&&(t[3]=`UNC`),t[2]=`?`)}t.noext||this.mergeRows(),this.#c=!1,this.set.forEach((e,t)=>{for(let n=0;n<e.length;n++)e[n]===as&&(e[n]=this.parse(this.globParts[t][n]))})}mergeRows(){let e=!0;for(;e;){if(e=!1,this.set.length<2)return;let t=this.#p(),n=Math.max(0,...this.set.map(e=>e.length));for(let r=0;r<n;r++){let n=/* @__PURE__ */ new Map,i=this.set.length+1;this.set.forEach((e,a)=>{if(!(e[r]instanceof si||e[r]===as)||!oo(this.globParts[a][r]))return;let{pre:o,suf:s}=t[a],c=o[r]*i+s[r+1],l=n.get(c);l?l.push(a):n.set(c,[a])});let a=/* @__PURE__ */ new Set;for(let e of n.values()){if(e.length<2)continue;let[t,...n]=e,i=`@(${e.map(e=>this.globParts[e][r]).join(`|`)})`;if(!(io(i)>256)){this.globParts[t][r]=i,this.set[t][r]=this.parse(i);for(let e of n)a.add(e)}}if(a.size){if(e=!0,this.set=this.set.filter((e,t)=>!a.has(t)),this.globParts=this.globParts.filter((e,t)=>!a.has(t)),this.set.length<2)return;t=this.#p()}}}}#p(){let e=/* @__PURE__ */ new Map,t=this.globParts.map(t=>t.map(t=>{let n=e.get(t);return n===void 0&&e.set(t,n=e.size),n})),n=e.size,r=Math.max(0,...t.map(e=>e.length)),i=t.map(e=>({pre:[0],suf:Array(e.length+1).fill(0)}));for(let e=0;e<r;e++){let r=/* @__PURE__ */ new Map;t.forEach((t,a)=>{if(e>=t.length)return;let{pre:o}=i[a],s=o[e]*n+t[e],c=r.get(s);c===void 0&&r.set(s,c=r.size+1),o.push(c)})}for(let e=r-1;e>=0;e--){let r=/* @__PURE__ */ new Map;t.forEach((t,a)=>{if(e>=t.length)return;let{suf:o}=i[a],s=o[e+1]*n+t[e],c=r.get(s);c===void 0&&r.set(s,c=r.size+1),o[e]=c})}return i}preprocess(e){if(this.options.noglobstar)for(let t of e)for(let e=0;e<t.length;e++)t[e]===`**`&&(t[e]=`*`);let{optimizationLevel:t=1}=this.options;return t>=2?(e=this.firstPhasePreProcess(e),e=this.secondPhasePreProcess(e)):e=t>=1?this.levelOneOptimize(e):this.adjascentGlobstarOptimize(e),e}adjascentGlobstarOptimize(e){return e.map(e=>{let t=-1;for(;(t=e.indexOf(`**`,t+1))!==-1;){let n=t;for(;e[n+1]===`**`;)n++;n!==t&&e.splice(t,n-t)}return e})}levelOneOptimize(e){return e.map(e=>{let t=this.#f(e)+1;return(e=e.reduce((e,n)=>{let r=e[e.length-1];return n===`**`&&r===`**`?e:n===`..`&&e.length>t&&r&&r!==`..`&&r!==`.`&&r!==`**`?(e.pop(),e):(e.push(n),e)},[])).length===0?[``]:e})}#m(e){let t=!this.isWindows||!e.includes(`\\`)?`/`:e.includes(`/`)?`both`:`\\`,n=this.#e?0:-1,r=``,i=0,a,o=0,s=!!this.options.dot;e:for(let c=0;c<this.set.length;c++){let l=this.set[c],u=l[l.length-1],d=n!==-1&&this.#o[c]&&u!==L;if(d&&n===0){let s=is(e,e.length,t);if(i=s+1,(r=e.slice(i))===``&&s>=0){let n=s;for(;n>0&&H(e.charCodeAt(n-1),t);)n--;o=n===0?0:is(e,n-1,t)+1,a=e.slice(o,n)}let c=this.#n&&(uo(r)||r===``&&a!==void 0&&uo(a));n=c?-1:1,d=!c}let f=-1;if(d&&typeof u==`string`&&(f=lo(u,r,i,a,o))===-1)continue;if(this.#t){for(let t of this.#i[c])if(!e.includes(t))continue e}if(d&&typeof u==`object`&&(f=lo(u,r,i,a,o))===-1)continue;let p=this.#a[c];if(p===`base`&&d)return`yes`;if(p===`tail`&&d){if(this.#n&&V(e,0,f,!0,t))return`maybe`;if(!V(e,0,f,s,t))return`yes`}else if(p===`mid`||p===`head`){let n=this.#g(e,l,p===`head`,s,t);if(n!==`no`)return n}else return`maybe`}return`no`}#h(e,t,n){let r=!!this.options.dot,i=e.length;if(n===`head`){if(i<2||!z(t[0],e[0]))return!1;for(let t=1;t<i;t++)if(!ns(e[t],r))return!1;return!0}let a=t[1];if(n===`tail`){let t=i-1;if(!z(a,e[t])&&(e[t]!==``||i===1||!z(a,e[--t])))return!1;for(let n=0;n<t;n++)if(!ns(e[n],r))return!1;return!0}for(let t=0;t<i;t++){if(z(a,e[t])&&t+1<i){let n=t+1;for(;n<i&&ns(e[n],r);)n++;if(n===i)return!0}if(!ns(e[t],r))return!1}return!1}#g(e,t,n,r,i){if(this.#n&&V(e,0,e.length,!0,i))return`maybe`;let a=t[+!n],o=0;for(let t=rs(e,o,i);t!==-1;t=rs(e,o,i)){let s=t+1;for(;s<e.length&&H(e.charCodeAt(s),i);)s++;if((typeof a==`string`?t-o===a.length&&e.startsWith(a,o):t>o&&a.testUnchecked(e.slice(o,t)))&&!V(e,s,e.length,r,i))return`yes`;if(n||V(e,o,s,r,i))return`no`;o=s}return`no`}#_(e){let t=so;return t?.f===e&&t.isWindows===this.isWindows&&t.preserveMultipleSlashes===this.preserveMultipleSlashes&&t.normalize===this.#r?t:void 0}#v(e){let{isWindows:t,preserveMultipleSlashes:n}=this,r=this.#E(t?e.split(`\\`).join(`/`):e),i=this.#r;return i&&(r=r.map(e=>e.normalize(i))),so={f:e,isWindows:t,preserveMultipleSlashes:n,normalize:i,parts:r}}#y(e){let t=[...e],n=!1;do{if(n=!1,!this.preserveMultipleSlashes){for(let e=1;e<t.length-1;e++){let r=t[e];e===1&&r===``&&t[0]===``||r!==`.`&&r!==``||(n=!0,t.splice(e,1),e--)}t[0]===`.`&&t.length===2&&(t[1]===`.`||t[1]===``)&&(n=!0,t.pop())}let e=this.#f(t)+1,r=e;for(;(r=t.indexOf(`..`,r+1))!==-1;){let i=t[r-1];i&&i!==`.`&&i!==`..`&&i!==`**`&&(n=!0,t.splice(r-1,2),r=Math.max(r-2,e))}}while(n);return t.length===0?[``]:t}firstPhasePreProcess(e){let t=M(this.options.braceExpandMax)??ci,n=0,r=!1;do{r=!1;for(let i of e){let a=-1;for(;(a=i.indexOf(`**`,a+1))!==-1;){let o=a;for(;i[o+1]===`**`;)o++;o>a&&i.splice(a+1,o-a);let s=i[a+1],c=i[a+2],l=i[a+3];if(s!==`..`||!c||c===`.`||c===`..`||!l||l===`.`||l===`..`)continue;let u=i.length-1;if(e.length>=t||n+u>1e6)throw RangeError(`optimizationLevel 2: too many patterns from '**/..'`);r=!0,i.splice(a,1);let d=i.slice(0);d[a]=`**`,n+=u,e.push(d),a--}if(!this.preserveMultipleSlashes){for(let e=1;e<i.length-1;e++){let t=i[e];e===1&&t===``&&i[0]===``||t!==`.`&&t!==``||(r=!0,i.splice(e,1),e--)}i[0]===`.`&&i.length===2&&(i[1]===`.`||i[1]===``)&&(r=!0,i.pop())}let o=this.#f(i)+1,s=o;for(;(s=i.indexOf(`..`,s+1))!==-1;){let e=i[s-1];if(e&&e!==`.`&&e!==`..`&&e!==`**`){r=!0;let e=s===1&&i[s+1]===`**`?[`.`]:[];i.splice(s-1,2,...e),i.length===0&&i.push(``),s=Math.max(s-2,o)}}}}while(r);return e}secondPhasePreProcess(e){let t=/* @__PURE__ */ new Set,n=e.filter(e=>{let n=e.join(`/`);return!t.has(n)&&(t.add(n),!0)}),r=/* @__PURE__ */ new Map;for(let e of n){let t=[];for(let n=0;n<e.length;n++)e[n]===`*`&&t.push(n);t.length&&r.set(t.join(`,`),t)}if(!r.size||n.length*r.size>1e5)return n;let{dot:i}=this.options;return n.filter(e=>{for(let n of r.values()){if(n[n.length-1]>=e.length)continue;let r=[...e],a=!0,o=!1;for(let t of n){let n=e[t];if(n!==`*`){if(!n||n===`**`||!i&&n.startsWith(`.`)){a=!1;break}r[t]=`*`,o=!0}}if(a&&o&&t.has(r.join(`/`)))return!1}return!0})}parseNegate(){if(this.nonegate)return;let e=this.pattern,t=!1,n=0;for(let r=0;r<e.length&&e.charAt(r)===`!`;r++)t=!t,n++;n&&(this.pattern=e.slice(n)),this.negate=t}#b(e,t,n,r){let i=0,a=0,o=this.isWindows?ts(t):-1,s=o===-1?-1:ts(n);if(s!==-1){let e=n[s],r=n[s+1];typeof e!=`string`||typeof r!=`string`?(i=o,a=s):t[o].toLowerCase()===e.toLowerCase()&&t[o+1].toLowerCase()===r.toLowerCase()&&(i=o+2,a=s+2)}else if(this.isWindows){let t=typeof e[0]==`string`&&/^[a-z]:$/i.test(e[0]),r=!t&&e[0]===``&&e[1]===``&&e[2]===`?`&&/^[a-z]:$/i.test(e[3]),o=typeof n[0]==`string`&&/^[a-z]:$/i.test(n[0]),s=!o&&n[0]===``&&n[1]===``&&n[2]===`?`&&typeof n[3]==`string`&&/^[a-z]:$/i.test(n[3]),c=r?3:t?0:void 0,l=s?3:o?0:void 0;if(typeof c==`number`&&typeof l==`number`){let[t,r]=[e[c],n[l]];t.toLowerCase()===r.toLowerCase()&&(a=l+1,i=c+1)}}return e=t,n.includes(L)?this.#x(e,n,r,i,a):this.#w(e,n,r,i,a)}#x(e,t,n,r,i){let{head:a,body:o,tail:s,segments:c}=this.#S(t,n,i);if(a.length){let t=r+a.length;if(!this.#w(e,a,n,r,0,t))return!1;r+=a.length,i+=a.length}let l=0;if(s.length){if(s.length+r>e.length)return!1;let t=e.length-s.length;if(this.#w(e,s,n,t,0))l=s.length;else{if(e[e.length-1]!==``||r+s.length===e.length||(t--,!this.#w(e,s,n,t,0)))return!1;l=s.length+1}}if(!o.length){let t=!!l;for(let n=r;n<e.length-l;n++){let r=String(e[n]);if(t=!0,r===`.`||r===`..`||!this.options.dot&&r.startsWith(`.`))return!1}return n||t}return!!this.#C(e,c,e.length-l,r,0,n,0,!!l,Array(c.length).fill(-1))}#S(e,t,n){let r=this.#u.get(e);r||(r=[],this.#u.set(e,r));let i=n*2+ +!!t,a=r[i];if(a)return a;let o=e.indexOf(L,n),s=e.lastIndexOf(L),c=e.slice(n,o),l=e.slice(o+1,t?void 0:s),u=t?[]:e.slice(s+1),d=[[[],0]],f=d[0],p=0,m=[0];for(let e of l)e===L?(m.push(p),f=[[],0],d.push(f)):(f[0].push(e),p++);d.forEach((e,t)=>{e[1]=p-m[t]});let h={head:c,body:l,tail:u,segments:d};return r[i]=h,h}#C(e,t,n,r,i,a,o,s,c){let l=t[i];if(!l){if(a)return r>=n||r===n-1&&e[r]===``;for(let t=r;t<n;t++){s=!0;let n=e[t];if(n===`.`||n===`..`||!this.options.dot&&n.startsWith(`.`))return!1}return s}let[u,d]=l,f=a?n:n-d;for(;r<=f;){if(r<=c[i])return!1;if(c[i]=r,this.#w(e,u,a,r,0,r+u.length)&&o<this.maxGlobstarRecursion){let l=this.#C(e,t,n,r+u.length,i+1,a,o+1,s,c);if(l!==!1)return l}if(r===f)break;let l=e[r];if(l===`.`||l===`..`||!this.options.dot&&l.startsWith(`.`))return!1;r++}return a||null}#w(e,t,n,r,i,a=e.length){let o,s,c,l;for(o=r,s=i,l=Math.min(a,e.length),c=t.length;o<l&&s<c;o++,s++){let n=t[s],r=e[o];if(n===!1||n===L||!z(n,r))return!1}if(o===l&&s===c)return!0;if(o===l)return n;if(s===c)return o===l-1&&e[o]===``;throw Error(`wtf?`)}braceExpand(){return ua(this.pattern,this.options)}#T(){let{pattern:e}=this;if(this.options.nobrace)return this.braceExpand();let t=57344;for(;e.includes(String.fromCharCode(t));)if(++t>63743)return this.braceExpand();let n=String.fromCharCode(t),r=!1,i=e.replace(da,(e,t,i)=>{let a=Number(t),o=Number(i);return!Number.isSafeInteger(a)||!Number.isSafeInteger(o)||Math.abs(a-o)+1<100?e:(r=!0,`${n}${t}..${i}${n}`)});if(!r)return this.braceExpand();let a=ua(i,this.options);for(let e of a)for(let t of e.split(`/`)){let e=t.indexOf(`[`);if(e!==-1&&e<t.lastIndexOf(n)||!this.options.noext&&eo(t,n))return this.braceExpand()}return this.#l=n,a}parse(e){k(e);let t=this.options;if(e===`**`)return L;if(e===``)return``;let{nocase:n,nocaseMagicOnly:r,noext:i=!1,dot:a,normalize:o}=t,s=this.#l,c=s&&e.includes(s)?void 0:ro(e,i);if(c!==void 0&&(!n||r||e.toUpperCase()===e.toLowerCase()))return this.#d(c);if(this.#c)return as;let l=this.#s.get(e);return l||(i||ao(e),l=new si(e,{nocase:n,noext:i,dot:a,normalize:o,...s&&{rangeMark:s}}),this.#s.set(e,l)),l}#E(e){return this.preserveMultipleSlashes?e.split(`/`):this.isWindows&&/^\/\/[^/]+/.test(e)?[``,...e.split(/\/+/)]:e.split(/\/+/)}match(e,t=this.partial){if(this.comment)return!1;if(this.empty)return e===``;if(e===`/`&&t)return!0;let n=this.options,r=this.#_(e);if(!r){if(!t&&!this.#r&&(this.#e||this.#t)&&co!==e){co=e;let t=this.#m(e);if(t===`no`)return!n.flipNegate&&this.negate;if(t===`yes`)return n.flipNegate?!0:!this.negate}r=this.#v(e)}let i=r.parts,a=this.#n?r.resolved??=this.#y(i):i,o=this.set,s=i[i.length-1];if(!s)for(let e=i.length-2;!s&&e>=0;e--)s=i[e];for(let e=0;e<o.length;e++){let r=o[e],c=t?void 0:this.#a[e];if(c===`base`?z(r[0],s):c?this.#h(a,r,c):n.matchBase&&r.length===1?this.#b([s],[s],r,t):this.#b(i,a,r,t))return n.flipNegate?!0:!this.negate}return!n.flipNegate&&this.negate}static defaults(e){return N.defaults(e).Minimatch}};N.Minimatch=U,N.escape=A,N.unescape=j;const index_min_os=__WEBPACK_EXTERNAL_MODULE_fs_realpathSync__.native,W={lstatSync:__WEBPACK_EXTERNAL_MODULE_fs_lstatSync__,readdir:__WEBPACK_EXTERNAL_MODULE_fs_readdir__,readdirSync:__WEBPACK_EXTERNAL_MODULE_fs_readdirSync__,readlinkSync:__WEBPACK_EXTERNAL_MODULE_fs_readlinkSync__,realpathSync:index_min_os,promises:{lstat:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_lstat__,readdir:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readdir__,readlink:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readlink__,realpath:__WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_realpath__}},ss=e=>!e||e===W||e===external_node_fs_namespaceObject?W:{...W,...e,promises:{...W.promises,...e.promises}},cs=/^\\\\\?\\([a-z]:)\\?$/i,ls=/^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i,us=/^(\\\\[^\\?]+\\[^\\]+)\\?$/,ds=e=>{let t=e.includes(`/`)?e.replace(/\//g,`\\`):e;return t.startsWith(`\\\\`)?t.replace(cs,`$1\\`).replace(ls,`\\\\$1\\`).replace(us,`$1\\`):t},ec=/^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i,tc=/^[\\/]{2}\?[\\/](?=[a-z]:)/i,nc=/^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i,rc=/[\\/]/,ic=/^[a-z]:(?:$|[^\\/])/i,G=e=>e.isFile()?8:e.isDirectory()?4:e.isSymbolicLink()?10:e.isCharacterDevice()?2:e.isBlockDevice()?6:e.isSocket()?12:+!!e.isFIFO(),ac=/[^\x00-\x7f]/,K=e=>ac.test(e)?e.normalize(`NFKD`):e,q=e=>K(e.toLowerCase()),oc=(e,t,n)=>{e.size>=256&&e.clear(),e.set(t,n)};var sc=class{max;gen=1;young=[];old=[];constructor(e=16384){this.max=e}};const cc=()=>Object.assign([],{provisional:0}),lc=Symbol(`PathScurry setAsCwd`),uc=Symbol(`PathScurry makeEntry`);var J=class{name;parent;isCWD=!1;#e;#t;get dev(){return this.#t?.dev}get mode(){return this.#t?.mode}get nlink(){return this.#t?.nlink}get uid(){return this.#t?.uid}get gid(){return this.#t?.gid}get rdev(){return this.#t?.rdev}get blksize(){return this.#t?.blksize}get ino(){return this.#t?.ino}get size(){return this.#t?.size}get blocks(){return this.#t?.blocks}get atimeMs(){return this.#t?.atimeMs}get mtimeMs(){return this.#t?.mtimeMs}get ctimeMs(){return this.#t?.ctimeMs}get birthtimeMs(){return this.#t?.birthtimeMs}get atime(){return this.#t?.atime}get mtime(){return this.#t?.mtime}get ctime(){return this.#t?.ctime}get birthtime(){return this.#t?.birthtime}#n;#r;#i;#a;#o;#s;#c;#l;#u=0;#d;#f;get parentPath(){return(this.parent||this).fullpath()}get path(){return this.parentPath}constructor(e,t,n,r){this.name=e,this.#c=t&1023,this.#i=r,#e in n?(this.parent=n,this.#e=n.#e):this.#e={root:this,roots:n.roots,nocase:n.nocase,children:n.children,fs:n.fs},this.#n=this.#e.nocase?q(e):K(e)}get root(){return this.#e.root}get roots(){return this.#e.roots}get nocase(){return this.#e.nocase}get fs(){return this.#e.fs}depth(){return this.#r===void 0?this.#r=this.parent?this.parent.depth()+1:0:this.#r}resolve(e){if(!e)return this;let t=this.getRootString(e),n=e.substring(t.length).split(this.splitSep);return t?this.getRoot(t).#p(n):this.#p(n)}#p(e){let t=this;for(let n of e)t=t.child(n);return t}children(){let e=this.#m();return e.holes&&this.#_(e),e}#m(){let e=this.#l;if(e)return this.#u!==this.#e.children.gen&&this.#h(),e;let t=[];return t.provisional=0,this.#l=t,this.#c&=-17,this.#h(),t}#h(){let e=this.#e.children;if(this.#u=e.gen,e.young.push(this)>e.max){for(let t of e.old)t.#u!==e.gen&&(t.#l=void 0);e.old=e.young,e.young=[],e.gen++}}child(e,t){if(e===``||e===`.`)return this;if(e===`..`)return this.parent||this;let n=this.children(),r=this.#e.nocase?q(e):K(e),i=n.index;if(!i&&n.length>=16){i=n.index=/* @__PURE__ */ new Map;for(let e of n)i.set(e.#n,e)}if(i){let e=i.get(r);if(e)return e}else for(let e of n)if(e.#n===r)return e;let a=this.parent?this.sep:``,o=this.#i?this.#i+a+e:void 0,s=this.newChild(e,0,o);return t&&(s.#o=t.relative,s.#s=t.relativePosix),this.canReaddir()||(s.#c|=128),n.push(s),i?.set(r,s),s}relative(){if(this.isCWD)return``;if(this.#o!==void 0)return this.#o;let e=this.name,t=this.parent;if(!t)return this.#o=this.name;let n=t.relative();return n+(!n||!t.parent?``:this.sep)+e}relativePosix(){if(this.sep===`/`)return this.relative();if(this.isCWD)return``;if(this.#s!==void 0)return this.#s;let e=this.name,t=this.parent;if(!t)return this.#s=this.fullpathPosix();let n=t.relativePosix();return n+(!n||!t.parent?``:`/`)+e}fullpath(){if(this.#i!==void 0)return this.#i;let e=this.name,t=this.parent;if(!t)return this.#i=this.name;let n=t.fullpath()+(t.parent?this.sep:``)+e;return this.#i=n}fullpathPosix(){if(this.#a!==void 0)return this.#a;if(this.sep===`/`)return this.#a=this.fullpath();if(!this.parent){let e=this.fullpath().replace(/\\/g,`/`);return this.#a=/^[a-z]:\//i.test(e)?`//?/${e}`:e}let e=this.parent,t=e.fullpathPosix(),n=t+(!t||!e.parent?``:`/`)+this.name;return this.#a=n}isUnknown(){return!(this.#c&15)}isType(e){return this[`is${e}`]()}getType(){return this.isUnknown()?`Unknown`:this.isDirectory()?`Directory`:this.isFile()?`File`:this.isSymbolicLink()?`SymbolicLink`:this.isFIFO()?`FIFO`:this.isCharacterDevice()?`CharacterDevice`:this.isBlockDevice()?`BlockDevice`:this.isSocket()?`Socket`:`Unknown`}isFile(){return(this.#c&15)==8}isDirectory(){return(this.#c&15)==4}isCharacterDevice(){return(this.#c&15)==2}isBlockDevice(){return(this.#c&15)==6}isFIFO(){return(this.#c&15)==1}isSocket(){return(this.#c&15)==12}isSymbolicLink(){return(this.#c&10)==10}lstatCached(){return this.#c&32?this:void 0}readlinkCached(){return this.#d}realpathCached(){return this.#f}readdirCached(){return this.#g(this.children())}#g(e){return e.holes&&this.#_(e),e.slice(0,e.provisional)}#_(e){let t=e.names.length;for(let n=0;n<t;n++)e[n]||this[uc](e,n)}[uc](e,t){let n=this.#v(e.names[t],e.types[t]);return e[t]=n,e.holes--,n}#v(e,t){let n=this.newChild(e,t);return t!==4&&t!==10&&t!==0&&(n.#c|=64),n}#y(e){let t=e.provisional;if(e.names?.length!==t){let n=e.names=Array(t),r=e.types=Array(t);for(let i=0;i<t;i++){let t=e[i];n[i]=t.name,r[i]=t.#c&15}e.holes=0}return new dc(this,e,this.#e.nocase)}canReadlink(){if(this.#d)return!0;if(!this.parent)return!1;let e=this.#c&15;return!(e!==0&&e!==10||this.#c&256||this.#c&128)}calledReaddir(){return!!(this.#c&16)}isENOENT(){return!!(this.#c&128)}isNamed(e){return this.#e.nocase?this.#n===q(e):this.#n===K(e)}async readlink(){let e=this.#d;if(e)return e;if(this.canReadlink()&&this.parent)try{let e=await this.#e.fs.promises.readlink(this.fullpath()),t=(await this.parent.realpath())?.resolve(e);if(t)return this.#d=t}catch(e){this.#D(e.code)}}readlinkSync(){let e=this.#d;if(e)return e;if(this.canReadlink()&&this.parent)try{let e=this.#e.fs.readlinkSync(this.fullpath()),t=this.parent.realpathSync()?.resolve(e);if(t)return this.#d=t}catch(e){this.#D(e.code)}}#b(e){this.#c|=16;for(let t=e.provisional;t<e.length;t++){let n=e[t];n&&n.#x()}}#x(){this.#c&128||(this.#c=(this.#c|128)&-16,this.#S())}#S(){let e=this.children();e.provisional=0;for(let t of e)t.#x()}#C(){this.#c|=512,this.#w()}#w(){if(this.#c&64)return;let e=this.#c;(e&15)==4&&(e&=-16),this.#c=e|64,this.#S()}#T(e=``){e===`ENOTDIR`||e===`EPERM`?this.#w():e===`ENOENT`?this.#x():this.children().provisional=0}#E(e=``){e===`ENOTDIR`?this.parent.#w():e===`ENOENT`&&this.#x()}#D(e=``){let t=this.#c;t|=256,e===`ENOENT`&&(t|=128),(e===`EINVAL`||e===`UNKNOWN`)&&(t&=-16),this.#c=t,e===`ENOTDIR`&&this.parent&&this.parent.#w()}#O(e,t){if(!t.provisional){if(t.provisional<t.length)this.#k(e,t);else for(let n of e)this.#A(n,t);this.#b(t)}}#k(e,t){let n=/* @__PURE__ */ new Map;for(let e=t.provisional;e<t.length;e++){let r=t[e];n.set(r.#n,r)}t.length=t.provisional;for(let r of e){let e=this.#e.nocase?q(r.name):K(r.name),i=n.get(e);i?(n.delete(e),i.#c=i.#c&-16|G(r),i.name=r.name,t.provisional=t.push(i)):this.#A(r,t)}for(let e of n.values())t.push(e)}#A(e,t){let n=this.#v(e.name,G(e));t.provisional=t.push(n),t.index?.set(n.#n,n)}#j(e,t){if(t.length)return this.#O(e,t);let n=e.length,r=t.names=Array(n),i=t.types=Array(n);for(let t=0;t<n;t++){let n=e[t];r[t]=n.name,i[t]=G(n)}t.length=t.provisional=t.holes=n,this.#b(t)}async lstat(){if(!(this.#c&128))try{return this.#M(await this.#e.fs.promises.lstat(this.fullpath())),this}catch(e){this.#E(e.code)}}lstatSync(){if(!(this.#c&128))try{return this.#M(this.#e.fs.lstatSync(this.fullpath())),this}catch(e){this.#E(e.code)}}#M(e){this.#t=e;let t=G(e);this.#c=this.#c&-16|t|32,t!==0&&t!==4&&t!==10&&(this.#c|=64)}#N;#P(e){let t=this.#N;this.#N=void 0;for(let n of t)n(e)}readdirCB(e,t=!1){this.#F(t=>e(null,this.#g(t)),t,!1)}readdirLazyCB(e,t=!1){this.#F(t=>e(this.#y(t)),t,!0)}#F(e,t,n){let r=this.canReaddir(),i=r?this.#m():cc();if(!r||this.calledReaddir()){t?e(i):queueMicrotask(()=>e(i));return}if(this.#N){this.#N.push(e);return}this.#N=[e];let a=this.fullpath();this.#e.fs.readdir(a,{withFileTypes:!0},(e,t)=>{e?(this.#T(e.code),i.provisional=0):n?this.#j(t,i):this.#O(t,i),this.#P(i)})}#I;async readdir(){if(!this.canReaddir())return[];let e=this.children();if(this.calledReaddir())return this.#g(e);let t=this.fullpath();if(this.#I)await this.#I;else{let n=()=>{};this.#I=new Promise(e=>n=e);try{this.#O(await this.#e.fs.promises.readdir(t,{withFileTypes:!0}),e)}catch(t){this.#T(t.code),e.provisional=0}this.#I=void 0,n()}return this.#g(e)}readdirSync(){if(!this.canReaddir())return[];let e=this.children();if(this.calledReaddir())return this.#g(e);let t=this.fullpath();try{this.#O(this.#e.fs.readdirSync(t,{withFileTypes:!0}),e)}catch(t){this.#T(t.code),e.provisional=0}return this.#g(e)}readdirLazySync(){let e=this.canReaddir(),t=e?this.#m():cc();if(e&&!this.calledReaddir())try{this.#j(this.#e.fs.readdirSync(this.fullpath(),{withFileTypes:!0}),t)}catch(e){this.#T(e.code),t.provisional=0}return this.#y(t)}canReaddir(){if(this.#c&704)return!1;let e=15&this.#c;return e===0||e===4||e===10}shouldWalk(e,t){return(this.#c&4)==4&&!(this.#c&704)&&!e?.has(this)&&(!t||t(this))}async realpath(){if(this.#f)return this.#f;if(!(896&this.#c))try{let e=await this.#e.fs.promises.realpath(this.fullpath());return this.#f=this.resolve(e)}catch{this.#C()}}realpathSync(){if(this.#f)return this.#f;if(!(896&this.#c))try{let e=this.#e.fs.realpathSync(this.fullpath());return this.#f=this.resolve(e)}catch{this.#C()}}[lc](e){if(e===this)return;e.isCWD=!1,this.isCWD=!0;let t=/* @__PURE__ */ new Set([]),n=[],r=this;for(;r.parent;)t.add(r),r.#o=n.join(this.sep),r.#s=n.join(`/`),r=r.parent,n.push(`..`);for(r=e;r.parent&&!t.has(r);)r.#o=void 0,r.#s=void 0,r=r.parent}},dc=class{dir;#e;#t;#n;#r;#i;#a;length;constructor(e,t,n){this.dir=e,this.#e=t,this.#t=t.names,this.#n=t.types,this.#r=n,this.length=t.provisional}name(e){return this.#t[e]}path(e){return this.#e[e]??this.dir[uc](this.#e,e)}cached(e){return this.#e[e]}isNamed(e,t){let n=this.#e[e];if(n)return n.isNamed(t);let r=this.#t[e];return r===t||(t!==this.#i&&(this.#i=t,this.#a=this.#r?q(t):K(t)),(this.#r?q(r):K(r))===this.#a)}isUnknown(e){let t=this.#e[e];return t?t.isUnknown():this.#n[e]===0}isDirectory(e){let t=this.#e[e];return t?t.isDirectory():this.#n[e]===4}isSymbolicLink(e){let t=this.#e[e];return t?t.isSymbolicLink():this.#n[e]===10}canReaddir(e){let t=this.#e[e];if(t)return t.canReaddir();let n=this.#n[e];return n===4||n===10||n===0}},el=class e extends J{get sep(){return`\\`}get splitSep(){return rc}newChild(t,n=0,r){return new e(t,n,this,r)}resolve(e){return e&&ic.test(e)&&(e=this.sameRoot(e.slice(0,2)+this.sep)?`.`+this.sep+e.slice(2):__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.resolve(this.fullpath(),e)),super.resolve(e)}getRootString(e){let t=e.charCodeAt(0);return t!==47&&t!==92&&e.charCodeAt(1)!==58?``:ec.exec(e)?.[0]??__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.parse(e).root}getRoot(e){return(e=ds(e.toUpperCase()))===this.root.name||/^[\\/]$/.test(e)?this.root:this.roots[e]||(this.roots[e]=new rl(e,{nocase:this.nocase,fs:this.fs}).root)}sameRoot(e,t=this.root.name){return ds(e.toUpperCase())===t}},tl=class e extends J{get splitSep(){return`/`}get sep(){return`/`}getRootString(e){return e.startsWith(`/`)?`/`:``}getRoot(e){return this.root}newChild(t,n=0,r){return new e(t,n,this,r)}},nl=class{root;rootPath;roots;cwd;#e=/* @__PURE__ */ new Map;#t=/* @__PURE__ */ new Map;#n;nocase;#r;constructor(t=process.cwd(),n,r,{nocase:i,childrenCacheSize:a=16384,fs:o=W}={}){this.#r=ss(o),(t instanceof URL||t.startsWith(`file://`))&&(t=__WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__(t));let s=n.resolve(t);this.roots=Object.create(null),this.rootPath=this.parseRootPath(s),this.#n=new sc(a);let c=s.substring(this.rootPath.length).split(r);if(c.length===1&&!c[0]&&c.pop(),i===void 0)throw TypeError(`must provide nocase setting to PathScurryBase ctor`);this.nocase=i,this.root=this.newRoot(this.#r),this.roots[this.rootPath]=this.root;let l=this.root,u=c.length-1,d=n.sep;for(let e of c){let t=u--;l=l.child(e,{relative:Array(t).fill(`..`).join(d),relativePosix:Array(t).fill(`..`).join(`/`)})}this.cwd=l}depth(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),e.depth()}childrenCache(){return this.#n}resolve(...e){let t=``;for(let n=e.length-1;n>=0;n--){let r=e[n];if(r&&r!==`.`&&(t=t?`${r}/${t}`:r,this.isAbsolute(r)))break}let n=this.#e.get(t);if(n!==void 0)return n;let r=this.cwd.resolve(t).fullpath();return oc(this.#e,t,r),r}resolvePosix(...e){let t=``;for(let n=e.length-1;n>=0;n--){let r=e[n];if(r&&r!==`.`&&(t=t?`${r}/${t}`:r,this.isAbsolute(r)))break}let n=this.#t.get(t);if(n!==void 0)return n;let r=this.cwd.resolve(t).fullpathPosix();return oc(this.#t,t,r),r}relative(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),e.relative()}relativePosix(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),e.relativePosix()}basename(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),e.name}dirname(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),(e.parent||e).fullpath()}async readdir(e=this.cwd,t={withFileTypes:!0}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e,e=this.cwd);let{withFileTypes:n}=t;if(e.canReaddir()){let t=await e.readdir();return n?t:t.map(e=>e.name)}return[]}readdirSync(e=this.cwd,t={withFileTypes:!0}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e,e=this.cwd);let{withFileTypes:n}=t;return e.canReaddir()?n?e.readdirSync():e.readdirSync().map(e=>e.name):[]}async lstat(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),e.lstat()}lstatSync(e=this.cwd){return typeof e==`string`&&(e=this.cwd.resolve(e)),e.lstatSync()}async readlink(e=this.cwd,{withFileTypes:t}={withFileTypes:!1}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e.withFileTypes,e=this.cwd);let n=await e.readlink();return t?n:n?.fullpath()}readlinkSync(e=this.cwd,{withFileTypes:t}={withFileTypes:!1}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e.withFileTypes,e=this.cwd);let n=e.readlinkSync();return t?n:n?.fullpath()}async realpath(e=this.cwd,{withFileTypes:t}={withFileTypes:!1}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e.withFileTypes,e=this.cwd);let n=await e.realpath();return t?n:n?.fullpath()}realpathSync(e=this.cwd,{withFileTypes:t}={withFileTypes:!1}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e.withFileTypes,e=this.cwd);let n=e.realpathSync();return t?n:n?.fullpath()}async walk(e=this.cwd,t={}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e,e=this.cwd);let{withFileTypes:n=!0,follow:r=!1,filter:i,walkFilter:a}=t,o=[];(!i||i(e))&&o.push(n?e:e.fullpath());let s=r?/* @__PURE__ */ new Set:void 0,c=(e,t)=>{s?.add(e),e.readdirCB((e,l)=>{try{if(e)return t(e);let u=l.length;if(!u)return t();let d=e=>{if(e)return t(e);--u===0&&t()};for(let e of l)(!i||i(e))&&o.push(n?e:e.fullpath()),r&&e.isSymbolicLink()?e.realpath().then(e=>e?.isUnknown()?e.lstat():e).then(e=>e?.shouldWalk(s,a)?c(e,d):d()).catch(d):e.shouldWalk(s,a)?c(e,d):d()}catch(e){t(e)}},!0)},l=e;return new Promise((e,t)=>{c(l,n=>{if(n)return t(n);e(o)})})}walkSync(e=this.cwd,t={}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e,e=this.cwd);let{withFileTypes:n=!0,follow:r=!1,filter:i,walkFilter:a}=t,o=[];(!i||i(e))&&o.push(n?e:e.fullpath());let s=r?/* @__PURE__ */ new Set([e]):void 0,c=[e];for(let e of c){let t=e.readdirSync();for(let e of t){(!i||i(e))&&o.push(n?e:e.fullpath());let t=e;if(e.isSymbolicLink()){if(!(r&&(t=e.realpathSync())))continue;t.isUnknown()&&t.lstatSync()}t.shouldWalk(s,a)&&(s?.add(t),c.push(t))}}return o}[Symbol.asyncIterator](){return this.iterate()}iterate(e,t){return this.#i(e,t,!1)}iterateBatches(e,t){return this.#i(e,t,!0)}#i(e=this.cwd,t={},n){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e,e=this.cwd);let{withFileTypes:r=!0,follow:i=!1,filter:a,walkFilter:o}=t,s={value:void 0,done:!0},c=[],l=0,u=[e],d=0,f=i?new Set(u):void 0,p=0,m=!1,h=!1,g,_=[],v=()=>{if(n){let e=c;return c=[],{value:e,done:!1}}let e=c[l++];return l===c.length?(c=[],l=0):l>=1024&&l*2>=c.length&&(c=c.slice(l),l=0),{value:e,done:!1}},y=()=>{h=!0;for(let e of _.splice(0))g?(e.reject(g.er),g=void 0):e.resolve(s)},ee=e=>{g={er:e},c=[],l=0,y()},te=e=>{(!a||a(e))&&c.push(r?e:e.fullpath())},ne=e=>{if(!h){try{for(let t of e){te(t);let e=t;(!t.isSymbolicLink()||i&&(e=t.realpathCached()))&&e.shouldWalk(f,o)&&(f?.add(e),u.push(e))}}catch(e){return ee(e)}p--,b()}},re=(e,t)=>{if(i){let e=[];for(let n of t)n.isSymbolicLink()&&e.push(n.realpath().then(e=>e?.isUnknown()?e.lstat():e));if(e.length){Promise.all(e).then(()=>ne(t));return}}ne(t)},b=()=>{if(!m){for(m=!0;!h;){for(;_.length&&l<c.length;)_.shift()?.resolve(v());let e=u[d];if(!e||c.length-l>=1024)break;d++,p++,e.readdirCB(re,!0)}m=!1,!h&&p===0&&d===u.length&&l===c.length&&y()}};return te(e),{next(){if(g){let{er:e}=g;return g=void 0,Promise.reject(e)}if(l<c.length){let e=v();return b(),Promise.resolve(e)}return h?Promise.resolve(s):new Promise((e,t)=>{_.push({resolve:e,reject:t}),b()})},return(){return c=[],l=0,y(),Promise.resolve(s)},[Symbol.asyncIterator](){return this}}}[Symbol.iterator](){return this.iterateSync()}iterateSync(e=this.cwd,t={}){typeof e==`string`?e=this.cwd.resolve(e):e instanceof J||(t=e,e=this.cwd);let{withFileTypes:n=!0,follow:r=!1,filter:i,walkFilter:a}=t,o=e,s=r?/* @__PURE__ */ new Set([o]):void 0,c=[o],l=0,u=[],d=0,f=!1;return{next(){if(!f&&(f=!0,!i||i(o)))return{value:n?o:o.fullpath(),done:!1};for(;;){for(;d===u.length;){let e=c[l];if(!e)return{value:void 0,done:!0};l++,u=e.readdirSync(),d=0}let e=u[d++],t=e;if(e.isSymbolicLink()&&(t=r?e.realpathSync():void 0,t?.isUnknown()&&t.lstatSync()),t?.shouldWalk(s,a)&&(s?.add(t),c.push(t)),!i||i(e))return{value:n?e:e.fullpath(),done:!1}}},[Symbol.iterator](){return this}}}chdir(e=this.cwd){let t=this.cwd;this.cwd=typeof e==`string`?this.cwd.resolve(e):e,this.#e.clear(),this.#t.clear(),this.cwd[lc](t)}},rl=class extends nl{sep=`\\`;constructor(e=process.cwd(),t={}){let{nocase:r=!0}=t;typeof e==`string`&&!e.startsWith(`file://`)&&(e=e.replace(tc,``).replace(nc,`\\`)),super(e,__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__,`\\`,{...t,nocase:r}),this.nocase=r}resolve(...e){return e.some(e=>ic.test(e))?super.resolve(__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.resolve(this.cwd.fullpath(),...e)):super.resolve(...e)}resolvePosix(...e){return e.some(e=>ic.test(e))?super.resolvePosix(__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.resolve(this.cwd.fullpath(),...e)):super.resolvePosix(...e)}parseRootPath(e){let t=__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.parse(e).root.toUpperCase();return t.endsWith(`\\`)?t:t+`\\`}newRoot(e){return new el(this.rootPath,4,{roots:this.roots,nocase:this.nocase,children:this.childrenCache(),fs:e})}isAbsolute(e){return e.startsWith(`/`)||e.startsWith(`\\`)||/^[a-z]:(\/|\\)/i.test(e)}},il=class extends nl{sep=`/`;constructor(e=process.cwd(),n={}){let{nocase:r=!1}=n;super(e,__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_posix__,`/`,{...n,nocase:r}),this.nocase=r}parseRootPath(e){return`/`}newRoot(e){return new tl(this.rootPath,4,{roots:this.roots,nocase:this.nocase,children:this.childrenCache(),fs:e})}isAbsolute(e){return e.startsWith(`/`)}},al=class extends il{constructor(e=process.cwd(),t={}){let{nocase:n=!0}=t;super(e,{...t,nocase:n})}};process.platform;const ol=process.platform===`win32`?rl:process.platform===`darwin`?al:il,sl=e=>e.length>=1,cl=e=>e.length>=1,ll=Symbol.for(`nodejs.util.inspect.custom`);var ul=class e{#e;#t;#n;length;#r;#i;#a;#o;#s;#c;constructor(e,t,n,r){if(!sl(e))throw TypeError(`empty pattern list`);if(!cl(t))throw TypeError(`empty glob list`);if(t.length!==e.length)throw TypeError(`mismatched pattern list and glob list lengths`);if(this.length=e.length,n<0||n>=this.length)throw TypeError(`index out of range`);if(this.#e=e,this.#t=t,this.#n=n,this.#r=r,this.#n===0){if(this.isUNC()){let e=this.#l()?6:4,t=this.#e.slice(0,e),n=this.#t.slice(0,e),r=this.#e.slice(e),i=this.#t.slice(e);r[0]===``&&(r.shift(),i.shift());let a=[...t,``].join(`/`),o=[...n,``].join(`/`);this.#e=[a,...r],this.#t=[o,...i],this.length=this.#e.length}else if(this.isDrive()||this.isAbsolute()){let[e,...t]=this.#e,[n,...r]=this.#t;t[0]===``&&(t.shift(),r.shift());let i=`${e}/`,a=`${n}/`;this.#e=[i,...t],this.#t=[a,...r],this.length=this.#e.length}}}[ll](){return`Pattern <${this.#t.slice(this.#n).join(`/`)}>`}pattern(){return this.#e[this.#n]}isString(){return typeof this.#e[this.#n]==`string`}isGlobstar(){return this.#e[this.#n]===L}isMatcher(){return typeof this.#e[this.#n]==`object`}globString(){return this.#a=this.#a||(this.#n===0?this.isAbsolute()?this.#t[0]+this.#t.slice(1).join(`/`):this.#t.join(`/`):this.#t.slice(this.#n).join(`/`))}hasMore(){return this.length>this.#n+1}rest(){return this.#i===void 0?this.hasMore()?(this.#i=new e(this.#e,this.#t,this.#n+1,this.#r),this.#i.#c=this.#c,this.#i.#s=this.#s,this.#i.#o=this.#o,this.#i):this.#i=null:this.#i}#l(){let e=this.#e;return e[2]===`?`&&typeof e[3]==`string`&&/^unc$/i.test(e[3])}isUNC(){let e=this.#e,t=this.#l()?4:2;return this.#s===void 0?this.#s=this.#r===`win32`&&this.#n===0&&e[0]===``&&e[1]===``&&typeof e[t]==`string`&&!!e[t]&&typeof e[t+1]==`string`&&!!e[t+1]:this.#s}isDrive(){let e=this.#e;return this.#o===void 0?this.#o=this.#r===`win32`&&this.#n===0&&this.length>1&&typeof e[0]==`string`&&/^[a-z]:$/i.test(e[0]):this.#o}isAbsolute(){let e=this.#e;return this.#c===void 0?this.#c=e[0]===``&&e.length>1||this.isDrive()||this.isUNC():this.#c}root(){let e=this.#e[0];return typeof e==`string`&&this.isAbsolute()&&this.#n===0?e:``}checkFollowGlobstar(){return this.#n!==0&&this.isGlobstar()}};const dl=typeof process==`object`&&process&&typeof process.platform==`string`?process.platform:`linux`;var Y=class{relative;relativeChildren;absolute;absoluteChildren;platform;mmopts;slashRoot;constructor(e,{nobrace:t,nocase:n,noext:r,noglobstar:i,normalize:a,platform:o=dl,root:s,windowsPathsNoEscape:c,allowWindowsEscape:l,braceExpandMax:u=1e4},d){this.relative=[],this.absolute=[],this.relativeChildren=[],this.absoluteChildren=[],this.platform=o,c=!!c||l===!1,this.mmopts={braceExpandMax:u,dot:!0,nobrace:t,nocase:n,noext:r,noglobstar:i,normalize:a,optimizationLevel:2,platform:o,nocomment:!0,nonegate:!0,windowsPathsNoEscape:c};let f=d?.resolve(s??`/`).fullpath()??`/`,p=o===`win32`?f.replace(/\\/g,`/`):f;this.slashRoot=A(p.replace(/\/$/,``),{magicalBraces:!0});for(let t of e)this.add(t)}add(e){let t=new U(e,this.mmopts);for(let e=0;e<t.set.length;e++){let n=t.set[e],r=t.globParts[e];if(!n||!r)throw Error(`invalid pattern object`);for(;n[0]===`.`&&r[0]===`.`&&n.length>1&&n[1]!==``;)n.shift(),r.shift();let i=new ul(n,r,0,this.platform),a=new U(i.root()===`/`?`${this.slashRoot}/${i.rest()?.globString()??``}`:i.globString(),{...this.mmopts,windowsPathsNoEscape:!1,nobrace:!0}),o=r[r.length-1]===`**`,s=i.isAbsolute();s?this.absolute.push(a):this.relative.push(a),o&&(s?this.absoluteChildren.push(a):this.relativeChildren.push(a))}}ignored(e){return this.ignoredPath(this.relative.length?e.relative():``,this.absolute.length?e.fullpath():``)}ignoredPath(e,t){if(this.relative.length){e||=`.`;let t=`${e}/`;for(let n of this.relative)if(n.match(e)||n.match(t))return!0}if(this.absolute.length){let e=`${t}/`;for(let n of this.absolute)if(n.match(t)||n.match(e))return!0}return!1}childrenIgnored(e){if(this.relativeChildren.length){let t=`${e.relative()||`.`}/`;for(let e of this.relativeChildren)if(e.match(t))return!0}if(this.absoluteChildren.length){let t=`${e.fullpath()}/`;for(let e of this.absoluteChildren)if(e.match(t))return!0}return!1}},eu,tu=class e{parent;store;#e;constructor(t){if(t instanceof e)this.parent=t,this.#e=t.#e;else{this.#e=/* @__PURE__ */ new Set;for(let e of t){let t=e,n;for(;t&&(n=t.rest());)t.isString()&&this.#e.add(n.globString()),t=n}}}stores(e){return this.#e.size!==0&&this.#e.has(e.globString())&&!(e.isGlobstar()&&!e.checkFollowGlobstar())}copy(){return this.#e.size?new e(this):this}#t(e){let t=this.store?.get(e);return t||!this.parent?t:this.parent.#t(e)}hasWalked(e,t){return!!this.#t(e.fullpath())?.has(t.globString())}storeWalked(e,t){if(!this.stores(t))return;let n=t.globString(),r=e.fullpath(),i=this.#t(r);i?i.add(n):(this.store??=/* @__PURE__ */ new Map).set(r,/* @__PURE__ */ new Set([n]))}},nu=class{static ABSOLUTE=2;static IF_DIR=1;paths=[];flags=[];#e;add(e,t,n){let{paths:r}=this,i=r.length-1;i>=0&&r[i]!==e&&(this.#e??=new Map(r.map((e,t)=>[e,t])),i=this.#e.get(e)??-1),i===-1&&this.#e?.set(e,r.length),this.#t(i,e,t,n)}#t(e,t,n,r){let i=(n?eu.ABSOLUTE:0)|(r?eu.IF_DIR:0);e===-1?(this.paths.push(t),this.flags.push(i)):this.flags[e]=i&this.flags[e]}};eu=nu;var ru=class{targets=[];patterns=[];#e;add(e,t){let{targets:n}=this,r=n.length-1;r>=0&&n[r]!==e&&(this.#e??=new Map(n.map((e,t)=>[e,t])),r=this.#e.get(e)??-1),this.#t(r,e,t)}addEntry(e,t){if(this.#e)return this.add(e,t);let n=this.targets.length-1;this.#t(n>=0&&this.targets[n]===e?n:-1,e,t)}#t(e,t,n){if(t.canReaddir()){if(e>=0){let t=this.patterns[e],r=n.globString(),i=n.checkFollowGlobstar();for(let e of t)if(e===n||e.globString()===r&&e.checkFollowGlobstar()===i)return;t.push(n)}else this.#e?.set(t,this.targets.length),this.targets.push(t),this.patterns.push([n])}}},iu=class e{hasWalkedCache;matches=new nu;subwalks=new ru;patterns;follow;dot;opts;constructor(e,t){this.opts=e,this.follow=!!e.follow,this.dot=!!e.dot,this.hasWalkedCache=t}processPatterns(e,t){this.patterns=t;for(let n of t){let t=e;this.hasWalkedCache.storeWalked(t,n);let r=n.root(),i=n.isAbsolute()&&this.opts.absolute!==!1;if(r){t=t.resolve(r===`/`&&this.opts.root!==void 0?this.opts.root:r);let e=n.rest();if(e)n=e;else{this.matches.add(t,!0,!1);continue}}if(t.isENOENT())continue;let a,o,s=!1;for(;typeof(a=n.pattern())==`string`&&(o=n.rest());)t=t.resolve(a),n=o,s=!0;if(a=n.pattern(),o=n.rest(),s){if(this.hasWalkedCache.hasWalked(t,n))continue;this.hasWalkedCache.storeWalked(t,n)}if(typeof a==`string`){let e=a===`..`||a===``||a===`.`;this.matches.add(t.resolve(a),i,e)}else if(a===L){(!t.isSymbolicLink()||this.follow||n.checkFollowGlobstar())&&this.subwalks.add(t,n);let e=o?.pattern(),r=o?.rest();if(!o||(e===``||e===`.`)&&!r)this.matches.add(t,i,e===``||e===`.`);else if(e===`..`){let e=t.parent||t;r?this.hasWalkedCache.hasWalked(e,r)||this.subwalks.add(e,r):this.matches.add(e,i,!0)}}else typeof a==`object`&&this.subwalks.add(t,n)}return this}child(){return new e(this.opts,this.hasWalkedCache.copy())}filterEntries(e,t){let n=new au(t,this.dot,this.follow),{matches:r,matched:i,subwalks:a}=n,{targets:o}=a;for(let a=0;a<t.length;a++){let t=r.length;for(let t of e){let e=t.isAbsolute(),r=t.pattern(),i=t.rest();r===L?n.testGlobstar(a,t,i,e):typeof r==`object`?n.testMatcher(a,r,i,e):n.testString(a,r,i,e)}for(;i.length<o.length;)i.push(r.length>t)}return n}},au=class{entries;matches=[];absolute=[];subwalks=new ru;matched=[];dot;follow;constructor(e,t,n){this.entries=e,this.dot=t,this.follow=n}#e(e,t){let n=this.matches.length-1;n>=0&&this.matches[n]===e?t||(this.absolute[n]=!1):(this.matches.push(e),this.absolute.push(t))}testGlobstar(e,t,n,r){let i=this.entries;if((this.dot||!i.name(e).startsWith(`.`))&&(t.hasMore()||this.#e(e,r),i.canReaddir(e)&&(this.follow||!i.isSymbolicLink(e)?this.subwalks.addEntry(i.path(e),t):n&&t.checkFollowGlobstar()&&this.subwalks.addEntry(i.path(e),n))),n){let t=n.pattern();typeof t==`string`&&t!==`..`&&t!==``&&t!==`.`?this.testString(e,t,n.rest(),r):t===`..`?this.subwalks.add(i.dir,n):typeof t==`object`&&this.testMatcher(e,t,n.rest(),r)}}testMatcher(e,t,n,r){let i=this.entries;t.testUnchecked(i.name(e))&&(n?i.canReaddir(e)&&this.subwalks.addEntry(i.path(e),n):this.#e(e,r))}testString(e,t,n,r){let i=this.entries,a=t.charCodeAt(0),o=i.name(e).charCodeAt(0);a<128&&o<128&&(a|32)!=(o|32)||i.isNamed(e,t)&&(n?i.canReaddir(e)&&this.subwalks.addEntry(i.path(e),n):this.#e(e,r))}};const{ABSOLUTE:ou,IF_DIR:su}=nu,cu=(e,t,n)=>typeof e==`string`?new Y([e],t,n):Array.isArray(e)?new Y(e,t,n):e,lu=e=>{let t;for(let n of e){let e=n,r=``;for(;e?.isString();e=e.rest())r+=`${e.globString()}
+`;if(!e||t!==void 0&&r!==t)return!1;for(t=r;e;e=e.rest())if(e.isString())return!1}return!0},X={value:void 0,done:!0};var Z=class{path;patterns;opts;seen=/* @__PURE__ */ new Set;matches=[];#e;#t;#n;#r;#i;signal;maxDepth;includeChildMatches;#a;#o;#s;#c=``;#l=0;#u=[];#d=[];#f=[];#p=[];#m=[];#h=1/0;#g=0;#_=!1;#v=!1;#y;#b;#x=[];constructor(e,t,n){if(this.patterns=e,this.path=t,this.opts=n,this.#i=!n.posix&&n.platform===`win32`?`\\`:`/`,this.includeChildMatches=n.includeChildMatches!==!1,(n.ignore||!this.includeChildMatches)&&(this.#n=cu(n.ignore??[],n,t),!this.includeChildMatches&&typeof this.#n.add!=`function`))throw Error(`cannot ignore child matches, ignore lacks add() method.`);this.maxDepth=n.maxDepth??1/0,this.signal=n.signal,this.#e=!!n.realpath||!lu(e),this.includeChildMatches&&this.#n instanceof Y&&this.#n!==n.ignore&&(!n.posix||t.sep===`/`)&&(this.#r=this.#n),this.#t=!(this.#e||this.#n&&!this.#r||n.withFileTypes||n.stat)}#S(e){return this.seen.has(e)||this.#C(e)}#C(e){let t=this.#r;return t?t.ignoredPath(t.relative.length?this.#E(e):``,t.absolute.length?e.fullpath():``):!!this.#n?.ignored?.(e)}#w(e){return!!this.#n?.childrenIgnored?.(e)}async matchCheck(e,t){if(t&&this.opts.nodir)return;let n,r;if(this.opts.realpath){if(!(n=e.realpathCached()||await e.realpath()))return;r=n}else r=e;let i=r.isUnknown()||this.opts.stat?await r.lstat():r;if(this.opts.follow&&this.opts.nodir&&i?.isSymbolicLink()){let e=await i.realpath();e&&(e.isUnknown()||this.opts.stat)&&await e.lstat()}return this.matchCheckTest(i,t)}matchCheckTest(e,t){return e&&(this.maxDepth===1/0||e.depth()<=this.maxDepth)&&(!t||e.canReaddir())&&(!this.opts.nodir||!e.isDirectory())&&(!this.opts.nodir||!this.opts.follow||!e.isSymbolicLink()||!e.realpathCached()?.isDirectory())&&!this.#C(e)?e:void 0}matchCheckSync(e,t){if(t&&this.opts.nodir)return;let n,r;if(this.opts.realpath){if(!(n=e.realpathCached()||e.realpathSync()))return;r=n}else r=e;let i=r.isUnknown()||this.opts.stat?r.lstatSync():r;if(this.opts.follow&&this.opts.nodir&&i?.isSymbolicLink()){let e=i.realpathSync();e&&(e?.isUnknown()||this.opts.stat)&&e.lstatSync()}return this.matchCheckTest(i,t)}matchFinish(e,t){this.#C(e)||this.#T(e,t)}#T(e,t){if(this.#e){let{seen:t}=this,n=t.size;if(t.add(e),t.size===n)return}if(!this.includeChildMatches&&this.#n?.add){let{windowsPathsNoEscape:t,allowWindowsEscape:n}=this.opts,r=A(e.relativePosix(),{windowsPathsNoEscape:!!t||n===!1,magicalBraces:!0});this.#n.add(`${r}/**`)}let n=this.opts.absolute===void 0?t:this.opts.absolute,r=this.opts.mark&&e.isDirectory()?this.#i:``,i=this.matches;if(this.opts.withFileTypes)i.push(e);else if(n){let t=this.opts.posix?e.fullpathPosix():e.fullpath();i.push(t+r)}else{let t=this.#E(e),n=this.opts.dotRelative&&!t.startsWith(`..${this.#i}`)?`.${this.#i}`:``;i.push(t?n+t+r:`.${r}`)}}#E(e){let t=e.parent,n=t&&this.#D(t);return n===void 0?this.opts.posix?e.relativePosix():e.relative():n+e.name}#D(e){if(e!==this.#a){let t=this.opts.posix,n=t?e.relativePosix():e.relative();this.#a=e,this.#o=!e.parent||n.endsWith(`..`)?void 0:n?n+(t?`/`:e.sep):``}return this.#o}#O(e,t,n){let{opts:r}=this;if(!this.#t||e.cached(t)||e.isUnknown(t)||r.follow&&r.nodir&&e.isSymbolicLink(t))return!1;let i=e.isDirectory(t);if(i&&r.nodir)return!0;let a=i&&r.mark?this.#i:``,{dir:o}=e,s=this.#r,c=r.absolute??n,l=``;(c||s?.absolute.length)&&(o!==this.#s&&(this.#s=o,this.#c=r.posix?o.fullpathPosix()+(o.parent?`/`:``):o.fullpath()+(o.parent?o.sep:``)),l=this.#c+e.name(t));let u=``;if(!c||s?.relative.length){let n=this.#D(o);if(n===void 0)return!1;u=n+e.name(t)}if(s?.ignoredPath(u,l))return!0;if(c)return this.matches.push(l+a),!0;let d=r.dotRelative&&!u.startsWith(`..${this.#i}`)?`.${this.#i}`:``;return this.matches.push(d+u+a),!0}async match(e,t,n){let r=await this.matchCheck(e,n);r&&this.matchFinish(r,t)}matchSync(e,t,n){let r=this.matchCheckSync(e,n);r&&this.#T(r,t)}#k(e,t,n,r,i){this.#u.push(e),this.#d.push(t),this.#f.push(n),this.#p.push(r),this.#m.push(i)}#A(e,t,n){let{paths:r,flags:i}=e.matches;for(let e=0;e<r.length;e++){let a=r[e];if(a===n)continue;let o=i[e];this.#j(a,!!(o&ou),!!(o&su),t)}}#j(e,t,n,r){let{realpath:i,stat:a,follow:o,nodir:s}=this.opts;if(r||!(i||a||e.isUnknown()||o&&s&&e.isSymbolicLink())){if(i&&this.#S(e))return;this.matchSync(e,t,n)}else{if(this.#S(e))return;this.#g++,this.match(e,t,n).then(this.#W,this.#U)}}#M(e,t,n,r){let i=n.filterEntries(t,e),{matches:a,absolute:o,matched:s}=i;for(let t=0;t<a.length;t++){let n=a[t],i=o[t];this.#O(e,n,i)||this.#j(e.path(n),i,!1,r)}let{targets:c,patterns:l}=i.subwalks,u=!this.#e;for(let e=0;e<c.length;e++){let t=c[e];if(t.canReaddir()){let r=l[e],i=u&&s[e],a=this.#N(t,r,i,n);this.#k(t,r,a?n:n.child(),i,a)}}}#N(e,t,n,r){if(e.isSymbolicLink()&&!this.opts.follow)return!1;let i=r.hasWalkedCache;for(let e of t){if(i.stores(e))return!1;if(e.isMatcher())continue;if(!e.isGlobstar())return!1;let t=e.rest();if(!t){if(!n)return!1;continue}let r=t.pattern();if(r===``||r===`.`||r===`..`)return!1}return!0}#P(e){let t=this.#u.pop();if(!t)return!1;let n=this.#d.pop(),r=this.#f.pop(),i=this.#p.pop(),a=this.#m.pop();if(this.#w(t))return!0;if(a)return this.#F(t,n,r,e),!0;r.processPatterns(t,n),this.#A(r,e,i?t:void 0);let{targets:o,patterns:s}=r.subwalks;for(let t=0;t<o.length;t++)this.#F(o[t],s[t],r,e);return!0}#F(e,t,n,r){this.#I(e)&&(r?this.#M(e.readdirLazySync(),t,n,!0):(this.#g++,e.readdirLazyCB(e=>this.#G(e,t,n),!0)))}#I(e){return e.canReaddir()&&(this.maxDepth===1/0||e.depth()<this.maxDepth)}#L(){this.#k(this.path,this.patterns,new iu(this.opts,new tu(this.patterns)),!1,!1)}#R(){if(this.signal?.aborted)throw this.signal.reason;return this.#P(!0)}#z(){this.path.isUnknown()&&this.path.lstatSync(),this.#L()}#B(){if(this.signal?.aborted)return this.#U(this.signal.reason);this.path.isUnknown()?(this.#g++,this.path.lstat().then(()=>{this.#g--,this.#L(),this.#K()})):(this.#L(),this.#K())}#V(){let e=this.matches[this.#l++];return this.#l===this.matches.length?(this.matches=[],this.#l=0):this.#l>=1024&&this.#l*2>=this.matches.length&&(this.matches=this.matches.slice(this.#l),this.#l=0),{value:e,done:!1}}#H(){this.#v=!0,this.#u=[],this.#d=[],this.#f=[],this.#p=[],this.#m=[],this.#b?.();for(let e of this.#x.splice(0))this.#y?(e.reject(this.#y.er),this.#y=void 0):e.resolve(X)}#U=e=>{this.#v||(this.#y={er:e},this.matches=[],this.#l=0,this.#H())};#W=()=>{this.#g--,this.#K()};#G(e,t,n){if(this.#g--,!this.#v){try{this.#M(e,t,n,!1)}catch(e){return this.#U(e)}this.#K()}}#K(){if(!(this.#_||this.#v)){this.#_=!0;try{for(;!this.#v;){if(this.signal?.aborted){this.#U(this.signal.reason);break}for(;this.#x.length&&this.#l<this.matches.length;)this.#x.shift()?.resolve(this.#V());if(this.matches.length-this.#l>=this.#h||!this.#P(!1))break}}catch(e){this.#U(e)}this.#_=!1,!this.#v&&this.#g===0&&!this.#u.length&&this.#H()}}walk(){return new Promise((e,t)=>{this.#b=()=>this.#y?t(this.#y.er):e(this.matches),this.#B()})}walkSync(){if(this.signal?.aborted)throw this.signal.reason;for(this.#z();this.#R(););return this.matches}iterate(){this.#h=1024;let e=!1;return{next:()=>{if(e||(e=!0,this.#B()),this.signal?.aborted)return this.#U(this.signal.reason),this.matches=[],this.#l=0,this.#y=void 0,Promise.reject(this.signal.reason);if(this.#l<this.matches.length){let e=this.#V();return this.#K(),Promise.resolve(e)}if(this.#y){let{er:e}=this.#y;return this.#y=void 0,Promise.reject(e)}return this.#v?Promise.resolve(X):new Promise((e,t)=>{this.#x.push({resolve:e,reject:t}),this.#K()})},return:()=>(this.matches=[],this.#l=0,this.#H(),Promise.resolve(X)),[Symbol.asyncIterator](){return this}}}iterateSync(){let e=!1;return{next:()=>{if(this.signal?.aborted)throw this.signal.reason;for(e||(e=!0,this.#z());this.#l===this.matches.length;)if(this.matches=[],this.#l=0,!this.#R())return X;return{value:this.matches[this.#l++],done:!1}},[Symbol.iterator](){return this}}}};const uu=typeof process==`object`&&process&&typeof process.platform==`string`?process.platform:`linux`;var Q=class{absolute;cwd;root;dot;dotRelative;follow;ignore;magicalBraces;mark;matchBase;maxDepth;nobrace;nocase;nodir;noext;noglobstar;pattern;platform;realpath;scurry;stat;signal;windowsPathsNoEscape;withFileTypes;includeChildMatches;opts;patterns;constructor(t,n){if(!n)throw TypeError(`glob options required`);if(this.withFileTypes=!!n.withFileTypes,this.signal=n.signal,this.follow=!!n.follow,this.dot=!!n.dot,this.dotRelative=!!n.dotRelative,this.nodir=!!n.nodir,this.mark=!!n.mark,n.cwd?(n.cwd instanceof URL||n.cwd.startsWith(`file://`))&&(n.cwd=__WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__(n.cwd)):this.cwd=``,this.cwd=n.cwd||``,this.root=n.root,this.magicalBraces=!!n.magicalBraces,this.nobrace=!!n.nobrace,this.noext=!!n.noext,this.realpath=!!n.realpath,this.absolute=n.absolute,this.includeChildMatches=n.includeChildMatches!==!1,this.noglobstar=!!n.noglobstar,this.matchBase=!!n.matchBase,this.maxDepth=typeof n.maxDepth==`number`?n.maxDepth:1/0,this.stat=!!n.stat,this.ignore=n.ignore,this.withFileTypes&&this.absolute!==void 0)throw Error(`cannot set absolute and withFileTypes:true`);let r=typeof t==`string`?[t]:t;if(this.windowsPathsNoEscape=!!n.windowsPathsNoEscape||n.allowWindowsEscape===!1,this.windowsPathsNoEscape&&(r=r.map(e=>e.replace(/\\/g,`/`))),this.matchBase){if(n.noglobstar)throw TypeError(`base matching requires globstar`);r=r.map(e=>e.includes(`/`)?e:`./**/${e}`)}if(this.pattern=r,this.platform=n.platform||uu,this.opts={...n,platform:this.platform},n.scurry){if(this.scurry=n.scurry,n.nocase!==void 0&&n.nocase!==n.scurry.nocase)throw Error(`nocase option contradicts provided scurry option`)}else{let e=n.platform===`win32`?rl:n.platform===`darwin`?al:n.platform?il:ol;this.scurry=new e(this.cwd,{nocase:n.nocase,fs:n.fs})}this.nocase=this.scurry.nocase;let i=this.platform===`darwin`||this.platform===`win32`,a={braceExpandMax:1e4,...n,dot:this.dot,matchBase:this.matchBase,nobrace:this.nobrace,nocase:this.nocase,nocaseMagicOnly:i,nocomment:!0,noext:this.noext,nonegate:!0,optimizationLevel:2,platform:this.platform,windowsPathsNoEscape:this.windowsPathsNoEscape},[o,s]=this.pattern.map(e=>new U(e,a)).reduce((e,t)=>(e[0].push(...t.set),e[1].push(...t.globParts),e),[[],[]]);this.patterns=o.map((e,t)=>{let n=s[t];if(!n)throw Error(`invalid pattern object`);return new ul(e,n,0,this.platform)})}async walk(){return await new Z(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth===1/0?1/0:this.maxDepth+this.scurry.cwd.depth(),platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walk()}walkSync(){return new Z(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth===1/0?1/0:this.maxDepth+this.scurry.cwd.depth(),platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walkSync()}iterateSync(){return new Z(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth===1/0?1/0:this.maxDepth+this.scurry.cwd.depth(),platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).iterateSync()}[Symbol.iterator](){return this.iterateSync()}iterate(){return new Z(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth===1/0?1/0:this.maxDepth+this.scurry.cwd.depth(),platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).iterate()}[Symbol.asyncIterator](){return this.iterate()}};const du=(e,t={})=>{for(let n of Array.isArray(e)?e:[e])if(new U(n,t).hasMagic())return!0;return!1};function ed(e,t={}){return new Q(e,t).walkSync()}async function td(e,t={}){return new Q(e,t).walk()}function $(e,t={}){return new Q(e,t).iterateSync()}function nd(e,t={}){return new Q(e,t).iterate()}const rd=$,id=Object.assign(nd,{sync:$}),ad=Object.assign(ed,{iterate:$}),od=Object.assign(td,{glob:td,globSync:ed,sync:ad,globIterate:nd,iterate:id,globIterateSync:$,iterateSync:rd,Glob:Q,hasMagic:du,escape:A,unescape:j});od.glob=od;
 //# sourceMappingURL=index.min.js.map
-
 ;// ./node_modules/rimraf/dist/esm/opt-arg.js
 const typeOrUndef = (o, key, t) => !(key in o) ||
     typeof o[key] === 'undefined' ||
@@ -63246,6 +63239,7 @@ const rimrafPosixDir = async (path, opt, ent) => {
         /* c8 ignore start */
         if (entries) {
             if (errorCode(entries) === 'ENOENT') {
+                // ubq: not measured: only if the dir goes away after lstat
                 return true;
             }
             if (errorCode(entries) !== 'ENOTDIR') {
@@ -63284,6 +63278,7 @@ const rimrafPosixDirSync = (path, opt, ent) => {
         /* c8 ignore start */
         if (entries) {
             if (errorCode(entries) === 'ENOENT') {
+                // ubq: not measured: only if the dir goes away after lstat
                 return true;
             }
             if (errorCode(entries) !== 'ENOTDIR') {
@@ -63512,6 +63507,7 @@ const rimrafMoveRemoveDir = async (path, opt, ent) => {
         /* c8 ignore start */
         if (entries) {
             if (errorCode(entries) === 'ENOENT') {
+                // ubq: not measured: only if the dir goes away after lstat
                 return true;
             }
             if (errorCode(entries) !== 'ENOTDIR') {
@@ -63566,6 +63562,7 @@ const rimrafMoveRemoveDirSync = (path, opt, ent) => {
         /* c8 ignore start */
         if (entries) {
             if (errorCode(entries) === 'ENOENT') {
+                // ubq: not measured: only if the dir goes away after lstat
                 return true;
             }
             if (errorCode(entries) !== 'ENOTDIR') {
@@ -63678,6 +63675,7 @@ const rimrafWindowsDir = async (path, opt, ent, state = START) => {
         /* c8 ignore start */
         if (entries) {
             if (errorCode(entries) === 'ENOENT') {
+                // ubq: not measured: only if the dir goes away after lstat
                 return true;
             }
             if (errorCode(entries) !== 'ENOTDIR') {
@@ -63719,6 +63717,7 @@ const rimrafWindowsDirSync = (path, opt, ent, state = START) => {
         /* c8 ignore start */
         if (entries) {
             if (errorCode(entries) === 'ENOENT') {
+                // ubq: not measured: only if the dir goes away after lstat
                 return true;
             }
             if (errorCode(entries) !== 'ENOTDIR') {
@@ -63813,7 +63812,7 @@ const useNativeSync = !hasNative || process.platform === 'win32' ?
 const wrap = (fn) => async (path, opt) => {
     const options = optArg(opt);
     if (options.glob) {
-        path = await Ns(path, options.glob);
+        path = await od(path, options.glob);
     }
     return Array.isArray(path) ?
         !!(await Promise.all(path.map(p => fn(path_arg(p, options), options)))).reduce((a, b) => a && b, true)
@@ -63822,7 +63821,7 @@ const wrap = (fn) => async (path, opt) => {
 const wrapSync = (fn) => (path, opt) => {
     const options = optArgSync(opt);
     if (options.glob) {
-        path = zs(path, options.glob);
+        path = ed(path, options.glob);
     }
     return Array.isArray(path) ?
         !!path
@@ -63920,14 +63919,14 @@ const dist_Y = /* @__PURE__ */ new Set([
 function dist_Z(e, t) {
   for (const { name: a } of dist_M(e, "task")) {
     if (dist_Y.has(a))
-      return S(!0, t, a === "--rename-section");
+      return dist_S(!0, t, a === "--rename-section");
     if (dist_J.has(a))
-      return S(!1, t);
+      return dist_S(!1, t);
   }
   const n = t.at(0)?.toLowerCase();
-  return n === void 0 ? null : dist_X.has(n) ? S(!0, t.slice(1), n === "rename-section") : dist_Q.has(n) ? S(!1, t.slice(1)) : t.length === 1 ? S(!1, t) : S(!0, t);
+  return n === void 0 ? null : dist_X.has(n) ? dist_S(!0, t.slice(1), n === "rename-section") : dist_Q.has(n) ? dist_S(!1, t.slice(1)) : t.length === 1 ? dist_S(!1, t) : dist_S(!0, t);
 }
-function S(e = !1, t = [], n = !1) {
+function dist_S(e = !1, t = [], n = !1) {
   const a = t.at(0)?.toLowerCase();
   return a === void 0 ? null : {
     isWrite: e,
@@ -63952,7 +63951,7 @@ function dist_te(e) {
     value: e.slice(t + 1)
   };
 }
-function ne(e) {
+function dist_ne(e) {
   for (const { name: t } of dist_M(e, "task"))
     switch (t) {
       case "--global":
@@ -63991,7 +63990,7 @@ function dist_se(e, t, n) {
   };
   return e === "config" && dist_re(
     a,
-    ne(t),
+    dist_ne(t),
     dist_Z(t, n)
   ), a;
 }
@@ -64176,9 +64175,9 @@ const dist_O = {
     ]),
     long: /* @__PURE__ */ new Set(["create", "force-create", "orphan"])
   }
-}, ie = { short: /* @__PURE__ */ new Map(), long: /* @__PURE__ */ new Set() };
+}, dist_ie = { short: /* @__PURE__ */ new Map(), long: /* @__PURE__ */ new Set() };
 function dist_j(e) {
-  const t = dist_le[e ?? ""] ?? ie;
+  const t = dist_le[e ?? ""] ?? dist_ie;
   return {
     short: new Map([["c", !1], ...t.short.entries()]),
     long: t.long
@@ -64233,16 +64232,16 @@ function dist_D(e, t = []) {
   }
   return { flags: t, taskIndex: n };
 }
-const dist_fe = {
+const fe = {
   pull: /* @__PURE__ */ new Set(),
   remote: /* @__PURE__ */ new Set(["update"]),
   subtree: /* @__PURE__ */ new Set(["add", "pull"])
 };
 function dist_A(e, t) {
-  const n = e ? dist_fe[e] : void 0;
+  const n = e ? fe[e] : void 0;
   return !!n && (n.size === 0 || n.has(t[0]));
 }
-function dist_Ke(...e) {
+function Ke(...e) {
   const { taskIndex: t } = dist_D(e);
   if (t >= e.length)
     return !1;
@@ -64302,7 +64301,7 @@ function dist_ue(e, t, n = []) {
 function dist_de(e, t, n) {
   return e.name === "-c" && !e.needsNext && t.value === void 0 && typeof n == "string" && !n.startsWith("-") && n.includes("=");
 }
-function* dist_me({
+function* me({
   write: e
 }) {
   for (const t of e) {
@@ -64314,7 +64313,7 @@ function* dist_me({
       };
       continue;
     }
-    for (const n of dist_be) {
+    for (const n of be) {
       const a = n(t.key);
       if (a) {
         yield a;
@@ -64339,12 +64338,12 @@ function f(e, t) {
   const n = new RegExp(`\\s*${e.toLowerCase().replace(/\./g, "(..+)?.")}`);
   return c(n, t, e);
 }
-const dist_pe = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserver|smtpserveroption|smtpsslcertpath|smtpsslclientcert|smtpsslclientkey|aliasesfile|mailmap\.file)$/, dist_ge = /^imap\.(tunnel|host|sslverify)$/, dist_he = /^instaweb\.(httpd|modulepath|gitwebdir)$/, dist_we = /^(browser|man)\..+\.(path|cmd)$/, dist_ve = /^gpg\.(ssh\.(allowedsignersfile|revocationfile)|mintrustlevel)$/, dist_be = [
-  c(dist_pe, "allowUnsafeSendEmailConfig", "sendemail.*"),
-  c(dist_ge, "allowUnsafeSendEmailConfig", "imap.*"),
-  c(dist_he, "allowUnsafeWebServerConfig", "instaweb.*"),
-  c(dist_we, "allowUnsafeBrowser", "browser.* / man.*"),
-  c(dist_ve, "allowUnsafeSignatureTrust", "gpg.* signature trust"),
+const pe = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserver|smtpserveroption|smtpsslcertpath|smtpsslclientcert|smtpsslclientkey|aliasesfile|mailmap\.file)$/, ge = /^imap\.(tunnel|host|sslverify)$/, he = /^instaweb\.(httpd|modulepath|gitwebdir)$/, we = /^(browser|man)\..+\.(path|cmd)$/, ve = /^gpg\.(ssh\.(allowedsignersfile|revocationfile)|mintrustlevel)$/, be = [
+  c(pe, "allowUnsafeSendEmailConfig", "sendemail.*"),
+  c(ge, "allowUnsafeSendEmailConfig", "imap.*"),
+  c(he, "allowUnsafeWebServerConfig", "instaweb.*"),
+  c(we, "allowUnsafeBrowser", "browser.* / man.*"),
+  c(ve, "allowUnsafeSignatureTrust", "gpg.* signature trust"),
   c("alias", "allowUnsafeAlias"),
   c("core.askPass", "allowUnsafeAskPass"),
   c("core.editor", "allowUnsafeEditor"),
@@ -64389,9 +64388,9 @@ const dist_pe = /^sendemail\.(.+\.)?(sendmailcmd|tocmd|cccmd|headercmd|smtpserve
   c(/\.cmd$/, "allowUnsafeCommandBinaries", "/\\.cmd$/", "recommended"),
   c(/hook$/, "allowUnsafeCommandBinaries", "/hook$/", "recommended")
 ];
-function* dist_ye(e, t) {
+function* ye(e, t) {
   for (const n of t)
-    for (const a of dist_xe) {
+    for (const a of xe) {
       const o = a(e, n);
       o && (yield o);
     }
@@ -64413,7 +64412,7 @@ function u(e, t, n, {
       };
   };
 }
-const dist_E = { globalOnly: !0, withValue: !0 }, dist_xe = [
+const dist_E = { globalOnly: !0, withValue: !0 }, xe = [
   u(null, /--(upload|receive)-pack/, "allowUnsafePack", {
     name: "--upload-pack or --receive-pack"
   }),
@@ -64475,27 +64474,27 @@ const dist_E = { globalOnly: !0, withValue: !0 }, dist_xe = [
   u(null, /^-C$/, "allowUnsafeConfigPaths", { ...dist_E, name: "-C" })
 ];
 function dist_K(e, t, n) {
-  return [...dist_ye(e, t), ...dist_me(n)];
+  return [...ye(e, t), ...me(n)];
 }
-function dist_Ie(...e) {
+function Ie(...e) {
   const { flags: t, taskIndex: n } = dist_D(e), a = n < e.length ? String(e[n]).toLowerCase() : null, o = a !== null ? e.slice(n + 1) : [], { positionals: s, pathspecs: r } = dist_ue(o, a, t), i = dist_se(a, t, s);
   return {
     task: a,
-    flags: t.map(dist_Se),
+    flags: t.map(Se),
     paths: r,
     config: i,
-    vulnerabilities: dist_Ue(dist_K(a, t, i))
+    vulnerabilities: Ue(dist_K(a, t, i))
   };
 }
-function dist_Ue(e) {
+function Ue(e) {
   return Object.defineProperty(e, "vulnerabilities", {
     value: e
   });
 }
-function dist_Se({ value: e, name: t }) {
+function Se({ value: e, name: t }) {
   return e !== void 0 ? { name: t, value: e } : { name: t };
 }
-const dist_Ce = Object.freeze([
+const Ce = Object.freeze([
   // identity
   "user.name",
   "user.email",
@@ -64590,7 +64589,7 @@ const dist_Ce = Object.freeze([
   "receive.fsckobjects",
   "transfer.fsckobjects"
 ]);
-function dist_Ee(e) {
+function Ee(e) {
   const t = /* @__PURE__ */ new Set(), n = [];
   for (const a of e) {
     const o = String(a).trim().toLowerCase();
@@ -64605,7 +64604,7 @@ function dist_Ee(e) {
     return t.has(o) || n.some((s) => s.test(o));
   };
 }
-const dist_Be = dist_Ee(dist_Ce), dist_I = {
+const Be = Ee(Ce), dist_I = {
   editor: "allowUnsafeEditor",
   git_askpass: "allowUnsafeAskPass",
   git_config_global: "allowUnsafeConfigPaths",
@@ -64626,24 +64625,24 @@ const dist_Be = dist_Ee(dist_Ce), dist_I = {
   prefix: "allowUnsafeConfigPaths",
   ssh_askpass: "allowUnsafeAskPass",
   visual: "allowUnsafeEditor"
-}, B = {
+}, dist_B = {
   home: "allowUnsafeConfigPaths",
   xdg_config_home: "allowUnsafeConfigPaths"
 };
 function dist_V(e) {
-  return Object.hasOwn(B, e);
+  return Object.hasOwn(dist_B, e);
 }
-function* dist_ke(e) {
+function* ke(e) {
   const t = parseInt(e.git_config_count ?? "0", 10);
   for (let n = 0; n < t; n++) {
     const a = e[`git_config_key_${n}`], o = e[`git_config_value_${n}`];
     a !== void 0 && (yield { key: a.toLowerCase().trim(), value: o, scope: "env" });
   }
 }
-function* dist_e(e, t) {
+function* _e(e, t) {
   for (const n of Object.keys(e))
     if (dist_V(n) && e[n] !== t[n]) {
-      const a = B[n];
+      const a = dist_B[n];
       yield {
         category: a,
         level: "recommended",
@@ -64652,7 +64651,7 @@ function* dist_e(e, t) {
       };
     }
 }
-function* dist_$e(e) {
+function* $e(e) {
   for (const t of Object.keys(e))
     if (dist_z(t)) {
       const n = dist_I[t];
@@ -64667,25 +64666,25 @@ function* dist_$e(e) {
 function dist_z(e) {
   return Object.hasOwn(dist_I, e);
 }
-function dist_Pe(e) {
+function Pe(e) {
   const t = String(e).toLowerCase().trim();
   return t.startsWith("git_") || dist_z(t);
 }
-function W(e) {
+function dist_W(e) {
   const t = {};
   for (const [n, a] of Object.entries(e)) {
     const o = n.toLowerCase().trim();
-    (dist_Pe(o) || dist_V(o)) && (t[o] = String(a));
+    (Pe(o) || dist_V(o)) && (t[o] = String(a));
   }
   return t;
 }
-function dist_Ve(e, t = {}) {
-  const n = W(e), a = {
+function Ve(e, t = {}) {
+  const n = dist_W(e), a = {
     read: [],
-    write: [...dist_ke(n)]
+    write: [...ke(n)]
   }, o = [
-    ...dist_$e(n),
-    ...dist_e(n, W(t)),
+    ...$e(n),
+    ..._e(n, dist_W(t)),
     ...dist_K(null, [], a)
   ];
   return {
@@ -64698,13 +64697,13 @@ class dist_F {
     this.value = t, this.validate = n;
   }
 }
-function dist_ze(e) {
+function ze(e) {
   return new dist_F(String(e), (t) => {
     if (!t || t === "@" || t.includes("..") || t.includes("@{") || t.includes("//") || /[\s~^:?*[\\]/.test(t) || t.endsWith("/") || t.endsWith(".") || t.split("/").some((n) => n.startsWith(".") || n.endsWith(".lock")))
       return "not a valid ref name";
   });
 }
-const dist_Oe = [
+const Oe = [
   "https",
   "http",
   "ssh",
@@ -64714,11 +64713,11 @@ const dist_Oe = [
   "file",
   "scp",
   "local"
-], dist_Ae = new Set(dist_Oe), dist_Fe = /^([a-z][a-z0-9+.-]*):\/\//i, dist_Le = /^(?:([^@/]+)@)?([^/:]+):(?!\/\/)/;
-function dist_qe(e, { protocols: t } = {}) {
-  const n = t ? new Set(t) : dist_Ae;
+], Ae = new Set(Oe), Fe = /^([a-z][a-z0-9+.-]*):\/\//i, Le = /^(?:([^@/]+)@)?([^/:]+):(?!\/\/)/;
+function qe(e, { protocols: t } = {}) {
+  const n = t ? new Set(t) : Ae;
   return new dist_F(String(e), (a) => {
-    const o = dist_Fe.exec(a)?.[1]?.toLowerCase();
+    const o = Fe.exec(a)?.[1]?.toLowerCase();
     if (o !== void 0) {
       if (!n.has(o))
         return `protocol "${o}" is not permitted`;
@@ -64730,13 +64729,13 @@ function dist_qe(e, { protocols: t } = {}) {
       }
       return r.hostname.startsWith("-") || decodeURIComponent(r.username).startsWith("-") ? 'host and user names must not start with "-"' : void 0;
     }
-    const s = dist_Le.exec(a);
+    const s = Le.exec(a);
     return s && !/^[a-z]:[\\/]/i.test(a) ? n.has("scp") ? s[1]?.startsWith("-") || s[2].startsWith("-") ? 'host and user names must not start with "-"' : void 0 : "scp-like urls are not permitted" : n.has("local") ? void 0 : "local paths are not permitted";
   });
 }
-class dist_Re extends Error {
+class Re extends Error {
 }
-const dist_We = /[\u0000-\u001f\u007f]/, q = /^[a-z][a-z0-9+.-]*::/i, Te = /* @__PURE__ */ new Set([
+const We = /[\u0000-\u001f\u007f]/, dist_q = /^[a-z][a-z0-9+.-]*::/i, Te = /* @__PURE__ */ new Set([
   "add",
   "am",
   "annotate",
@@ -64808,7 +64807,7 @@ function dist_k(e) {
   return e === void 0 || !Te.has(e);
 }
 function dist_P(e) {
-  q.test(e) && m(`interpolated value ${b(e)} would select a git remote helper transport`);
+  dist_q.test(e) && dist_m(`interpolated value ${dist_b(e)} would select a git remote helper transport`);
 }
 const dist_T = /* @__PURE__ */ new Set(["-c", "--config", "--config-env"]), dist_N = /* @__PURE__ */ new Set([
   ...[...dist_O.short].filter(([, e]) => e).map(([e]) => `-${e}`),
@@ -64822,13 +64821,13 @@ function Ne(e, t) {
   const n = dist_j(t), a = dist_$(e, n), o = a[a.length - 1];
   return a.length === 1 && o.name === e && e.length > 2 ? !0 : [...e.slice(1)].some((s) => !n.short.has(s)) || o.needsNext;
 }
-function m(e) {
-  throw new dist_Re(e);
+function dist_m(e) {
+  throw new Re(e);
 }
-function dist_Ge(e) {
+function Ge(e) {
   return Array.isArray(e) && Array.isArray(e.raw) && Object.isFrozen(e);
 }
-function b(e) {
+function dist_b(e) {
   return JSON.stringify(String(e));
 }
 function dist_G(e) {
@@ -64836,13 +64835,13 @@ function dist_G(e) {
   if (e instanceof dist_F) {
     t = e.value;
     const n = e.validate(t);
-    n && m(`interpolated value ${b(t)} is rejected: ${n}`);
-  } else typeof e == "string" ? t = e : typeof e == "number" && Number.isFinite(e) ? t = String(e) : m(
+    n && dist_m(`interpolated value ${dist_b(t)} is rejected: ${n}`);
+  } else typeof e == "string" ? t = e : typeof e == "number" && Number.isFinite(e) ? t = String(e) : dist_m(
     `interpolated values must be strings, finite numbers or arrays of them, received ${typeof e}`
   );
-  return dist_We.test(t) && m(`interpolated value ${b(t)} contains control characters`), t;
+  return We.test(t) && dist_m(`interpolated value ${dist_b(t)} contains control characters`), t;
 }
-function dist_Me(e, t) {
+function Me(e, t) {
   const n = [];
   let a = [];
   const o = () => {
@@ -64854,37 +64853,37 @@ function dist_Me(e, t) {
     r < t.length && a.push({ text: "", value: t[r] });
   }), o(), n;
 }
-function dist_He(e, t) {
-  dist_Ge(e) || m("must be used as a tagged template literal");
+function He(e, t) {
+  Ge(e) || dist_m("must be used as a tagged template literal");
   const n = [];
   let a, o = !1, s, r = !1, i = !1;
   const g = [], v = () => dist_A(a, g);
-  for (const p of dist_Me(e, t)) {
+  for (const p of Me(e, t)) {
     if (p.every((l) => !("value" in l))) {
       const l = p.map((x) => x.text).join("");
       n.push(l), s = l, a !== void 0 && !o && (l === "--" ? (r ? i = !0 : o = !0, r = !1) : r ? r = !1 : (r = Ne(l, a), l.startsWith("-") || g.push(l))), a === void 0 && !l.startsWith("-") && !dist_N.has(n.at(-2) ?? "") && (a = l);
       continue;
     }
     const d = !("value" in p[0]);
-    s !== void 0 && dist_T.has(s) && !d && m(
+    s !== void 0 && dist_T.has(s) && !d && dist_m(
       'configuration keys must be written literally, use "-c some.key=${value}" rather than "-c ${value}"'
     );
     const H = d && (p[0].text.startsWith("-") || s !== void 0 && dist_N.has(s));
-    if (a === void 0 && !H && m(
+    if (a === void 0 && !H && dist_m(
       'the git sub-command must be written literally, interpolated values before it can only be used as option values, for example "-c user.name=${name}"'
     ), r = !1, p.length === 1) {
       const { value: l } = p[0];
       if (dist_r(l))
-        (v() || i) && dist_o(l).some((x) => x.startsWith("-")) && m(
-          v() ? `pathspec value ${b(l)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"` : `pathspec value ${b(l)} would be read as an option, an earlier "--" is the value of an option rather than the end of the options`
+        (v() || i) && dist_o(l).some((x) => x.startsWith("-")) && dist_m(
+          v() ? `pathspec value ${dist_b(l)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"` : `pathspec value ${dist_b(l)} would be read as an option, an earlier "--" is the value of an option rather than the end of the options`
         ), dist_k(a) && dist_o(l).forEach(dist_P), n.push(l);
       else
         for (const x of Array.isArray(l) ? l : [l]) {
           const U = dist_G(x);
-          dist_k(a) && dist_P(U), U.startsWith("-") && !o && m(
-            i ? `interpolated value ${b(U)} would be read as an option, the earlier "--" is the value of an option rather than the end of the options, write "--" after a non-option argument or use "--option=\${value}"` : `interpolated value ${b(U)} would be read as an option, values that may start with "-" must follow "--" or be wrapped with pathspec()`
-          ), U.startsWith("-") && v() && m(
-            `interpolated value ${b(U)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"`
+          dist_k(a) && dist_P(U), U.startsWith("-") && !o && dist_m(
+            i ? `interpolated value ${dist_b(U)} would be read as an option, the earlier "--" is the value of an option rather than the end of the options, write "--" after a non-option argument or use "--option=\${value}"` : `interpolated value ${dist_b(U)} would be read as an option, values that may start with "-" must follow "--" or be wrapped with pathspec()`
+          ), U.startsWith("-") && v() && dist_m(
+            `interpolated value ${dist_b(U)} would be read as an option, "git ${a}" passes the arguments after "--" to "git fetch"`
           ), n.push(U);
         }
       s = void 0;
@@ -64893,35 +64892,35 @@ function dist_He(e, t) {
     let h = "", y = -1;
     for (const l of p)
       if ("value" in l) {
-        (Array.isArray(l.value) || dist_r(l.value)) && m("arrays and pathspecs must be interpolated as a standalone argument"), y < 0 && (y = h.length);
+        (Array.isArray(l.value) || dist_r(l.value)) && dist_m("arrays and pathspecs must be interpolated as a standalone argument"), y < 0 && (y = h.length);
         const x = dist_G(l.value);
         dist_k(a) && dist_P(x), h += x;
       } else
         h += l.text;
-    if (y === 0 && h.startsWith("-") && (!o || v()) && m(`interpolated value ${b(h)} would be read as an option`), y > 0 && h.startsWith("-") && !o) {
+    if (y === 0 && h.startsWith("-") && (!o || v()) && dist_m(`interpolated value ${dist_b(h)} would be read as an option`), y > 0 && h.startsWith("-") && !o) {
       const l = h.indexOf("=");
-      (l < 0 || l >= y) && m(
+      (l < 0 || l >= y) && dist_m(
         'interpolated values in options must follow "=", for example "--message=${value}"'
       );
     }
     if (s !== void 0 && dist_T.has(s)) {
       const l = h.indexOf("=");
-      (l < 0 || l >= y) && m(
+      (l < 0 || l >= y) && dist_m(
         'configuration keys must be written literally, use "-c some.key=${value}" rather than "-c ${value}"'
       );
     }
-    const L = dist_k(a) ? q.exec(h)?.[0] : void 0;
-    L && y < L.length && m(
-      `interpolated value in ${b(h)} would select a git remote helper transport`
+    const L = dist_k(a) ? dist_q.exec(h)?.[0] : void 0;
+    L && y < L.length && dist_m(
+      `interpolated value in ${dist_b(h)} would select a git remote helper transport`
     );
     const R = /^(?:--config(?:-env)?=|-c(?=.))/.exec(h)?.[0];
     if (R && !o) {
       const l = h.indexOf("=", R.length);
-      (l < 0 || l >= y) && m('configuration keys must be written literally, use "--config=some.key=${value}"');
+      (l < 0 || l >= y) && dist_m('configuration keys must be written literally, use "--config=some.key=${value}"');
     }
     n.push(h), s = void 0;
   }
-  return a === void 0 && m("no git sub-command supplied"), n;
+  return a === void 0 && dist_m("no git sub-command supplied"), n;
 }
 
 //# sourceMappingURL=index.mjs.map
@@ -64934,6 +64933,8 @@ var dist = __nccwpck_require__(7117);
 var debug_src = __nccwpck_require__(1567);
 // EXTERNAL MODULE: ./node_modules/@kwsites/promise-deferred/dist/index.js
 var promise_deferred_dist = __nccwpck_require__(9997);
+;// external "node:events"
+
 ;// ./node_modules/simple-git/dist/index.mjs
 
 
@@ -64950,12 +64951,12 @@ class simple_git_dist_A extends Error {
     super(n), this.task = e, Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-class simple_git_dist_ze extends simple_git_dist_A {
+class dist_ze extends simple_git_dist_A {
   constructor(e, n) {
     super(void 0, n), this.config = e;
   }
 }
-class x extends simple_git_dist_A {
+class dist_x extends simple_git_dist_A {
   constructor(e, n, r) {
     super(e, r), this.task = e, this.plugin = n, Object.setPrototypeOf(this, new.target.prototype);
   }
@@ -64965,32 +64966,32 @@ class simple_git_dist_F extends simple_git_dist_A {
     super(void 0, n || String(e)), this.git = e;
   }
 }
-class simple_git_dist_qe extends simple_git_dist_A {
+class dist_qe extends simple_git_dist_A {
   constructor(e) {
     super(void 0, e);
   }
 }
 const simple_git_dist_G = "\0", simple_git_dist_V = () => {
 };
-function simple_git_dist_We(t) {
+function dist_We(t) {
   return typeof t != "function" ? simple_git_dist_V : t;
 }
-function simple_git_dist_Ke(t) {
+function dist_Ke(t) {
   return typeof t == "function" && t !== simple_git_dist_V;
 }
-function simple_git_dist_He(t, e) {
+function dist_He(t, e) {
   const n = t.indexOf(e);
   return n <= 0 ? [t, ""] : [t.substr(0, n), t.substr(n + 1)];
 }
-function simple_git_dist_Ve(t, e = 0) {
-  return dist_Ut(t) && t.length > e ? t[e] : void 0;
+function dist_Ve(t, e = 0) {
+  return Ut(t) && t.length > e ? t[e] : void 0;
 }
 function simple_git_dist_M(t, e = 0) {
-  if (dist_Ut(t) && t.length > e)
+  if (Ut(t) && t.length > e)
     return t[t.length - 1 - e];
 }
-function dist_Ut(t) {
-  return dist_zt(t);
+function Ut(t) {
+  return zt(t);
 }
 function simple_git_dist_Y(t = "", e = !0, n = `
 `) {
@@ -65002,16 +65003,16 @@ function simple_git_dist_Y(t = "", e = !0, n = `
 function dist_lt(t, e) {
   return simple_git_dist_Y(t, !0).map((n) => e(n));
 }
-function dist_Ft(t) {
+function Ft(t) {
   return (0,dist.exists)(t, dist.FOLDER);
 }
 function simple_git_dist_O(t, e) {
   return Array.isArray(t) ? t.includes(e) || t.push(e) : t.add(e), e;
 }
-function dist_Ye(t, e) {
+function Ye(t, e) {
   return Array.isArray(t) && !t.includes(e) && t.push(e), t;
 }
-function dist_ht(t, e) {
+function ht(t, e) {
   if (Array.isArray(t)) {
     const n = t.indexOf(e);
     n >= 0 && t.splice(n, 1);
@@ -65019,17 +65020,17 @@ function dist_ht(t, e) {
     t.delete(e);
   return e;
 }
-const dist_mt = Object.prototype.toString.call.bind(Object.prototype.toString);
+const mt = Object.prototype.toString.call.bind(Object.prototype.toString);
 function dist_(t) {
   return Array.isArray(t) ? t : [t];
 }
-function dist_Gt(t) {
+function Gt(t) {
   return t.replace(/[\s-]+(.)/g, (e, n) => n.toUpperCase());
 }
 function simple_git_dist_j(t) {
   return dist_(t).map((e) => e instanceof String ? e : String(e));
 }
-function y(t, e = 0) {
+function dist_y(t, e = 0) {
   if (t == null)
     return e;
   const n = parseInt(t, 10);
@@ -65041,26 +65042,26 @@ function simple_git_dist_z(t, e) {
     n.push(e, t[r]);
   return n;
 }
-function dist_q(t) {
+function simple_git_dist_q(t) {
   return (Array.isArray(t) ? Buffer.concat(t) : t).toString("utf-8");
 }
-function dist_Qe(t) {
+function Qe(t) {
   return t ? Buffer.isBuffer(t) ? t.length : Buffer.byteLength(t) : 0;
 }
-function dist_Xe(t, e) {
+function Xe(t, e) {
   const n = {};
   return e.forEach((r) => {
     t[r] !== void 0 && (n[r] = t[r]);
   }), n;
 }
-function dist_Tt(t = 0) {
+function Tt(t = 0) {
   return new Promise((e) => setTimeout(e, t));
 }
-function dist_kt(t) {
+function kt(t) {
   if (t !== !1)
     return t;
 }
-function w(t, e, n) {
+function dist_w(t, e, n) {
   return e(t) ? t : arguments.length > 2 ? n : void 0;
 }
 const simple_git_dist_Q = (t) => Array.isArray(t);
@@ -65068,14 +65069,14 @@ function dist_ut(t, e) {
   const n = dist_r(t) ? "string" : typeof t;
   return /number|string|boolean/.test(n) && (!e || !e.includes(n));
 }
-const p = (t) => typeof t == "string" || dist_r(t), dist_Je = (t) => p(t) || Buffer.isBuffer(t), dist_W = (t) => p(t) || Array.isArray(t) && t.every(p);
-function dist_pt(t) {
-  return !!t && dist_mt(t) === "[object Object]";
+const dist_p = (t) => typeof t == "string" || dist_r(t), Je = (t) => dist_p(t) || Buffer.isBuffer(t), simple_git_dist_W = (t) => dist_p(t) || Array.isArray(t) && t.every(dist_p);
+function pt(t) {
+  return !!t && mt(t) === "[object Object]";
 }
-function dist_Ze(t) {
+function Ze(t) {
   return typeof t == "function";
 }
-const dist_zt = (t) => t == null || "number|boolean|function".includes(typeof t) ? !1 : typeof t.length == "number";
+const zt = (t) => t == null || "number|boolean|function".includes(typeof t) ? !1 : typeof t.length == "number";
 var simple_git_dist_X = /* @__PURE__ */ ((t) => (t[t.SUCCESS = 0] = "SUCCESS", t[t.ERROR = 1] = "ERROR", t[t.NOT_FOUND = -2] = "NOT_FOUND", t[t.UNCLEAN = 128] = "UNCLEAN", t))(simple_git_dist_X || {});
 class simple_git_dist_K {
   constructor(e, n) {
@@ -65114,21 +65115,21 @@ class simple_git_dist_N extends l {
     (e > 0 || n.length > 1) && super.pushMatch(e, n);
   }
 }
-const en = {
+const dist_en = {
   binary: "git",
   maxConcurrentProcesses: 5,
   config: [],
   trimmed: !1
 };
-function nn(...t) {
+function dist_nn(...t) {
   const e = process.cwd(), n = Object.assign(
-    { baseDir: e, ...en },
+    { baseDir: e, ...dist_en },
     ...t.filter((r) => typeof r == "object" && r)
   );
   return n.baseDir = n.baseDir || e, n.trimmed = n.trimmed === !0, n;
 }
-function dist_qt(t, e = []) {
-  return dist_pt(t) ? Object.keys(t).reduce((n, r) => {
+function qt(t, e = []) {
+  return pt(t) ? Object.keys(t).reduce((n, r) => {
     const s = t[r];
     if (dist_r(s))
       n.push(s);
@@ -65142,28 +65143,28 @@ function dist_qt(t, e = []) {
     return n;
   }, e) : e;
 }
-function dist_m(t, e = 0, n = !1) {
+function simple_git_dist_m(t, e = 0, n = !1) {
   const r = [];
   for (let s = 0, o = e < 0 ? t.length : e; s < o; s++)
     "string|number".includes(typeof t[s]) && r.push(String(t[s]));
-  return dist_qt(dist_dt(t), r), n || r.push(...rn(t)), r;
+  return qt(dist_dt(t), r), n || r.push(...dist_rn(t)), r;
 }
-function rn(t) {
+function dist_rn(t) {
   const e = typeof simple_git_dist_M(t) == "function";
-  return simple_git_dist_j(w(simple_git_dist_M(t, e ? 1 : 0), simple_git_dist_Q, []));
+  return simple_git_dist_j(dist_w(simple_git_dist_M(t, e ? 1 : 0), simple_git_dist_Q, []));
 }
 function dist_dt(t) {
-  const e = dist_Ze(simple_git_dist_M(t));
-  return w(simple_git_dist_M(t, e ? 1 : 0), dist_pt);
+  const e = Ze(simple_git_dist_M(t));
+  return dist_w(simple_git_dist_M(t, e ? 1 : 0), pt);
 }
 function dist_u(t, e = !0) {
-  const n = simple_git_dist_We(simple_git_dist_M(t));
-  return e || simple_git_dist_Ke(n) ? n : void 0;
+  const n = dist_We(simple_git_dist_M(t));
+  return e || dist_Ke(n) ? n : void 0;
 }
-function dist_t(t, e) {
+function _t(t, e) {
   return t(e.stdOut, e.stdErr);
 }
-function dist_S(t, e, n, r = !0) {
+function simple_git_dist_S(t, e, n, r = !0) {
   return dist_(n).forEach((s) => {
     for (let o = simple_git_dist_Y(s, r), i = 0, a = o.length; i < a; i++) {
       const c = (h = 0) => {
@@ -65174,12 +65175,12 @@ function dist_S(t, e, n, r = !0) {
     }
   }), t;
 }
-var sn = /* @__PURE__ */ (/* unused pure expression or super */ null && (((t) => (t.BARE = "bare", t.IN_TREE = "tree", t.IS_REPO_ROOT = "root", t))(sn || {})));
-const dist_gt = ({ exitCode: t }, e, n, r) => {
+var dist_sn = /* @__PURE__ */ (/* unused pure expression or super */ null && (((t) => (t.BARE = "bare", t.IN_TREE = "tree", t.IS_REPO_ROOT = "root", t))(dist_sn || {})));
+const gt = ({ exitCode: t }, e, n, r) => {
   if (t === simple_git_dist_X.UNCLEAN && dist_cn(e))
     return n(Buffer.from("false"));
   r(e);
-}, dist_Wt = (t) => t.trim() === "true";
+}, Wt = (t) => t.trim() === "true";
 function dist_on(t) {
   switch (t) {
     case "bare":
@@ -65190,15 +65191,15 @@ function dist_on(t) {
   return {
     commands: ["rev-parse", "--is-inside-work-tree"],
     format: "utf-8",
-    onError: dist_gt,
-    parser: dist_Wt
+    onError: gt,
+    parser: Wt
   };
 }
 function dist_an() {
   return {
     commands: ["rev-parse", "--git-dir"],
     format: "utf-8",
-    onError: dist_gt,
+    onError: gt,
     parser(e) {
       return /^\.(git)?$/.test(e.trim());
     }
@@ -65208,44 +65209,44 @@ function dist_un() {
   return {
     commands: ["rev-parse", "--is-bare-repository"],
     format: "utf-8",
-    onError: dist_gt,
-    parser: dist_Wt
+    onError: gt,
+    parser: Wt
   };
 }
 function dist_cn(t) {
   return /(Not a git repository|Kein Git-Repository)/i.test(String(t));
 }
-class dist_fn {
+class fn {
   constructor(e) {
     this.paths = [], this.files = [], this.folders = [], this.dryRun = e;
   }
 }
-const dist_ln = /^[a-z]+\s*/i, dist_hn = /^[a-z]+\s+[a-z]+\s*/i, dist_mn = /\/$/;
-function dist_pn(t, e) {
-  const n = new dist_fn(t), r = t ? dist_hn : dist_ln;
+const dist_ln = /^[a-z]+\s*/i, hn = /^[a-z]+\s+[a-z]+\s*/i, mn = /\/$/;
+function pn(t, e) {
+  const n = new fn(t), r = t ? hn : dist_ln;
   return simple_git_dist_Y(e).forEach((s) => {
     const o = s.replace(r, "");
-    n.paths.push(o), (dist_mn.test(o) ? n.folders : n.files).push(o);
+    n.paths.push(o), (mn.test(o) ? n.folders : n.files).push(o);
   }), n;
 }
-const dist_Kt = [];
+const Kt = [];
 function dist_dn(t) {
   return {
-    commands: dist_Kt,
+    commands: Kt,
     format: "empty",
     parser: t
   };
 }
-function dist_b(t) {
+function simple_git_dist_b(t) {
   return {
-    commands: dist_Kt,
+    commands: Kt,
     format: "empty",
     parser() {
-      throw typeof t == "string" ? new simple_git_dist_qe(t) : t;
+      throw typeof t == "string" ? new dist_qe(t) : t;
     }
   };
 }
-function g(t, e = !1) {
+function dist_g(t, e = !1) {
   return {
     commands: t,
     format: "utf-8",
@@ -65254,7 +65255,7 @@ function g(t, e = !1) {
     }
   };
 }
-function dist_Ht(t) {
+function Ht(t) {
   return {
     commands: t,
     format: "buffer",
@@ -65263,49 +65264,49 @@ function dist_Ht(t) {
     }
   };
 }
-function dist_gn(t) {
+function gn(t) {
   return t.format === "buffer";
 }
-function dist_vt(t) {
+function vt(t) {
   return t.format === "empty" || !t.commands.length;
 }
-const yn = "Git clean interactive mode is not supported", dist_wn = 'Git clean mode parameter ("n" or "f") is required', dist_bn = "Git clean unknown option found in: ";
-var dist_Vt = /* @__PURE__ */ ((t) => (t.DRY_RUN = "n", t.FORCE = "f", t.IGNORED_INCLUDED = "x", t.IGNORED_ONLY = "X", t.EXCLUDING = "e", t.QUIET = "q", t.RECURSIVE = "d", t))(dist_Vt || {});
-const dist_Yt = /* @__PURE__ */ new Set([
+const yn = "Git clean interactive mode is not supported", wn = 'Git clean mode parameter ("n" or "f") is required', bn = "Git clean unknown option found in: ";
+var Vt = /* @__PURE__ */ ((t) => (t.DRY_RUN = "n", t.FORCE = "f", t.IGNORED_INCLUDED = "x", t.IGNORED_ONLY = "X", t.EXCLUDING = "e", t.QUIET = "q", t.RECURSIVE = "d", t))(Vt || {});
+const Yt = /* @__PURE__ */ new Set([
   "i",
-  ...simple_git_dist_j(Object.values(dist_Vt))
+  ...simple_git_dist_j(Object.values(Vt))
 ]);
 function Tn(t, e) {
-  const { cleanMode: n, options: r, valid: s } = dist_vn(t);
-  return n ? s.options ? (r.push(...e), r.some(Rn) ? dist_b(yn) : dist_kn(n, r)) : dist_b(dist_bn + JSON.stringify(t)) : dist_b(dist_wn);
+  const { cleanMode: n, options: r, valid: s } = vn(t);
+  return n ? s.options ? (r.push(...e), r.some(Rn) ? simple_git_dist_b(yn) : kn(n, r)) : simple_git_dist_b(bn + JSON.stringify(t)) : simple_git_dist_b(wn);
 }
-function dist_kn(t, e) {
+function kn(t, e) {
   return {
     commands: ["clean", `-${t}`, ...e],
     format: "utf-8",
     parser(r) {
-      return dist_pn(t === "n", r);
+      return pn(t === "n", r);
     }
   };
 }
 function _n(t) {
-  return Array.isArray(t) && t.every((e) => dist_Yt.has(e));
+  return Array.isArray(t) && t.every((e) => Yt.has(e));
 }
-function dist_vn(t) {
+function vn(t) {
   let e, n = [], r = { cleanMode: !1, options: !0 };
   return t.replace(/[^a-z]i/g, "").split("").forEach((s) => {
-    dist_En(s) ? (e = s, r.cleanMode = !0) : r.options = r.options && dist_Sn(n[n.length] = `-${s}`);
+    En(s) ? (e = s, r.cleanMode = !0) : r.options = r.options && Sn(n[n.length] = `-${s}`);
   }), {
     cleanMode: e,
     options: n,
     valid: r
   };
 }
-function dist_En(t) {
+function En(t) {
   return t === "f" || t === "n";
 }
-function dist_Sn(t) {
-  return /^-[a-z]$/i.test(t) && dist_Yt.has(t.charAt(1));
+function Sn(t) {
+  return /^-[a-z]$/i.test(t) && Yt.has(t.charAt(1));
 }
 function Rn(t) {
   return /^-[^\-]/.test(t) ? t.indexOf("i") > 0 : t === "--interactive";
@@ -65329,16 +65330,16 @@ class On {
     Object.hasOwn(s, n) ? Array.isArray(s[n]) ? s[n].push(r) : s[n] = [s[n], r] : s[n] = r, this._all = void 0;
   }
 }
-function dist_Cn(t) {
+function Cn(t) {
   const e = new On();
-  for (const n of dist_Qt(t))
+  for (const n of Qt(t))
     e.addValue(n.file, String(n.key), n.value);
   return e;
 }
 function An(t, e) {
   let n = null;
   const r = [], s = /* @__PURE__ */ new Map();
-  for (const o of dist_Qt(t, e))
+  for (const o of Qt(t, e))
     o.key === e && (r.push(n = o.value), s.has(o.file) || s.set(o.file, []), s.get(o.file).push(n));
   return {
     key: e,
@@ -65348,26 +65349,26 @@ function An(t, e) {
     values: r
   };
 }
-function dist_xn(t) {
+function xn(t) {
   return t.replace(/^(file):/, "");
 }
-function* dist_Qt(t, e = null) {
+function* Qt(t, e = null) {
   const n = t.split("\0");
   for (let r = 0, s = n.length - 1; r < s; ) {
-    const o = dist_xn(n[r++]);
+    const o = xn(n[r++]);
     let i = n[r++], a = e;
     if (i.includes(`
 `)) {
-      const c = simple_git_dist_He(i, `
+      const c = dist_He(i, `
 `);
       a = c[0], i = c[1];
     }
     yield { file: o, key: a, value: i };
   }
 }
-var dist_Xt = /* @__PURE__ */ ((t) => (t.system = "system", t.global = "global", t.local = "local", t.worktree = "worktree", t))(dist_Xt || {});
+var Xt = /* @__PURE__ */ ((t) => (t.system = "system", t.global = "global", t.local = "local", t.worktree = "worktree", t))(Xt || {});
 function simple_git_dist_Z(t, e) {
-  return typeof t == "string" && Object.hasOwn(dist_Xt, t) ? t : e;
+  return typeof t == "string" && Object.hasOwn(Xt, t) ? t : e;
 }
 function $n(t, e, n, r) {
   const s = ["config", `--${r}`];
@@ -65395,7 +65396,7 @@ function Pn(t) {
     commands: e,
     format: "utf-8",
     parser(n) {
-      return dist_Cn(n);
+      return Cn(n);
     }
   };
 }
@@ -65430,35 +65431,35 @@ function Mn() {
     }
   };
 }
-var dist_Jt = /* @__PURE__ */ ((t) => (t.ADDED = "A", t.COPIED = "C", t.DELETED = "D", t.MODIFIED = "M", t.RENAMED = "R", t.CHANGED = "T", t.UNMERGED = "U", t.UNKNOWN = "X", t.BROKEN = "B", t))(dist_Jt || {});
-const Dn = new Set(Object.values(dist_Jt));
+var Jt = /* @__PURE__ */ ((t) => (t.ADDED = "A", t.COPIED = "C", t.DELETED = "D", t.MODIFIED = "M", t.RENAMED = "R", t.CHANGED = "T", t.UNMERGED = "U", t.UNKNOWN = "X", t.BROKEN = "B", t))(Jt || {});
+const Dn = new Set(Object.values(Jt));
 function Ln(t) {
   return Dn.has(t);
 }
-var dist_Et, dist_St;
-const jn = ["-h"], dist_B = /* @__PURE__ */ Symbol("grepQuery"), dist_U = /* @__PURE__ */ Symbol("grepTrees");
-class dist_Zt {
+var Et, St;
+const jn = ["-h"], simple_git_dist_B = /* @__PURE__ */ Symbol("grepQuery"), dist_U = /* @__PURE__ */ Symbol("grepTrees");
+class Zt {
   constructor() {
-    this[dist_St] = [], this[dist_Et] = [];
+    this[St] = [], this[Et] = [];
   }
-  *[(dist_St = dist_B, dist_Et = dist_U, Symbol.iterator)]() {
-    yield* this[dist_B], yield* this[dist_U];
+  *[(St = simple_git_dist_B, Et = dist_U, Symbol.iterator)]() {
+    yield* this[simple_git_dist_B], yield* this[dist_U];
   }
   and(...e) {
-    return e.length && this[dist_B].push("--and", "(", ...simple_git_dist_z(e, "-e"), ")"), this;
+    return e.length && this[simple_git_dist_B].push("--and", "(", ...simple_git_dist_z(e, "-e"), ")"), this;
   }
   param(...e) {
-    return this[dist_B].push(...simple_git_dist_z(e, "-e")), this;
+    return this[simple_git_dist_B].push(...simple_git_dist_z(e, "-e")), this;
   }
   tree(...e) {
     return this[dist_U].push(...e), this;
   }
 }
 function Bn(...t) {
-  return new dist_Zt().param(...t);
+  return new Zt().param(...t);
 }
 function In(t) {
-  return t instanceof dist_Zt ? t[dist_U] : [];
+  return t instanceof Zt ? t[dist_U] : [];
 }
 function Un(t, e) {
   const n = [...e].sort((r, s) => s.length - r.length).find((r) => t.startsWith(`${r}:`));
@@ -65469,7 +65470,7 @@ function Fn(t, e) {
   return dist_lt(t, (s) => {
     const [o, i, a] = s.split(simple_git_dist_G), { path: c, tree: h } = Un(o, e);
     n.add(c), (r[c] = r[c] || []).push({
-      line: y(i),
+      line: dist_y(i),
       path: c,
       preview: a,
       ...h !== void 0 && { tree: h }
@@ -65482,18 +65483,18 @@ function Fn(t, e) {
 function Gn() {
   return {
     grep(t) {
-      const e = dist_u(arguments), n = dist_m(arguments);
+      const e = dist_u(arguments), n = simple_git_dist_m(arguments);
       for (const i of jn)
         if (n.includes(i))
           return this._runTask(
-            dist_b(`git.grep: use of "${i}" is not supported.`),
+            simple_git_dist_b(`git.grep: use of "${i}" is not supported.`),
             e
           );
       typeof t == "string" && (t = Bn().param(t));
       const r = In(t), s = r.find((i) => !i || i.startsWith("-"));
       if (s !== void 0)
         return this._runTask(
-          dist_b(`git.grep: invalid tree "${s}"`),
+          simple_git_dist_b(`git.grep: invalid tree "${s}"`),
           e
         );
       const o = ["grep", "--null", "-n", "--full-name", ...n, ...t];
@@ -65514,7 +65515,7 @@ var simple_git_dist_te = /* @__PURE__ */ ((t) => (t.MIXED = "mixed", t.SOFT = "s
 const zn = simple_git_dist_j(Object.values(simple_git_dist_te));
 function qn(t, e) {
   const n = ["reset"];
-  return simple_git_dist_ee(t) && n.push(`--${t}`), n.push(...e), g(n);
+  return simple_git_dist_ee(t) && n.push(`--${t}`), n.push(...e), dist_g(n);
 }
 function Wn(t) {
   if (simple_git_dist_ee(t))
@@ -65528,12 +65529,12 @@ function Wn(t) {
 function simple_git_dist_ee(t) {
   return typeof t == "string" && zn.includes(t);
 }
-debug_src.formatters.L = (t) => String(dist_zt(t) ? t.length : "-");
-debug_src.formatters.B = (t) => Buffer.isBuffer(t) ? t.toString("utf8") : dist_mt(t);
+debug_src.formatters.L = (t) => String(zt(t) ? t.length : "-");
+debug_src.formatters.B = (t) => Buffer.isBuffer(t) ? t.toString("utf8") : mt(t);
 function Kn() {
   return debug_src("simple-git");
 }
-function dist_Rt(t, e, n) {
+function Rt(t, e, n) {
   return !e || !String(e).replace(/\s*/, "") ? n ? (r, ...s) => {
     t(r, ...s), n(r, ...s);
   } : t : (r, ...s) => {
@@ -65547,7 +65548,7 @@ function Hn(t, e, { namespace: n }) {
   return r.startsWith(n) ? r.substr(n.length + 1) : r || n;
 }
 function simple_git_dist_$(t, e, n, r = Kn()) {
-  const s = t && `[${t}]` || "", o = [], i = typeof e == "string" ? r.extend(e) : e, a = Hn(w(e, p), i, r);
+  const s = t && `[${t}]` || "", o = [], i = typeof e == "string" ? r.extend(e) : e, a = Hn(dist_w(e, dist_p), i, r);
   return h(n);
   function c(d, T) {
     return simple_git_dist_O(
@@ -65556,7 +65557,7 @@ function simple_git_dist_$(t, e, n, r = Kn()) {
     );
   }
   function h(d) {
-    const T = d && `[${d}]` || "", k = i && dist_Rt(i, T) || simple_git_dist_V, R = dist_Rt(r, `${s} ${T}`, k);
+    const T = d && `[${d}]` || "", k = i && Rt(i, T) || simple_git_dist_V, R = Rt(r, `${s} ${T}`, k);
     return Object.assign(i ? k : R, {
       label: t,
       sibling: c,
@@ -65636,7 +65637,7 @@ class Vn {
     const n = await this._scheduler.next(), r = () => this._queue.complete(e);
     try {
       const { logger: s } = this._queue.attempt(e);
-      return await (dist_vt(e) ? this.attemptEmptyTask(e, s) : this.attemptRemoteTask(e, s));
+      return await (vt(e) ? this.attemptEmptyTask(e, s) : this.attemptRemoteTask(e, s));
     } catch (s) {
       throw this.onFatalException(e, s);
     } finally {
@@ -65659,7 +65660,7 @@ class Vn {
       this.outputHandler,
       n.step("SPAWN")
     ), i = await this.handleTaskData(e, s, o, n.step("HANDLE"));
-    return n("passing response to task's parser as a %s", e.format), dist_gn(e) ? dist_t(e.parser, i) : dist_t(e.parser, i.asStrings());
+    return n("passing response to task's parser as a %s", e.format), gn(e) ? _t(e.parser, i) : _t(e.parser, i.asStrings());
   }
   async attemptEmptyTask(e, n) {
     return n("empty task bypassing child process to call to task's parser"), e.parser(this);
@@ -65681,7 +65682,7 @@ class Vn {
           r,
           T,
           (k) => {
-            s.info("custom error handler treated as success"), s("custom error returned a %s", dist_mt(k)), h(
+            s.info("custom error handler treated as success"), s("custom error returned a %s", mt(k)), h(
               new simple_git_dist_K(
                 Array.isArray(k) ? Buffer.concat(k) : k,
                 Buffer.concat(c)
@@ -65730,10 +65731,10 @@ class Vn {
       const k = __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_spawn__(n, r, a);
       k.stdout.on(
         "data",
-        dist_Ot(h, "stdOut", o, i.step("stdOut"))
+        Ot(h, "stdOut", o, i.step("stdOut"))
       ), k.stderr.on(
         "data",
-        dist_Ot(d, "stdErr", o, i.step("stdErr"))
+        Ot(d, "stdErr", o, i.step("stdErr"))
       ), k.on("error", Yn(d, o)), s && (o("Passing child process stdOut/stdErr to custom outputHandler"), s(n, k.stdout, k.stderr, [...r])), this._plugins.exec("spawn.after", void 0, {
         ...this.taskContext(e, r),
         spawned: k,
@@ -65762,10 +65763,10 @@ class Vn {
   }
   taskContext(e, n) {
     return {
-      method: String(simple_git_dist_Ve(e.commands) || ""),
+      method: String(dist_Ve(e.commands) || ""),
       commands: n,
       env: { ...this.env },
-      input: dist_vt(e) ? void 0 : e.input
+      input: vt(e) ? void 0 : e.input
     };
   }
 }
@@ -65774,7 +65775,7 @@ function Yn(t, e) {
     e("[ERROR] child process exception %o", n), t.push(Buffer.from(String(n.stack), "ascii"));
   };
 }
-function dist_Ot(t, e, n, r) {
+function Ot(t, e, n, r) {
   return (s) => {
     n("%s received %L bytes", e, s), r("%B", s), t.push(s);
   };
@@ -65798,76 +65799,76 @@ function Xn(t, e, n = simple_git_dist_V) {
   };
   e.then(r, s);
 }
-function dist_Ct(t, e) {
+function Ct(t, e) {
   return dist_dn((n) => {
-    if (!dist_Ft(t))
+    if (!Ft(t))
       throw new Error(`Git.cwd: cannot change to non-directory "${t}"`);
     return (e || n).cwd = t;
   });
 }
 function dist_tt(t) {
   const e = ["checkout", ...t];
-  return e[1] === "-b" && e.includes("-B") && (e[1] = dist_ht(e, "-B")), g(e);
+  return e[1] === "-b" && e.includes("-B") && (e[1] = ht(e, "-B")), dist_g(e);
 }
 function Jn() {
   return {
     checkout() {
       return this._runTask(
-        dist_tt(dist_m(arguments, 1)),
+        dist_tt(simple_git_dist_m(arguments, 1)),
         dist_u(arguments)
       );
     },
     checkoutBranch(t, e) {
       return this._runTask(
-        dist_tt(["-b", t, e, ...dist_m(arguments)]),
+        dist_tt(["-b", t, e, ...simple_git_dist_m(arguments)]),
         dist_u(arguments)
       );
     },
     checkoutLocalBranch(t) {
       return this._runTask(
-        dist_tt(["-b", t, ...dist_m(arguments)]),
+        dist_tt(["-b", t, ...simple_git_dist_m(arguments)]),
         dist_u(arguments)
       );
     }
   };
 }
-const dist_ne = (t, e, n) => {
+const simple_git_dist_ne = (t, e, n) => {
   const r = ["clone", ...n];
-  return p(t) && r.push(dist_c(t)), p(e) && r.push(dist_c(e)), g(r);
-}, Zn = (t, e, n) => (simple_git_dist_O(n, "--mirror"), dist_ne(t, e, n));
-function dist_At(t, e, n, ...r) {
-  return p(n) ? e(n, w(r[0], p), dist_m(arguments)) : dist_b(`git.${t}() requires a string 'repoPath'`);
+  return dist_p(t) && r.push(dist_c(t)), dist_p(e) && r.push(dist_c(e)), dist_g(r);
+}, Zn = (t, e, n) => (simple_git_dist_O(n, "--mirror"), simple_git_dist_ne(t, e, n));
+function At(t, e, n, ...r) {
+  return dist_p(n) ? e(n, dist_w(r[0], dist_p), simple_git_dist_m(arguments)) : simple_git_dist_b(`git.${t}() requires a string 'repoPath'`);
 }
 function dist_tr() {
   return {
     clone(t, ...e) {
       return this._runTask(
-        dist_At("clone", dist_ne, w(t, p), ...e),
+        At("clone", simple_git_dist_ne, dist_w(t, dist_p), ...e),
         dist_u(arguments)
       );
     },
     mirror(t, ...e) {
       return this._runTask(
-        dist_At("mirror", Zn, w(t, p), ...e),
+        At("mirror", Zn, dist_w(t, dist_p), ...e),
         dist_u(arguments)
       );
     }
   };
 }
-function er(t, e, n = !1) {
-  if (!dist_Ge(t))
-    return dist_b(
+function dist_er(t, e, n = !1) {
+  if (!Ge(t))
+    return simple_git_dist_b(
       "git.cmd must be used as a tagged template literal, for example git.cmd`status`, use git.raw to supply an array of arguments"
     );
   try {
-    return g(dist_He(t, e), n);
+    return dist_g(He(t, e), n);
   } catch (r) {
-    if (r instanceof dist_Re)
-      return dist_b(`git.cmd: ${r.message}`);
+    if (r instanceof Re)
+      return simple_git_dist_b(`git.cmd: ${r.message}`);
     throw r;
   }
 }
-const nr = [
+const dist_nr = [
   new l(/^\[([^\s]+)( \([^)]+\))? ([^\]]+)/, (t, [e, n, r]) => {
     t.branch = e, t.commit = r, t.root = !!n;
   }),
@@ -65894,7 +65895,7 @@ const nr = [
   )
 ];
 function dist_rr(t) {
-  return dist_S({
+  return simple_git_dist_S({
     author: null,
     branch: "",
     commit: "",
@@ -65904,9 +65905,9 @@ function dist_rr(t) {
       insertions: 0,
       deletions: 0
     }
-  }, nr, t);
+  }, dist_nr, t);
 }
-function sr(t, e, n) {
+function dist_sr(t, e, n) {
   return {
     commands: [
       "-c",
@@ -65920,27 +65921,27 @@ function sr(t, e, n) {
     parser: dist_rr
   };
 }
-function or() {
+function dist_or() {
   return {
     commit(e, ...n) {
-      const r = dist_u(arguments), s = t(e) || sr(
+      const r = dist_u(arguments), s = t(e) || dist_sr(
         dist_(e),
-        dist_(w(n[0], dist_W, [])),
+        dist_(dist_w(n[0], simple_git_dist_W, [])),
         [
-          ...simple_git_dist_j(w(n[1], simple_git_dist_Q, [])),
-          ...dist_m(arguments, 0, !0)
+          ...simple_git_dist_j(dist_w(n[1], simple_git_dist_Q, [])),
+          ...simple_git_dist_m(arguments, 0, !0)
         ]
       );
       return this._runTask(s, r);
     }
   };
   function t(e) {
-    return !dist_W(e) && dist_b(
+    return !simple_git_dist_W(e) && simple_git_dist_b(
       "git.commit: requires the commit message to be supplied as a string/string[]"
     );
   }
 }
-function ir() {
+function dist_ir() {
   return {
     count: 0,
     garbage: 0,
@@ -65952,31 +65953,31 @@ function ir() {
     sizePack: 0
   };
 }
-const ar = new l(
+const dist_ar = new l(
   /([a-z-]+): (\d+)$/,
   (t, [e, n]) => {
-    const r = dist_Gt(e);
-    Object.hasOwn(t, r) && (t[r] = y(n));
+    const r = Gt(e);
+    Object.hasOwn(t, r) && (t[r] = dist_y(n));
   }
 );
-function ur() {
+function dist_ur() {
   return {
     countObjects() {
       return this._runTask({
         commands: ["count-objects", "--verbose"],
         format: "utf-8",
         parser(t) {
-          return dist_S(ir(), [ar], t);
+          return simple_git_dist_S(dist_ir(), [dist_ar], t);
         }
       });
     }
   };
 }
-function cr() {
+function dist_cr() {
   return {
     emptyTreeCommit() {
       return this._runTask(
-        g(["hash-object", "-t", "tree", "/dev/null"], !0),
+        dist_g(["hash-object", "-t", "tree", "/dev/null"], !0),
         dist_u(arguments)
       );
     }
@@ -65986,17 +65987,17 @@ function fr() {
   return {
     firstCommit() {
       return this._runTask(
-        g(["rev-list", "--max-parents=0", "HEAD"], !0),
+        dist_g(["rev-list", "--max-parents=0", "HEAD"], !0),
         dist_u(arguments)
       );
     }
   };
 }
-function lr(t, e) {
+function dist_lr(t, e) {
   const n = ["hash-object", t];
-  return e && n.push("-w"), g(n, !0);
+  return e && n.push("-w"), dist_g(n, !0);
 }
-class et {
+class dist_et {
   constructor(e, n, r, s) {
     this.bare = e, this.path = n, this.existing = r, this.gitDir = s;
   }
@@ -66006,9 +66007,9 @@ function pr(t, e, n) {
   const r = String(n).trim();
   let s;
   if (s = hr.exec(r))
-    return new et(t, e, !1, s[1]);
+    return new dist_et(t, e, !1, s[1]);
   if (s = mr.exec(r))
-    return new et(t, e, !0, s[1]);
+    return new dist_et(t, e, !0, s[1]);
   let o = "";
   const i = r.split(" ");
   for (; i.length; )
@@ -66016,15 +66017,15 @@ function pr(t, e, n) {
       o = i.join(" ");
       break;
     }
-  return new et(t, e, /^re/i.test(r), o);
+  return new dist_et(t, e, /^re/i.test(r), o);
 }
 const simple_git_dist_re = "--bare";
-function dr(t) {
+function dist_dr(t) {
   return t.includes(simple_git_dist_re);
 }
 function gr(t = !1, e, n) {
   const r = ["init", ...n];
-  return t && !dr(r) && r.splice(1, 0, simple_git_dist_re), {
+  return t && !dist_dr(r) && r.splice(1, 0, simple_git_dist_re), {
     commands: r,
     format: "utf-8",
     parser(s) {
@@ -66033,14 +66034,14 @@ function gr(t = !1, e, n) {
   };
 }
 function yr(t) {
-  return t === void 0 ? dist_b("interpretTrailers called without input content") : {
+  return t === void 0 ? simple_git_dist_b("interpretTrailers called without input content") : {
     format: "utf-8",
     parser(e) {
       return Object.fromEntries(
         dist_lt(e, (n) => {
           const r = n.indexOf(":");
           return [
-            dist_Gt(n.substring(0, r).toLowerCase()),
+            Gt(n.substring(0, r).toLowerCase()),
             n.substring(r + 2).trim()
           ];
         })
@@ -66054,7 +66055,7 @@ function wr() {
   return {
     interpretTrailers(t) {
       return this._runTask(
-        yr(w(t, dist_Je)),
+        yr(dist_w(t, Je)),
         dist_u(arguments)
       );
     }
@@ -66062,7 +66063,7 @@ function wr() {
 }
 var dist_C = /* @__PURE__ */ ((t) => (t.NONE = "", t.STAT = "--stat", t.NUM_STAT = "--numstat", t.NAME_ONLY = "--name-only", t.NAME_STATUS = "--name-status", t))(dist_C || {});
 const simple_git_dist_se = /^--(stat|numstat|name-only|name-status)(=|$)/;
-function dist_yt(t) {
+function yt(t) {
   for (let e = 0; e < t.length; e++) {
     const n = simple_git_dist_se.exec(t[e]);
     if (n)
@@ -66078,13 +66079,13 @@ class Tr {
     this.changed = 0, this.deletions = 0, this.insertions = 0, this.files = [];
   }
 }
-const dist_xt = [
+const xt = [
   new l(
     /^(.+)\s+\|\s+(\d+)(\s+[+\-]+)?$/,
     (t, [e, n, r = ""]) => {
       t.files.push({
         file: e.trim(),
-        changes: y(n),
+        changes: dist_y(n),
         insertions: r.replace(/[^+]/g, "").length,
         deletions: r.replace(/[^-]/g, "").length,
         binary: !1
@@ -66096,8 +66097,8 @@ const dist_xt = [
     (t, [e, n, r]) => {
       t.files.push({
         file: e.trim(),
-        before: y(n),
-        after: y(r),
+        before: dist_y(n),
+        after: dist_y(r),
         binary: !0
       });
     }
@@ -66114,14 +66115,14 @@ const dist_xt = [
     /(\d+) files? changed\s*((?:, \d+ [^,]+){0,2})/,
     (t, [e, n]) => {
       const r = /(\d+) i/.exec(n), s = /(\d+) d/.exec(n);
-      t.changed = y(e), t.insertions = y(r?.[1]), t.deletions = y(s?.[1]);
+      t.changed = dist_y(e), t.insertions = dist_y(r?.[1]), t.deletions = dist_y(s?.[1]);
     }
   )
 ], kr = [
   new l(
     /(\d+)\t(\d+)\t(.+)$/,
     (t, [e, n, r]) => {
-      const s = y(e), o = y(n);
+      const s = dist_y(e), o = dist_y(n);
       t.changed++, t.insertions += s, t.deletions += o, t.files.push({
         file: r,
         changes: s + o,
@@ -66159,24 +66160,24 @@ const dist_xt = [
         insertions: 0,
         deletions: 0,
         binary: !1,
-        status: dist_kt(Ln(e) && e),
-        from: dist_kt(!!o && r !== o && r),
-        similarity: y(n)
+        status: kt(Ln(e) && e),
+        from: kt(!!o && r !== o && r),
+        similarity: dist_y(n)
       });
     }
   )
 ], Er = {
-  [dist_C.NONE]: dist_xt,
-  [dist_C.STAT]: dist_xt,
+  [dist_C.NONE]: xt,
+  [dist_C.STAT]: xt,
   [dist_C.NUM_STAT]: kr,
   [dist_C.NAME_STATUS]: vr,
   [dist_C.NAME_ONLY]: _r
 };
 function simple_git_dist_oe(t = dist_C.NONE) {
   const e = Er[t];
-  return (n) => dist_S(new Tr(), e, n, !1);
+  return (n) => simple_git_dist_S(new Tr(), e, n, !1);
 }
-const dist_ie = "òòòòòò ", simple_git_dist_ae = " òò", simple_git_dist_ue = " ò ", Sr = ["hash", "date", "message", "refs", "author_name", "author_email"];
+const simple_git_dist_ie = "òòòòòò ", simple_git_dist_ae = " òò", simple_git_dist_ue = " ò ", Sr = ["hash", "date", "message", "refs", "author_name", "author_email"];
 function Rr(t, e) {
   return e.reduce(
     (n, r, s) => (n[r] = t[s] || "", n),
@@ -66189,7 +66190,7 @@ function simple_git_dist_ce(t = simple_git_dist_ue, e = Sr, n = dist_C.NONE) {
     const o = simple_git_dist_Y(
       s.trim(),
       !1,
-      dist_ie
+      simple_git_dist_ie
     ).map(function(i) {
       const a = i.split(simple_git_dist_ae), c = Rr(a[0].split(t), e);
       return a.length > 1 && a[1].trim() && (c.diff = r(a[1])), c;
@@ -66202,26 +66203,26 @@ function simple_git_dist_ce(t = simple_git_dist_ue, e = Sr, n = dist_C.NONE) {
   };
 }
 function Or(t) {
-  let e = dist_yt(t);
+  let e = yt(t);
   const n = ["diff"];
-  return e === dist_C.NONE && (e = dist_C.STAT, n.push("--stat=4096")), n.push(...t), dist_wt(n) || {
+  return e === dist_C.NONE && (e = dist_C.STAT, n.push("--stat=4096")), n.push(...t), wt(n) || {
     commands: n,
     format: "utf-8",
     parser: simple_git_dist_oe(e)
   };
 }
-function dist_wt(t) {
+function wt(t) {
   const e = t.filter(br);
   if (e.length > 1)
-    return dist_b(
+    return simple_git_dist_b(
       `Summary flags are mutually exclusive - pick one of ${e.join(",")}`
     );
   if (e.length && t.includes("-z"))
-    return dist_b(
+    return simple_git_dist_b(
       `Summary flag ${e} parsing is not compatible with null termination option '-z'`
     );
 }
-var simple_git_dist_fe = /* @__PURE__ */ ((t) => (t[t["--pretty"] = 0] = "--pretty", t[t["max-count"] = 1] = "max-count", t[t.maxCount = 2] = "maxCount", t[t.n = 3] = "n", t[t.file = 4] = "file", t[t.format = 5] = "format", t[t.from = 6] = "from", t[t.to = 7] = "to", t[t.splitter = 8] = "splitter", t[t.symmetric = 9] = "symmetric", t[t.mailMap = 10] = "mailMap", t[t.multiLine = 11] = "multiLine", t[t.strictDate = 12] = "strictDate", t))(simple_git_dist_fe || {});
+var dist_fe = /* @__PURE__ */ ((t) => (t[t["--pretty"] = 0] = "--pretty", t[t["max-count"] = 1] = "max-count", t[t.maxCount = 2] = "maxCount", t[t.n = 3] = "n", t[t.file = 4] = "file", t[t.format = 5] = "format", t[t.from = 6] = "from", t[t.to = 7] = "to", t[t.splitter = 8] = "splitter", t[t.symmetric = 9] = "symmetric", t[t.mailMap = 10] = "mailMap", t[t.multiLine = 11] = "multiLine", t[t.strictDate = 12] = "strictDate", t))(dist_fe || {});
 function Cr(t, e) {
   const n = [], r = [];
   return Object.keys(t).forEach((s) => {
@@ -66229,10 +66230,10 @@ function Cr(t, e) {
   }), [n, r.join(e)];
 }
 function Ar(t) {
-  return Object.keys(t).reduce((e, n) => (n in simple_git_dist_fe || (e[n] = t[n]), e), {});
+  return Object.keys(t).reduce((e, n) => (n in dist_fe || (e[n] = t[n]), e), {});
 }
 function simple_git_dist_le(t = {}, e = []) {
-  const n = w(t.splitter, p, simple_git_dist_ue), r = dist_pt(t.format) ? t.format : {
+  const n = dist_w(t.splitter, dist_p, simple_git_dist_ue), r = pt(t.format) ? t.format : {
     hash: "%H",
     date: t.strictDate === !1 ? "%ai" : "%aI",
     message: "%s",
@@ -66241,21 +66242,21 @@ function simple_git_dist_le(t = {}, e = []) {
     author_name: t.mailMap !== !1 ? "%aN" : "%an",
     author_email: t.mailMap !== !1 ? "%aE" : "%ae"
   }, [s, o] = Cr(r, n), i = [], a = [
-    `--pretty=format:${dist_ie}${o}${simple_git_dist_ae}`,
+    `--pretty=format:${simple_git_dist_ie}${o}${simple_git_dist_ae}`,
     ...e
   ], c = t.n || t["max-count"] || t.maxCount;
   if (c && a.push(`--max-count=${c}`), t.from || t.to) {
     const h = t.symmetric !== !1 ? "..." : "..";
     i.push(`${t.from || ""}${h}${t.to || ""}`);
   }
-  return p(t.file) && a.push("--follow", dist_c(t.file)), dist_qt(Ar(t), a), {
+  return dist_p(t.file) && a.push("--follow", dist_c(t.file)), qt(Ar(t), a), {
     fields: s,
     splitter: n,
     commands: [...a, ...i]
   };
 }
 function xr(t, e, n) {
-  const r = simple_git_dist_ce(t, e, dist_yt(n));
+  const r = simple_git_dist_ce(t, e, yt(n));
   return {
     commands: ["log", ...n],
     format: "utf-8",
@@ -66267,8 +66268,8 @@ function $r() {
     log(...n) {
       const r = dist_u(arguments), s = simple_git_dist_le(
         dist_dt(arguments),
-        simple_git_dist_j(w(arguments[0], simple_git_dist_Q, []))
-      ), o = e(...n) || dist_wt(s.commands) || t(s);
+        simple_git_dist_j(dist_w(arguments[0], simple_git_dist_Q, []))
+      ), o = e(...n) || wt(s.commands) || t(s);
       return this._runTask(o, r);
     }
   };
@@ -66276,7 +66277,7 @@ function $r() {
     return xr(n.splitter, n.fields, n.commands);
   }
   function e(n, r) {
-    return p(n) && p(r) && dist_b(
+    return dist_p(n) && dist_p(r) && simple_git_dist_b(
       "git.log(string, string) should be replaced with git.log({ from: string, to: string })"
     );
   }
@@ -66303,7 +66304,7 @@ class Nr {
     return this.conflicts.length ? `CONFLICTS: ${this.conflicts.join(", ")}` : "OK";
   }
 }
-class simple_git_dist_he {
+class dist_he {
   constructor() {
     this.remoteMessages = {
       all: []
@@ -66338,11 +66339,11 @@ function dist_rt(t) {
     total: { count: 0, delta: 0 }
   };
 }
-function dist_$t(t) {
+function $t(t) {
   const e = /^\s*(\d+)/.exec(t), n = /delta (\d+)/i.exec(t);
   return {
-    count: y(e && e[1] || "0"),
-    delta: y(n && n[1] || "0")
+    count: dist_y(e && e[1] || "0"),
+    delta: dist_y(n && n[1] || "0")
   };
 }
 const Mr = [
@@ -66350,21 +66351,21 @@ const Mr = [
     /^remote:\s*(enumerating|counting|compressing) objects: (\d+),/i,
     (t, [e, n]) => {
       const r = e.toLowerCase(), s = dist_rt(t.remoteMessages);
-      Object.assign(s, { [r]: y(n) });
+      Object.assign(s, { [r]: dist_y(n) });
     }
   ),
   new simple_git_dist_N(
     /^remote:\s*(enumerating|counting|compressing) objects: \d+% \(\d+\/(\d+)\),/i,
     (t, [e, n]) => {
       const r = e.toLowerCase(), s = dist_rt(t.remoteMessages);
-      Object.assign(s, { [r]: y(n) });
+      Object.assign(s, { [r]: dist_y(n) });
     }
   ),
   new simple_git_dist_N(
     /total ([^,]+), reused ([^,]+), pack-reused (\d+)/i,
     (t, [e, n, r]) => {
       const s = dist_rt(t.remoteMessages);
-      s.total = dist_$t(e), s.reused = dist_$t(n), s.packReused = y(r);
+      s.total = $t(e), s.reused = $t(n), s.packReused = dist_y(r);
     }
   )
 ], Dr = [
@@ -66380,15 +66381,15 @@ const Mr = [
     [/found (\d+) vulnerabilities.+\(([^)]+)\)/i, /\s(https?:\/\/\S+)$/],
     (t, [e, n, r]) => {
       t.remoteMessages.vulnerabilities = {
-        count: y(e),
+        count: dist_y(e),
         summary: n,
         url: r
       };
     }
   )
 ];
-function simple_git_dist_me(t, e) {
-  return dist_S({ remoteMessages: new Lr() }, Dr, e);
+function dist_me(t, e) {
+  return simple_git_dist_S({ remoteMessages: new Lr() }, Dr, e);
 }
 class Lr {
   constructor() {
@@ -66416,13 +66417,13 @@ const jr = /^\s*(.+?)\s+\|\s+\d+\s*(\+*)(-*)/, Br = /(\d+)\D+((\d+)\D+\(\+\))?(\
       t.branch.local = r, t.hash.local = e, t.branch.remote = s, t.hash.remote = n;
     }
   )
-], Gr = (t, e) => dist_S(new simple_git_dist_he(), Ur, [t, e]), simple_git_dist_pe = (t, e) => Object.assign(
-  new simple_git_dist_he(),
+], Gr = (t, e) => simple_git_dist_S(new dist_he(), Ur, [t, e]), dist_pe = (t, e) => Object.assign(
+  new dist_he(),
   Gr(t, e),
-  simple_git_dist_me(t, e)
+  dist_me(t, e)
 );
 function zr(t, e) {
-  const n = dist_S(new Pr(), Fr, [t, e]);
+  const n = simple_git_dist_S(new Pr(), Fr, [t, e]);
   return n.message && n;
 }
 const qr = [
@@ -66444,8 +66445,8 @@ const qr = [
   new l(/^Automatic merge failed;\s+(.+)$/, (t, [e]) => {
     t.result = e;
   })
-], simple_git_dist_de = (t, e) => Object.assign(Wr(t), simple_git_dist_pe(t, e)), Wr = (t) => dist_S(new Nr(), qr, t);
-function dist_Nt(t) {
+], simple_git_dist_de = (t, e) => Object.assign(Wr(t), dist_pe(t, e)), Wr = (t) => simple_git_dist_S(new Nr(), qr, t);
+function Nt(t) {
   return t.length ? {
     commands: ["merge", ...t],
     format: "utf-8",
@@ -66455,7 +66456,7 @@ function dist_Nt(t) {
         throw new simple_git_dist_F(r);
       return r;
     }
-  } : dist_b("Git.merge requires at least one option");
+  } : simple_git_dist_b("Git.merge requires at least one option");
 }
 function Kr(t, e, n) {
   const r = n.includes("deleted"), s = n.includes("tag") || /^refs\/tags/.test(t), o = !n.includes("new");
@@ -66509,18 +66510,18 @@ const Hr = [
     }
   )
 ], Vr = (t, e) => {
-  const n = Yr(t, e), r = simple_git_dist_me(t, e);
+  const n = Yr(t, e), r = dist_me(t, e);
   return {
     ...n,
     ...r
   };
-}, Yr = (t, e) => dist_S({ pushed: [] }, Hr, [t, e]);
+}, Yr = (t, e) => simple_git_dist_S({ pushed: [] }, Hr, [t, e]);
 function Qr(t = {}, e) {
-  return simple_git_dist_O(e, "--tags"), simple_git_dist_ge(t, e);
+  return simple_git_dist_O(e, "--tags"), dist_ge(t, e);
 }
-function simple_git_dist_ge(t = {}, e) {
+function dist_ge(t = {}, e) {
   const n = ["push", ...e];
-  return t.branch && n.splice(1, 0, t.branch), t.remote && n.splice(1, 0, t.remote), dist_ht(n, "-v"), simple_git_dist_O(n, "--verbose"), simple_git_dist_O(n, "--porcelain"), {
+  return t.branch && n.splice(1, 0, t.branch), t.remote && n.splice(1, 0, t.remote), ht(n, "-v"), simple_git_dist_O(n, "--verbose"), simple_git_dist_O(n, "--porcelain"), {
     commands: n,
     format: "utf-8",
     parser: Vr
@@ -66529,16 +66530,16 @@ function simple_git_dist_ge(t = {}, e) {
 function Xr() {
   return {
     showBuffer() {
-      const t = ["show", ...dist_m(arguments, 1)];
+      const t = ["show", ...simple_git_dist_m(arguments, 1)];
       return t.includes("--binary") || t.splice(1, 0, "--binary"), this._runTask(
-        dist_Ht(t),
+        Ht(t),
         dist_u(arguments)
       );
     },
     show() {
-      const t = ["show", ...dist_m(arguments, 1)];
+      const t = ["show", ...simple_git_dist_m(arguments, 1)];
       return this._runTask(
-        g(t),
+        dist_g(t),
         dist_u(arguments)
       );
     }
@@ -66558,7 +66559,7 @@ class dist_ts {
     this.not_added = [], this.conflicted = [], this.created = [], this.deleted = [], this.ignored = void 0, this.modified = [], this.renamed = [], this.files = [], this.staged = [], this.ahead = 0, this.behind = 0, this.current = null, this.tracking = null, this.detached = !1, this.isClean = () => !this.files.length;
   }
 }
-function dist_Pt(t) {
+function Pt(t) {
   const [e, n] = t.split(simple_git_dist_G);
   return {
     from: n || e,
@@ -66603,10 +66604,10 @@ const dist_es = new Map([
     t.modified.push(e), t.staged.push(e);
   }),
   simple_git_dist_E("R", " ", (t, e) => {
-    t.renamed.push(dist_Pt(e));
+    t.renamed.push(Pt(e));
   }),
   simple_git_dist_E("R", "M", (t, e) => {
-    const n = dist_Pt(e);
+    const n = Pt(e);
     t.renamed.push(n), t.modified.push(n.to);
   }),
   simple_git_dist_E("!", "!", (t, e) => {
@@ -66641,7 +66642,7 @@ const dist_es = new Map([
     (t, e) => {
       const n = /ahead (\d+)/, r = /behind (\d+)/, s = /^(.+?(?=(?:\.{3}|\s|$)))/, o = /\.{3}(\S*)/, i = /\son\s(\S+?)(?=\.{3}|$)/;
       let a = n.exec(e);
-      t.ahead = a && +a[1] || 0, a = r.exec(e), t.behind = a && +a[1] || 0, a = s.exec(e), t.current = w(a?.[1], p, null), a = o.exec(e), t.tracking = w(a?.[1], p, null), a = i.exec(e), a && (t.current = w(a?.[1], p, t.current)), t.detached = /\(no branch\)/.test(e);
+      t.ahead = a && +a[1] || 0, a = r.exec(e), t.behind = a && +a[1] || 0, a = s.exec(e), t.current = dist_w(a?.[1], dist_p, null), a = o.exec(e), t.tracking = dist_w(a?.[1], dist_p, null), a = i.exec(e), a && (t.current = dist_w(a?.[1], dist_p, t.current)), t.detached = /\(no branch\)/.test(e);
     }
   ]
 ]), dist_ns = function(t) {
@@ -66684,7 +66685,7 @@ function dist_os(t) {
     }
   };
 }
-const simple_git_dist_ye = "installed=false";
+const dist_ye = "installed=false";
 function dist_H(t = 0, e = 0, n = 0, r = "", s = !0) {
   return Object.defineProperty(
     {
@@ -66716,7 +66717,7 @@ function dist_as() {
         parser: dist_cs,
         onError(t, e, n, r) {
           if (t.exitCode === simple_git_dist_X.NOT_FOUND)
-            return n(Buffer.from(simple_git_dist_ye));
+            return n(Buffer.from(dist_ye));
           r(e);
         }
       });
@@ -66729,21 +66730,21 @@ const dist_us = [
     (t, [e, n, r, s = ""]) => {
       Object.assign(
         t,
-        dist_H(y(e), y(n), y(r), s)
+        dist_H(dist_y(e), dist_y(n), dist_y(r), s)
       );
     }
   ),
   new l(
     /version (\d+)\.(\d+)\.(\D+)(.+)?$/,
     (t, [e, n, r, s = ""]) => {
-      Object.assign(t, dist_H(y(e), y(n), r, s));
+      Object.assign(t, dist_H(dist_y(e), dist_y(n), r, s));
     }
   )
 ];
 function dist_cs(t) {
-  return t === simple_git_dist_ye ? dist_is() : dist_S(dist_H(0, 0, 0, t), dist_us, t);
+  return t === dist_ye ? dist_is() : simple_git_dist_S(dist_H(0, 0, 0, t), dist_us, t);
 }
-class simple_git_dist_we {
+class dist_we {
   constructor(e) {
     this._executor = e, this._trimmed = !1;
   }
@@ -66757,50 +66758,50 @@ class simple_git_dist_we {
   }
   add(e) {
     return this._runTask(
-      g(["add", ...dist_(e)]),
+      dist_g(["add", ...dist_(e)]),
       dist_u(arguments)
     );
   }
   cmd(e, ...n) {
-    return this._runTask(er(e, n, this._trimmed));
+    return this._runTask(dist_er(e, n, this._trimmed));
   }
   cwd(e) {
     const n = dist_u(arguments);
-    return typeof e == "string" ? this._runTask(dist_Ct(e, this._executor), n) : typeof e?.path == "string" ? this._runTask(
-      dist_Ct(
+    return typeof e == "string" ? this._runTask(Ct(e, this._executor), n) : typeof e?.path == "string" ? this._runTask(
+      Ct(
         e.path,
         e.root && this._executor || void 0
       ),
       n
     ) : this._runTask(
-      dist_b("Git.cwd: workingDirectory must be supplied as a string"),
+      simple_git_dist_b("Git.cwd: workingDirectory must be supplied as a string"),
       n
     );
   }
   hashObject(e, n) {
     return this._runTask(
-      lr(e, n === !0),
+      dist_lr(e, n === !0),
       dist_u(arguments)
     );
   }
   init(e) {
     return this._runTask(
-      gr(e === !0, this._executor.cwd, dist_m(arguments)),
+      gr(e === !0, this._executor.cwd, simple_git_dist_m(arguments)),
       dist_u(arguments)
     );
   }
   merge() {
     return this._runTask(
-      dist_Nt(dist_m(arguments)),
+      Nt(simple_git_dist_m(arguments)),
       dist_u(arguments)
     );
   }
   mergeFromTo(e, n) {
-    return p(e) && p(n) ? this._runTask(
-      dist_Nt([e, n, ...dist_m(arguments)]),
+    return dist_p(e) && dist_p(n) ? this._runTask(
+      Nt([e, n, ...simple_git_dist_m(arguments)]),
       dist_u(arguments, !1)
     ) : this._runTask(
-      dist_b(
+      simple_git_dist_b(
         "Git.mergeFromTo requires that the 'remote' and 'branch' arguments are supplied as strings"
       )
     );
@@ -66809,36 +66810,36 @@ class simple_git_dist_we {
     return this._executor.outputHandler = e, this;
   }
   push() {
-    const e = simple_git_dist_ge(
+    const e = dist_ge(
       {
-        remote: w(arguments[0], p),
-        branch: w(arguments[1], p)
+        remote: dist_w(arguments[0], dist_p),
+        branch: dist_w(arguments[1], dist_p)
       },
-      dist_m(arguments)
+      simple_git_dist_m(arguments)
     );
     return this._runTask(e, dist_u(arguments));
   }
   stash() {
     return this._runTask(
-      g(["stash", ...dist_m(arguments)]),
+      dist_g(["stash", ...simple_git_dist_m(arguments)]),
       dist_u(arguments)
     );
   }
   status() {
     return this._runTask(
-      dist_os(dist_m(arguments)),
+      dist_os(simple_git_dist_m(arguments)),
       dist_u(arguments)
     );
   }
 }
 Object.assign(
-  simple_git_dist_we.prototype,
+  dist_we.prototype,
   Jn(),
   dist_tr(),
-  or(),
+  dist_or(),
   Mn(),
-  ur(),
-  cr(),
+  dist_ur(),
+  dist_cr(),
   fr(),
   Gn(),
   wr(),
@@ -66874,7 +66875,7 @@ class dist_ls {
     }
     const e = simple_git_dist_O(this.running, this.pending.shift());
     this.logger("Attempting id=%s", e.id), e.done(() => {
-      this.logger("Completing id=", e.id), dist_ht(this.running, e), this.schedule();
+      this.logger("Completing id=", e.id), ht(this.running, e), this.schedule();
     });
   }
   next() {
@@ -66882,11 +66883,11 @@ class dist_ls {
     return this.logger("Scheduling id=%s", n), this.schedule(), e;
   }
 }
-function dist_hs(t, e) {
-  return g(["apply", ...e, ...t]);
+function hs(t, e) {
+  return dist_g(["apply", ...e, ...t]);
 }
-var simple_git_dist_be = /* @__PURE__ */ ((t) => (t.CURRENT = "*", t.LINKED = "+", t))(simple_git_dist_be || {});
-class dist_ms {
+var dist_be = /* @__PURE__ */ ((t) => (t.CURRENT = "*", t.LINKED = "+", t))(dist_be || {});
+class ms {
   constructor() {
     this.all = [], this.branches = {}, this.current = "", this.detached = !1;
   }
@@ -66904,29 +66905,29 @@ const ps = [
   new l(
     /^([*+]\s)?\((?:HEAD )?detached (?:from|at) (\S+)\)\s+([a-z0-9]+)\s(.*)$/,
     (t, [e, n, r, s]) => {
-      t.push(dist_Mt(e), !0, n, r, s);
+      t.push(Mt(e), !0, n, r, s);
     }
   ),
   new l(
     /^([*+]\s)?(\S+)\s+([a-z0-9]+)\s?(.*)$/s,
     (t, [e, n, r, s]) => {
-      t.push(dist_Mt(e), !1, n, r, s);
+      t.push(Mt(e), !1, n, r, s);
     }
   )
 ], dist_ds = new l(/^(\S+)$/s, (t, [e]) => {
-  t.push(simple_git_dist_be.CURRENT, !1, e, "", "");
+  t.push(dist_be.CURRENT, !1, e, "", "");
 });
-function dist_Mt(t) {
+function Mt(t) {
   return t ? t.charAt(0) : "";
 }
 function dist_Te(t, e = !1) {
-  return dist_S(
-    new dist_ms(),
+  return simple_git_dist_S(
+    new ms(),
     e ? [dist_ds] : ps,
     t
   );
 }
-class dist_gs {
+class gs {
   constructor() {
     this.all = [], this.branches = {}, this.errors = [];
   }
@@ -66941,32 +66942,32 @@ function ys(t, e) {
     success: !0
   };
 }
-function dist_ws(t) {
+function ws(t) {
   return {
     branch: t,
     hash: null,
     success: !1
   };
 }
-const dist_bs = /(\S+)\s+\(\S+\s([^)]+)\)/, simple_git_dist_ke = /^error[^']+'([^']+)'/m, dist_Ts = [
-  new l(dist_bs, (t, [e, n]) => {
+const bs = /(\S+)\s+\(\S+\s([^)]+)\)/, dist_ke = /^error[^']+'([^']+)'/m, Ts = [
+  new l(bs, (t, [e, n]) => {
     const r = ys(e, n);
     t.all.push(r), t.branches[e] = r;
   }),
-  new l(simple_git_dist_ke, (t, [e]) => {
-    const n = dist_ws(e);
+  new l(dist_ke, (t, [e]) => {
+    const n = ws(e);
     t.errors.push(n), t.all.push(n), t.branches[e] = n;
   })
-], bt = (t, e) => dist_S(new dist_gs(), dist_Ts, [t, e]);
-function simple_git_dist_e(t, e) {
-  return e === simple_git_dist_X.ERROR && simple_git_dist_ke.test(t);
+], bt = (t, e) => simple_git_dist_S(new gs(), Ts, [t, e]);
+function dist_e(t, e) {
+  return e === simple_git_dist_X.ERROR && dist_ke.test(t);
 }
-function dist_ks(t) {
+function ks(t) {
   const e = ["-d", "-D", "--delete"];
   return t.some((n) => e.includes(n));
 }
-function dist_s(t) {
-  const e = dist_ks(t), n = t.includes("--show-current"), r = ["branch", ...t];
+function _s(t) {
+  const e = ks(t), n = t.includes("--show-current"), r = ["branch", ...t];
   return r.length === 1 && r.push("-a"), r.includes("-v") || r.splice(1, 0, "-v"), {
     format: "utf-8",
     commands: r,
@@ -66975,7 +66976,7 @@ function dist_s(t) {
     }
   };
 }
-function dist_vs() {
+function vs() {
   return {
     format: "utf-8",
     commands: ["branch", "-v"],
@@ -66984,7 +66985,7 @@ function dist_vs() {
     }
   };
 }
-function dist_Es(t, e = !1) {
+function Es(t, e = !1) {
   return {
     format: "utf-8",
     commands: ["branch", "-v", e ? "-D" : "-d", ...t],
@@ -66992,13 +66993,13 @@ function dist_Es(t, e = !1) {
       return bt(n, r);
     },
     onError({ exitCode: n, stdOut: r }, s, o, i) {
-      if (!simple_git_dist_e(String(s), n))
+      if (!dist_e(String(s), n))
         return i(s);
       o(r);
     }
   };
 }
-function dist_Ss(t, e = !1) {
+function Ss(t, e = !1) {
   const n = {
     format: "utf-8",
     commands: ["branch", "-v", e ? "-D" : "-d", t],
@@ -67006,31 +67007,31 @@ function dist_Ss(t, e = !1) {
       return bt(r, s).branches[t];
     },
     onError({ exitCode: r, stdErr: s, stdOut: o }, i, a, c) {
-      if (!simple_git_dist_e(String(i), r))
+      if (!dist_e(String(i), r))
         return c(i);
       throw new simple_git_dist_F(
-        n.parser(dist_q(o), dist_q(s)),
+        n.parser(simple_git_dist_q(o), simple_git_dist_q(s)),
         String(i)
       );
     }
   };
   return n;
 }
-function dist_Rs(t) {
+function Rs(t) {
   return {
     commands: ["check-ignore", ...t],
     format: "utf-8",
-    parser: dist_Os
+    parser: Os
   };
 }
-function dist_Os(t) {
-  return t.split(/\n/g).map(dist_Cs).filter(Boolean);
+function Os(t) {
+  return t.split(/\n/g).map(Cs).filter(Boolean);
 }
-function dist_Cs(t) {
+function Cs(t) {
   const e = t.trim().replace(/^["']|["']$/g, "");
   return e && __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_normalize__(e);
 }
-const dist_As = [
+const As = [
   new l(/From (.+)$/, (t, [e]) => {
     t.remote = e;
   }),
@@ -67063,52 +67064,52 @@ const dist_As = [
     }
   )
 ];
-function dist_xs(t, e) {
-  return dist_S({
+function xs(t, e) {
+  return simple_git_dist_S({
     raw: t,
     remote: null,
     branches: [],
     tags: [],
     updated: [],
     deleted: []
-  }, dist_As, [t, e]);
+  }, As, [t, e]);
 }
-function dist_$s(t) {
+function $s(t) {
   return /^--upload-pack(=|$)/.test(t);
 }
-function dist_Ns(t, e, n) {
+function Ns(t, e, n) {
   const r = ["fetch", ...n];
-  return t && e && r.push(t, e), r.find(dist_$s) ? dist_b("git.fetch: potential exploit argument blocked.") : {
+  return t && e && r.push(t, e), r.find($s) ? simple_git_dist_b("git.fetch: potential exploit argument blocked.") : {
     commands: r,
     format: "utf-8",
-    parser: dist_xs
+    parser: xs
   };
 }
-const dist_Ps = [
+const Ps = [
   new l(/^Renaming (.+) to (.+)$/, (t, [e, n]) => {
     t.moves.push({ from: e, to: n });
   })
 ];
-function dist_Ms(t) {
-  return dist_S({ moves: [] }, dist_Ps, t);
+function Ms(t) {
+  return simple_git_dist_S({ moves: [] }, Ps, t);
 }
-function dist_Ds(t, e) {
+function Ds(t, e) {
   return {
     commands: ["mv", "-v", ...dist_(t), e],
     format: "utf-8",
-    parser: dist_Ms
+    parser: Ms
   };
 }
-function dist_Ls(t, e, n) {
+function Ls(t, e, n) {
   const r = ["pull", ...n];
   return t && e && r.splice(1, 0, t, e), {
     commands: r,
     format: "utf-8",
     parser(s, o) {
-      return simple_git_dist_pe(s, o);
+      return dist_pe(s, o);
     },
     onError(s, o, i, a) {
-      const c = dist_q(s.stdOut), h = dist_q(s.stdErr), d = zr(c, h);
+      const c = simple_git_dist_q(s.stdOut), h = simple_git_dist_q(s.stdErr), d = zr(c, h);
       if (d)
         return a(new simple_git_dist_F(d));
       const T = simple_git_dist_de(c, h);
@@ -67118,115 +67119,115 @@ function dist_Ls(t, e, n) {
     }
   };
 }
-function dist_js(t) {
+function js(t) {
   const e = {};
-  return simple_git_dist_ve(t, ([n]) => e[n] = { name: n }), Object.values(e);
+  return dist_ve(t, ([n]) => e[n] = { name: n }), Object.values(e);
 }
-function dist_Bs(t) {
+function Bs(t) {
   const e = {};
-  return simple_git_dist_ve(t, ([n, r, s]) => {
+  return dist_ve(t, ([n, r, s]) => {
     Object.hasOwn(e, n) || (e[n] = {
       name: n,
       refs: { fetch: "", push: "" }
     }), s && r && (e[n].refs[s.replace(/[^a-z]/g, "")] = r);
   }), Object.values(e);
 }
-function simple_git_dist_ve(t, e) {
+function dist_ve(t, e) {
   dist_lt(t, (n) => e(n.split(/\s+/)));
 }
-function dist_Is(t, e, n) {
-  return g(["remote", "add", ...n, t, e]);
+function Is(t, e, n) {
+  return dist_g(["remote", "add", ...n, t, e]);
 }
-function dist_Us(t) {
+function Us(t) {
   const e = ["remote"];
   return t && e.push("-v"), {
     commands: e,
     format: "utf-8",
-    parser: t ? dist_Bs : dist_js
+    parser: t ? Bs : js
   };
 }
-function dist_Fs(t) {
+function Fs(t) {
   const e = [...t];
-  return e[0] !== "ls-remote" && e.unshift("ls-remote"), g(e);
+  return e[0] !== "ls-remote" && e.unshift("ls-remote"), dist_g(e);
 }
-function dist_Gs(t) {
+function Gs(t) {
   const e = [...t];
-  return e[0] !== "remote" && e.unshift("remote"), g(e);
+  return e[0] !== "remote" && e.unshift("remote"), dist_g(e);
 }
-function dist_zs(t) {
-  return g(["remote", "remove", t]);
+function zs(t) {
+  return dist_g(["remote", "remove", t]);
 }
-function dist_qs(t = {}, e) {
+function qs(t = {}, e) {
   const n = simple_git_dist_le(t), r = ["stash", "list", ...n.commands, ...e], s = simple_git_dist_ce(
     n.splitter,
     n.fields,
-    dist_yt(r)
+    yt(r)
   );
-  return dist_wt(r) || {
+  return wt(r) || {
     commands: r,
     format: "utf-8",
     parser: s
   };
 }
-function dist_Ws(t, e) {
+function Ws(t, e) {
   return simple_git_dist_J(["add", t, e]);
 }
-function dist_Ks(t) {
+function Ks(t) {
   return simple_git_dist_J(["init", ...t]);
 }
 function simple_git_dist_J(t) {
   const e = [...t];
-  return e[0] !== "submodule" && e.unshift("submodule"), g(e);
+  return e[0] !== "submodule" && e.unshift("submodule"), dist_g(e);
 }
-function dist_Hs(t) {
+function Hs(t) {
   return simple_git_dist_J(["update", ...t]);
 }
-class dist_Vs {
+class Vs {
   constructor(e, n) {
     this.all = e, this.latest = n;
   }
 }
-const dist_Ys = function(t, e = !1) {
+const Ys = function(t, e = !1) {
   const n = t.split(`
-`).map(dist_Xs).filter(Boolean);
+`).map(Xs).filter(Boolean);
   e || n.sort(function(s, o) {
     const i = s.split("."), a = o.split(".");
     if (i.length === 1 || a.length === 1)
-      return dist_Qs(simple_git_dist_I(i[0]), simple_git_dist_I(a[0]));
+      return Qs(simple_git_dist_I(i[0]), simple_git_dist_I(a[0]));
     for (let c = 0, h = Math.max(i.length, a.length); c < h; c++) {
-      const d = simple_git_dist_Ee(simple_git_dist_I(i[c]), simple_git_dist_I(a[c]));
+      const d = dist_Ee(simple_git_dist_I(i[c]), simple_git_dist_I(a[c]));
       if (d)
         return d;
     }
     return 0;
   });
   const r = e ? n[0] : [...n].reverse().find((s) => s.indexOf(".") >= 0);
-  return new dist_Vs(n, r);
+  return new Vs(n, r);
 };
-function dist_Qs(t, e) {
+function Qs(t, e) {
   const n = Number.isNaN(t), r = Number.isNaN(e);
-  return n !== r ? n ? 1 : -1 : n ? simple_git_dist_Ee(t, e) : 0;
+  return n !== r ? n ? 1 : -1 : n ? dist_Ee(t, e) : 0;
 }
-function simple_git_dist_Ee(t, e) {
+function dist_Ee(t, e) {
   return t === e ? 0 : t > e ? 1 : -1;
 }
-function dist_Xs(t) {
+function Xs(t) {
   return t.trim();
 }
 function simple_git_dist_I(t) {
   return typeof t == "string" && parseInt(t.replace(/^\D+/g, ""), 10) || 0;
 }
-function dist_Js(t = []) {
+function Js(t = []) {
   const e = t.some((n) => /^--sort=/.test(n));
   return {
     format: "utf-8",
     commands: ["tag", "-l", ...t],
     parser(n) {
-      return dist_Ys(n, e);
+      return Ys(n, e);
     }
   };
 }
-function dist_Zs(t) {
+function Zs(t) {
   return {
     format: "utf-8",
     commands: ["tag", t],
@@ -67235,7 +67236,7 @@ function dist_Zs(t) {
     }
   };
 }
-function to(t, e) {
+function dist_to(t, e) {
   return {
     format: "utf-8",
     commands: ["tag", "-a", "-m", e, t],
@@ -67251,7 +67252,7 @@ function dist_f(t, e) {
     e
   ), this._trimmed = t.trimmed;
 }
-(dist_f.prototype = Object.create(simple_git_dist_we.prototype)).constructor = dist_f;
+(dist_f.prototype = Object.create(dist_we.prototype)).constructor = dist_f;
 dist_f.prototype.customBinary = function(t) {
   return this._plugins.reconfigure("binary", t), this;
 };
@@ -67260,7 +67261,7 @@ dist_f.prototype.env = function(t, e) {
 };
 dist_f.prototype.stashList = function(t) {
   return this._runTask(
-    dist_qs(
+    qs(
       dist_dt(arguments) || {},
       simple_git_dist_Q(t) && t || []
     ),
@@ -67268,7 +67269,7 @@ dist_f.prototype.stashList = function(t) {
   );
 };
 dist_f.prototype.mv = function(t, e) {
-  return this._runTask(dist_Ds(t, e), dist_u(arguments));
+  return this._runTask(Ds(t, e), dist_u(arguments));
 };
 dist_f.prototype.checkoutLatestTag = function(t) {
   var e = this;
@@ -67280,79 +67281,79 @@ dist_f.prototype.checkoutLatestTag = function(t) {
 };
 dist_f.prototype.pull = function(t, e, n, r) {
   return this._runTask(
-    dist_Ls(
-      w(t, p),
-      w(e, p),
-      dist_m(arguments)
+    Ls(
+      dist_w(t, dist_p),
+      dist_w(e, dist_p),
+      simple_git_dist_m(arguments)
     ),
     dist_u(arguments)
   );
 };
 dist_f.prototype.fetch = function(t, e) {
   return this._runTask(
-    dist_Ns(
-      w(t, p),
-      w(e, p),
-      dist_m(arguments)
+    Ns(
+      dist_w(t, dist_p),
+      dist_w(e, dist_p),
+      simple_git_dist_m(arguments)
     ),
     dist_u(arguments)
   );
 };
 dist_f.prototype.tags = function(t, e) {
   return this._runTask(
-    dist_Js(dist_m(arguments)),
+    Js(simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.rebase = function() {
   return this._runTask(
-    g(["rebase", ...dist_m(arguments)]),
+    dist_g(["rebase", ...simple_git_dist_m(arguments)]),
     dist_u(arguments)
   );
 };
 dist_f.prototype.reset = function(t) {
   return this._runTask(
-    qn(Wn(t), dist_m(arguments)),
+    qn(Wn(t), simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.revert = function(t) {
   const e = dist_u(arguments);
-  return typeof t != "string" ? this._runTask(dist_b("Commit must be a string"), e) : this._runTask(
-    g(["revert", ...dist_m(arguments, 0, !0), t]),
+  return typeof t != "string" ? this._runTask(simple_git_dist_b("Commit must be a string"), e) : this._runTask(
+    dist_g(["revert", ...simple_git_dist_m(arguments, 0, !0), t]),
     e
   );
 };
 dist_f.prototype.addTag = function(t) {
-  const e = typeof t == "string" ? dist_Zs(t) : dist_b("Git.addTag requires a tag name");
+  const e = typeof t == "string" ? Zs(t) : simple_git_dist_b("Git.addTag requires a tag name");
   return this._runTask(e, dist_u(arguments));
 };
 dist_f.prototype.addAnnotatedTag = function(t, e) {
   return this._runTask(
-    to(t, e),
+    dist_to(t, e),
     dist_u(arguments)
   );
 };
 dist_f.prototype.deleteLocalBranch = function(t, e, n) {
   return this._runTask(
-    dist_Ss(t, typeof e == "boolean" ? e : !1),
+    Ss(t, typeof e == "boolean" ? e : !1),
     dist_u(arguments)
   );
 };
 dist_f.prototype.deleteLocalBranches = function(t, e, n) {
   return this._runTask(
-    dist_Es(t, typeof e == "boolean" ? e : !1),
+    Es(t, typeof e == "boolean" ? e : !1),
     dist_u(arguments)
   );
 };
 dist_f.prototype.branch = function(t, e) {
   return this._runTask(
-    dist_s(dist_m(arguments)),
+    _s(simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.branchLocal = function(t) {
-  return this._runTask(dist_vs(), dist_u(arguments));
+  return this._runTask(vs(), dist_u(arguments));
 };
 dist_f.prototype.raw = function(t) {
   const e = !Array.isArray(t), n = [].slice.call(e ? arguments : t, 0);
@@ -67361,84 +67362,84 @@ dist_f.prototype.raw = function(t) {
       n.splice(s, n.length - s);
       break;
     }
-  n.push(...dist_m(arguments, 0, !0));
+  n.push(...simple_git_dist_m(arguments, 0, !0));
   var r = dist_u(arguments);
-  return n.length ? this._runTask(g(n, this._trimmed), r) : this._runTask(
-    dist_b("Raw: must supply one or more command to execute"),
+  return n.length ? this._runTask(dist_g(n, this._trimmed), r) : this._runTask(
+    simple_git_dist_b("Raw: must supply one or more command to execute"),
     r
   );
 };
 dist_f.prototype.submoduleAdd = function(t, e, n) {
-  return this._runTask(dist_Ws(t, e), dist_u(arguments));
+  return this._runTask(Ws(t, e), dist_u(arguments));
 };
 dist_f.prototype.submoduleUpdate = function(t, e) {
   return this._runTask(
-    dist_Hs(dist_m(arguments, !0)),
+    Hs(simple_git_dist_m(arguments, !0)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.submoduleInit = function(t, e) {
   return this._runTask(
-    dist_Ks(dist_m(arguments, !0)),
+    Ks(simple_git_dist_m(arguments, !0)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.subModule = function(t, e) {
   return this._runTask(
-    simple_git_dist_J(dist_m(arguments)),
+    simple_git_dist_J(simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.listRemote = function() {
   return this._runTask(
-    dist_Fs(dist_m(arguments)),
+    Fs(simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.addRemote = function(t, e, n) {
   return this._runTask(
-    dist_Is(t, e, dist_m(arguments)),
+    Is(t, e, simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.removeRemote = function(t, e) {
-  return this._runTask(dist_zs(t), dist_u(arguments));
+  return this._runTask(zs(t), dist_u(arguments));
 };
 dist_f.prototype.getRemotes = function(t, e) {
-  return this._runTask(dist_Us(t === !0), dist_u(arguments));
+  return this._runTask(Us(t === !0), dist_u(arguments));
 };
 dist_f.prototype.remote = function(t, e) {
   return this._runTask(
-    dist_Gs(dist_m(arguments)),
+    Gs(simple_git_dist_m(arguments)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.tag = function(t, e) {
-  const n = dist_m(arguments);
-  return n[0] !== "tag" && n.unshift("tag"), this._runTask(g(n), dist_u(arguments));
+  const n = simple_git_dist_m(arguments);
+  return n[0] !== "tag" && n.unshift("tag"), this._runTask(dist_g(n), dist_u(arguments));
 };
 dist_f.prototype.updateServerInfo = function(t) {
   return this._runTask(
-    g(["update-server-info"]),
+    dist_g(["update-server-info"]),
     dist_u(arguments)
   );
 };
 dist_f.prototype.pushTags = function(t, e) {
   const n = Qr(
-    { remote: w(t, p) },
-    dist_m(arguments)
+    { remote: dist_w(t, dist_p) },
+    simple_git_dist_m(arguments)
   );
   return this._runTask(n, dist_u(arguments));
 };
 dist_f.prototype.rm = function(t) {
   return this._runTask(
-    g(["rm", "-f", ...dist_(t)]),
+    dist_g(["rm", "-f", ...dist_(t)]),
     dist_u(arguments)
   );
 };
 dist_f.prototype.rmKeepLocal = function(t) {
   return this._runTask(
-    g(["rm", "--cached", ...dist_(t)]),
+    dist_g(["rm", "--cached", ...dist_(t)]),
     dist_u(arguments)
   );
 };
@@ -67452,40 +67453,40 @@ dist_f.prototype._catFile = function(t, e) {
   var n = dist_u(e), r = ["cat-file"], s = e[0];
   if (typeof s == "string")
     return this._runTask(
-      dist_b("Git.catFile: options must be supplied as an array of strings"),
+      simple_git_dist_b("Git.catFile: options must be supplied as an array of strings"),
       n
     );
   Array.isArray(s) && r.push.apply(r, s);
-  const o = t === "buffer" ? dist_Ht(r) : g(r);
+  const o = t === "buffer" ? Ht(r) : dist_g(r);
   return this._runTask(o, n);
 };
 dist_f.prototype.diff = function(t, e) {
-  const n = p(t) ? dist_b(
+  const n = dist_p(t) ? simple_git_dist_b(
     "git.diff: supplying options as a single string is no longer supported, switch to an array of strings"
-  ) : g(["diff", ...dist_m(arguments)]);
+  ) : dist_g(["diff", ...simple_git_dist_m(arguments)]);
   return this._runTask(n, dist_u(arguments));
 };
 dist_f.prototype.diffSummary = function() {
   return this._runTask(
-    Or(dist_m(arguments, 1)),
+    Or(simple_git_dist_m(arguments, 1)),
     dist_u(arguments)
   );
 };
 dist_f.prototype.applyPatch = function(t) {
-  const e = dist_W(t) ? dist_hs(dist_(t), dist_m([].slice.call(arguments, 1))) : dist_b(
+  const e = simple_git_dist_W(t) ? hs(dist_(t), simple_git_dist_m([].slice.call(arguments, 1))) : simple_git_dist_b(
     "git.applyPatch requires one or more string patches as the first argument"
   );
   return this._runTask(e, dist_u(arguments));
 };
 dist_f.prototype.revparse = function() {
-  const t = ["rev-parse", ...dist_m(arguments, !0)];
+  const t = ["rev-parse", ...simple_git_dist_m(arguments, !0)];
   return this._runTask(
-    g(t, !0),
+    dist_g(t, !0),
     dist_u(arguments)
   );
 };
 dist_f.prototype.clean = function(t, e, n) {
-  const r = _n(t), s = r && t.join("") || w(t, p) || "", o = dist_m([].slice.call(arguments, r ? 1 : 0));
+  const r = _n(t), s = r && t.join("") || dist_w(t, dist_p) || "", o = simple_git_dist_m([].slice.call(arguments, r ? 1 : 0));
   return this._runTask(
     Tn(s, o),
     dist_u(arguments)
@@ -67503,34 +67504,34 @@ dist_f.prototype.exec = function(t) {
 };
 dist_f.prototype.checkIgnore = function(t, e) {
   return this._runTask(
-    dist_Rs(dist_(w(t, dist_W, []))),
+    Rs(dist_(dist_w(t, simple_git_dist_W, []))),
     dist_u(arguments)
   );
 };
 dist_f.prototype.checkIsRepo = function(t, e) {
   return this._runTask(
-    dist_on(w(t, p)),
+    dist_on(dist_w(t, dist_p)),
     dist_u(arguments)
   );
 };
-function eo(t) {
+function dist_eo(t) {
   return t ? [{
     type: "spawn.before",
     action(r, s) {
-      t.aborted && s.kill(new x(void 0, "abort", "Abort already signaled"));
+      t.aborted && s.kill(new dist_x(void 0, "abort", "Abort already signaled"));
     }
   }, {
     type: "spawn.after",
     action(r, s) {
       function o() {
-        s.kill(new x(void 0, "abort", "Abort signal received"));
+        s.kill(new dist_x(void 0, "abort", "Abort signal received"));
       }
       t.addEventListener("abort", o), s.spawned.on("close", () => t.removeEventListener("abort", o));
     }
   }] : void 0;
 }
-const no = simple_git_dist_$("", "plugin:allowEnvironment");
-function ro(t, e = !1) {
+const dist_no = simple_git_dist_$("", "plugin:allowEnvironment");
+function dist_ro(t, e = !1) {
   const n = new Set(t.map((r) => r.toLowerCase().trim()));
   return {
     type: "spawn.options",
@@ -67540,14 +67541,14 @@ function ro(t, e = !1) {
       );
       for (const a of Object.keys(o)) {
         const c = a.toLowerCase().trim();
-        if (!(!dist_Pe(c) || n.has(c))) {
+        if (!(!Pe(c) || n.has(c))) {
           if (i.has(c))
-            throw new x(
+            throw new dist_x(
               void 0,
               "allowEnvironment",
               `Use of "${a}" is blocked by the environment guard - add it to the allowEnvironment option to permit it`
             );
-          no("removing ambient guarded environment variable %s", a), delete o[a];
+          dist_no("removing ambient guarded environment variable %s", a), delete o[a];
         }
       }
       return {
@@ -67560,59 +67561,59 @@ function ro(t, e = !1) {
     }
   };
 }
-const so = simple_git_dist_$("", "plugin:unsafe"), simple_git_dist_Se = /* @__PURE__ */ new Set(["git_config_parameters"]), dist_Dt = /* @__PURE__ */ new Set();
-function oo({
+const dist_so = simple_git_dist_$("", "plugin:unsafe"), dist_Se = /* @__PURE__ */ new Set(["git_config_parameters"]), Dt = /* @__PURE__ */ new Set();
+function dist_oo({
   unsafe: t = {},
   allowConfig: e = [],
   allowEnvironment: n = [],
   strict: r
 }) {
-  const s = dist_Ee(dist_Lt(e)), o = new Set(dist_Lt(n, (h) => h.toLowerCase())), i = t.recommended === !0 || r;
+  const s = Ee(Lt(e)), o = new Set(Lt(n, (h) => h.toLowerCase())), i = t.recommended === !0 || r;
   function a(h) {
     return h.level !== "recommended" || i;
   }
   function c(h) {
-    return t[h.category] === !0 ? !0 : h.configKey !== void 0 ? s(h.configKey) : h.envKey !== void 0 ? !simple_git_dist_Se.has(h.envKey) && o.has(h.envKey) : !1;
+    return t[h.category] === !0 ? !0 : h.configKey !== void 0 ? s(h.configKey) : h.envKey !== void 0 ? !dist_Se.has(h.envKey) && o.has(h.envKey) : !1;
   }
   return {
     type: "spawn.args",
     action(h, { env: d }) {
-      const T = dist_Ie(...h), k = dist_Ve(d ?? {}, process.env), R = /* @__PURE__ */ new Set();
+      const T = Ie(...h), k = Ve(d ?? {}, process.env), R = /* @__PURE__ */ new Set();
       for (const v of [...T.vulnerabilities, ...k.vulnerabilities]) {
         if (!c(v)) {
           if (!a(v))
             continue;
-          throw new x(void 0, "unsafe", io(v));
+          throw new dist_x(void 0, "unsafe", dist_io(v));
         }
         v.configKey !== void 0 && R.add(v.configKey);
       }
       for (const { key: v } of [...T.config.write, ...k.config.write])
-        if (!(R.has(v) || dist_Be(v) || s(v))) {
+        if (!(R.has(v) || Be(v) || s(v))) {
           if (r)
-            throw new x(
+            throw new dist_x(
               void 0,
               "allowConfig",
               `Configuring "${v}" is not permitted without adding it to the allowConfig option`
             );
-          ao(v);
+          dist_ao(v);
         }
       return h;
     }
   };
 }
-function dist_Lt(t, e = (n) => n) {
+function Lt(t, e = (n) => n) {
   return dist_(t ?? []).flatMap((n) => e(String(n ?? "").trim()) || []);
 }
-function io({ message: t, configKey: e, envKey: n }) {
-  return e !== void 0 ? `${t} or adding "${e}" to the allowConfig option` : n !== void 0 && !simple_git_dist_Se.has(n) ? `${t} or adding "${n.toUpperCase()}" to the allowEnvironment option` : t;
+function dist_io({ message: t, configKey: e, envKey: n }) {
+  return e !== void 0 ? `${t} or adding "${e}" to the allowConfig option` : n !== void 0 && !dist_Se.has(n) ? `${t} or adding "${n.toUpperCase()}" to the allowEnvironment option` : t;
 }
-function ao(t) {
-  so("config key %s is not in the allowConfig list", t), !dist_Dt.has(t) && (dist_Dt.add(t), process.emitWarning(
+function dist_ao(t) {
+  dist_so("config key %s is not in the allowConfig list", t), !Dt.has(t) && (Dt.add(t), process.emitWarning(
     `simple-git: configuration key "${t}" is not in the list of known-safe keys. Add it to the allowConfig option to keep using it, it will be blocked by default in the next major version.`,
     { code: "SIMPLE_GIT_UNLISTED_CONFIG" }
   ));
 }
-function uo(t) {
+function dist_uo(t) {
   const e = simple_git_dist_z(t, "-c");
   return {
     type: "spawn.args",
@@ -67621,8 +67622,8 @@ function uo(t) {
     }
   };
 }
-const dist_jt = (0,promise_deferred_dist/* deferred */.yX)().promise;
-function co({
+const jt = (0,promise_deferred_dist/* deferred */.yX)().promise;
+function dist_co({
   onClose: t = !0,
   onExit: e = 50
 } = {}) {
@@ -67634,8 +67635,8 @@ function co({
       exit: (0,promise_deferred_dist/* deferred */.yX)(),
       exitTimeout: (0,promise_deferred_dist/* deferred */.yX)()
     }, i = Promise.race([
-      t === !1 ? dist_jt : o.closeTimeout.promise,
-      e === !1 ? dist_jt : o.exitTimeout.promise
+      t === !1 ? jt : o.closeTimeout.promise,
+      e === !1 ? jt : o.exitTimeout.promise
     ]);
     return r(t, o.close, o.closeTimeout), r(e, o.exit, o.exitTimeout), {
       close(a) {
@@ -67651,7 +67652,7 @@ function co({
     };
   }
   function r(s, o, i) {
-    s !== !1 && (s === !0 ? o.promise : o.promise.then(() => dist_Tt(s))).then(i.done);
+    s !== !1 && (s === !0 ? o.promise : o.promise.then(() => Tt(s))).then(i.done);
   }
   return {
     type: "spawn.after",
@@ -67662,25 +67663,25 @@ function co({
       };
       o.stdout?.on("data", h), o.stderr?.on("data", h), o.on("error", h), o.on("close", (d) => a.close(d)), o.on("exit", (d) => a.exit(d));
       try {
-        await a.result, c && await dist_Tt(50), i(a.exitCode);
+        await a.result, c && await Tt(50), i(a.exitCode);
       } catch (d) {
         i(a.exitCode, d);
       }
     }
   };
 }
-const simple_git_dist_Re = simple_git_dist_$("", "plugin:binary"), fo = "Invalid value supplied for custom binary, requires a single string or an array containing either one or two strings", lo = "Invalid value supplied for custom binary, restricted characters must be removed or supply the unsafe.allowUnsafeCustomBinary option", ho = /^([a-z]:)?([a-z0-9/.\\_~-]+)$/i, mo = /^([a-z]:)?([a-z0-9._~-]+( [a-z0-9._~-]+)*)?([/\\][a-z0-9._~-]+( [a-z0-9._~-]+)*)+$/i;
+const dist_Re = simple_git_dist_$("", "plugin:binary"), fo = "Invalid value supplied for custom binary, requires a single string or an array containing either one or two strings", dist_lo = "Invalid value supplied for custom binary, restricted characters must be removed or supply the unsafe.allowUnsafeCustomBinary option", ho = /^([a-z]:)?([a-z0-9/.\\_~-]+)$/i, mo = /^([a-z]:)?([a-z0-9._~-]+( [a-z0-9._~-]+)*)?([/\\][a-z0-9._~-]+( [a-z0-9._~-]+)*)+$/i;
 function po(t, e) {
   return !t || !(ho.test(t) || e === 0 && mo.test(t));
 }
-function dist_Bt(t, e) {
+function Bt(t, e) {
   if (t.length < 1 || t.length > 2)
-    throw new x(void 0, "binary", fo);
+    throw new dist_x(void 0, "binary", fo);
   if (t.some(po))
     if (e)
-      simple_git_dist_Re("permitted unsafe binary %o", t);
+      dist_Re("permitted unsafe binary %o", t);
     else
-      throw new x(void 0, "binary", lo);
+      throw new dist_x(void 0, "binary", dist_lo);
   const [r, s] = t;
   return {
     binary: r,
@@ -67688,12 +67689,12 @@ function dist_Bt(t, e) {
   };
 }
 function go(t, e = ["git"], n = !1) {
-  let r = dist_Bt(dist_(e), n);
+  let r = Bt(dist_(e), n);
   t.on("binary", (s) => {
-    r = dist_Bt(dist_(s), n), simple_git_dist_Re.info("reconfiguring %o", r);
+    r = Bt(dist_(s), n), dist_Re.info("reconfiguring %o", r);
   }), t.append("spawn.binary", () => r.binary), t.append("spawn.args", (s) => r.prefix ? [r.prefix, ...s] : s);
 }
-const simple_git_dist_Oe = {
+const dist_Oe = {
   DISALLOWED_ABBREVIATED: {
     text: "disallowed abbreviated or ambiguous option",
     solution: "Unambiguous abbreviated options blocked with unsafe.allowAbbreviatedOptions setting: {message}"
@@ -67706,7 +67707,7 @@ const simple_git_dist_Oe = {
 function yo(t) {
   if (!t)
     return "UNKNOWN";
-  for (const [e, { text: n }] of Object.entries(simple_git_dist_Oe))
+  for (const [e, { text: n }] of Object.entries(dist_Oe))
     if (t.startsWith(`fatal: ${n}`))
       return e;
   return "UNKNOWN";
@@ -67714,7 +67715,7 @@ function yo(t) {
 class wo extends simple_git_dist_A {
   constructor(e = "") {
     const n = yo(e);
-    super(void 0, simple_git_dist_Oe[n].solution?.replace("{message}", e) ?? e), this.reason = n;
+    super(void 0, dist_Oe[n].solution?.replace("{message}", e) ?? e), this.reason = n;
   }
 }
 function bo(t) {
@@ -67729,7 +67730,7 @@ function ko(t = !1, e = bo, n = To) {
 function _o(t, e) {
   return t === 128 && e.startsWith("fatal:") ? new wo(e) : new simple_git_dist_A(void 0, e);
 }
-function dist_It(t) {
+function It(t) {
   return {
     type: "task.error",
     action(e, n) {
@@ -67756,7 +67757,7 @@ function vo(t) {
       const o = t?.([...n]) ?? r;
       if (!o)
         return dist_ot("generated zero length content, not writing to stdin");
-      dist_ot("writing %s bytes to stdin", dist_Qe(o)), s.on("error", (i) => {
+      dist_ot("writing %s bytes to stdin", Qe(o)), s.on("error", (i) => {
         i.code !== "EPIPE" && dist_ot("[ERROR] stdin error %o", i);
       }), s.end(o);
     }
@@ -67801,7 +67802,7 @@ function So(t) {
   return [{
     type: "spawn.args",
     action(o, i) {
-      return n.includes(i.method) ? dist_Ye(o, e) : o;
+      return n.includes(i.method) ? Ye(o, e) : o;
     }
   }, {
     type: "spawn.after",
@@ -67811,9 +67812,9 @@ function So(t) {
         c && t({
           method: i.method,
           stage: Ro(c[1]),
-          progress: y(c[2]),
-          processed: y(c[3]),
-          total: y(c[4])
+          progress: dist_y(c[2]),
+          processed: dist_y(c[3]),
+          total: dist_y(c[4])
         });
       });
     }
@@ -67823,7 +67824,7 @@ function Ro(t) {
   return String(t.toLowerCase().split(" ", 1)) || "unknown";
 }
 function Oo(t) {
-  const e = dist_Xe(t, ["uid", "gid"]);
+  const e = Xe(t, ["uid", "gid"]);
   return {
     type: "spawn.options",
     action(n) {
@@ -67854,8 +67855,8 @@ function Co() {
         }
         e.push(o);
       }
-      if (n && Ao(t) && dist_Ke(...t))
-        throw new x(
+      if (n && Ao(t) && Ke(...t))
+        throw new dist_x(
           void 0,
           "unsafe",
           `pathspec values starting with "-" can't be used with "git ${e.find((s) => !s.startsWith("-"))}", it passes the arguments after "--" to "git fetch" where they would be read as options`
@@ -67886,31 +67887,31 @@ function xo({
           s.spawned.stdout?.off("data", i), s.spawned.stderr?.off("data", i), s.spawned.off("exit", a), s.spawned.off("close", a), o && clearTimeout(o);
         }
         function c() {
-          a(), s.kill(new x(void 0, "timeout", "block timeout reached"));
+          a(), s.kill(new dist_x(void 0, "timeout", "block timeout reached"));
         }
         n && s.spawned.stdout?.on("data", i), e && s.spawned.stderr?.on("data", i), s.spawned.on("exit", a), s.spawned.on("close", a), i();
       }
     };
 }
 const Io = (t, e) => {
-  const n = new Eo(), r = nn(
+  const n = new Eo(), r = dist_nn(
     t && (typeof t == "string" ? { baseDir: t } : t) || {},
     e
   );
-  if (!dist_Ft(r.baseDir))
-    throw new simple_git_dist_ze(
+  if (!Ft(r.baseDir))
+    throw new dist_ze(
       r,
       "Cannot use simple-git on a directory that does not exist"
     );
-  return Array.isArray(r.config) && n.add(uo(r.config)), n.add(
-    oo({
+  return Array.isArray(r.config) && n.add(dist_uo(r.config)), n.add(
+    dist_oo({
       unsafe: r.unsafe,
       allowConfig: r.allowConfig,
       allowEnvironment: r.allowEnvironment,
       strict: r.strict === !0
     })
-  ), n.add(co(r.completion)), r.abort && n.add(eo(r.abort)), r.progress && n.add(So(r.progress)), r.timeout && n.add(xo(r.timeout)), r.spawnOptions && n.add(Oo(r.spawnOptions)), n.add(Co()), n.add(vo(r.input)), n.add(dist_It(ko(!0))), r.errors && n.add(dist_It(r.errors)), go(n, r.binary, r.unsafe?.allowUnsafeCustomBinary), n.add(
-    ro(r.allowEnvironment ?? [], r.unsafe?.allowAbbreviatedOptions)
+  ), n.add(dist_co(r.completion)), r.abort && n.add(dist_eo(r.abort)), r.progress && n.add(So(r.progress)), r.timeout && n.add(xo(r.timeout)), r.spawnOptions && n.add(Oo(r.spawnOptions)), n.add(Co()), n.add(vo(r.input)), n.add(It(ko(!0))), r.errors && n.add(It(r.errors)), go(n, r.binary, r.unsafe?.allowUnsafeCustomBinary), n.add(
+    dist_ro(r.allowEnvironment ?? [], r.unsafe?.allowAbbreviatedOptions)
   ), new dist_f(r, n);
 };
 
@@ -68779,7 +68780,7 @@ async function run() {
         });
         function hashFilesToSync() {
             const hashBuilder = __WEBPACK_EXTERNAL_MODULE_crypto_createHash__('sha512');
-            hashBuilder.update('!!!HASH:0b01eaf9c36b1df311785d034e70860b6d0b89377b943f09aede43633dba26be2275709177b7df83f92f33b7931df98fe6e43425d97b3d892aedccbd184ed250!!!\n', 'utf8');
+            hashBuilder.update('!!!HASH:e9480bd1c7d9a20a8644dc98ef1f3355559e845302b2bb75e1dc51b3e84f11b7184f81184be86aa0c370da7904b6d363c58c7a5e0ced5403e46c22254977b16e!!!\n', 'utf8');
             for (const fileToSync of filesToSync) {
                 const fileToSyncFullPath = __WEBPACK_EXTERNAL_MODULE_path_default__.join(workspacePath, fileToSync);
                 const fileToSyncStats = __WEBPACK_EXTERNAL_MODULE_fs_lstatSync__(fileToSyncFullPath, { throwIfNoEntry: false });
