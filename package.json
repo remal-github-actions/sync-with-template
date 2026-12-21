@@ -65,11 +65,11 @@
     "semver": "7.8.6",
     "ts-jest": "29.4.15",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.76.0"
   },
   "resolutions": {
     "@octokit/openapi-types": "30.0.0",
     "@octokit/types": "19.0.0",
-    "@typescript-eslint/utils": "8.75.0"
+    "@typescript-eslint/utils": "8.76.0"
   }
 }
