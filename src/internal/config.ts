@@ -5,7 +5,7 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
-export type Glob = string;
+export type Glob = string
 
 /**
  * Config for sync-with-template GitHub action
@@ -16,13 +16,13 @@ export interface Config {
    *
    * @minItems 1
    */
-  includes: [Glob, ...Glob[]];
+  includes: [Glob, ...Glob[]]
   /**
    * Glob patterns for excluded files
    */
-  excludes?: Glob[];
+  excludes?: Glob[]
   /**
    * Glob patterns for excluded files from modifiable sections transformation
    */
-  "modifiable-sections-exclusions"?: Glob[];
+  'modifiable-sections-exclusions'?: Glob[]
 }

@@ -5,8 +5,8 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
-export type RepositoryFullName = string;
-export type Glob = string;
+export type RepositoryFullName = string
+export type Glob = string
 
 /**
  * Local transformations for sync-with-template GitHub action
@@ -15,50 +15,50 @@ export interface LocalTransformations {
   /**
    * @minItems 1
    */
-  repositories: [RepositoryFullName, ...RepositoryFullName[]];
-  transformations?: FilesTransformation[];
+  repositories: [RepositoryFullName, ...RepositoryFullName[]]
+  transformations?: FilesTransformation[]
 }
 export interface FilesTransformation {
   /**
    * Transformation name
    */
-  name: string;
+  name: string
   /**
    * Glob patterns for included files
    *
    * @minItems 1
    */
-  includes: [Glob, ...Glob[]];
+  includes: [Glob, ...Glob[]]
   /**
    * Glob patterns for excluded files
    */
-  excludes?: Glob[];
+  excludes?: Glob[]
   /**
    * File format
    */
-  format: "text" | "json" | "json5" | "yaml" | "list";
+  format: 'text' | 'json' | 'json5' | 'yaml' | 'list'
   /**
    * File indent
    */
-  indent?: number;
+  indent?: number
   /**
    * Set to true to exclude files from the synchronization
    */
-  ignore?: boolean;
+  ignore?: boolean
   /**
    * File to replace the matched file with
    */
-  replaceWithFile?: string;
+  replaceWithFile?: string
   /**
    * File to replace the matched file with
    */
-  replaceWithText?: string;
+  replaceWithText?: string
   /**
    * JavaScript code transforming files
    */
-  script?: string;
+  script?: string
   /**
    * Set to true to delete files
    */
-  delete?: boolean;
+  delete?: boolean
 }
